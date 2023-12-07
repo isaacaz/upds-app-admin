@@ -1,0 +1,32 @@
+::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ccc !important;
+    border-radius: 4px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b3b3b3 !important;
+    box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.2) !important;
+}
+
+::-webkit-scrollbar-thumb:active {
+    background-color: #999999 !important;
+}
+
+/* DISABLE OUTLINE */
+/* *:focus {
+    box-shadow: none !important;
+}
+
+.p-focus {
+    box-shadow: none !important;
+}
+ */
+/* 
+svg {
+    margin: 0 .5rem;
+} */

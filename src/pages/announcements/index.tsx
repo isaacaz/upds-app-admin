@@ -266,12 +266,16 @@ const Announcements = () => {
 
       <Dialog
         visible={dialogAnnouncement}
-        style={{ width: "32rem" }}
-        breakpoints={{ "960px": "75vw", "641px": "90vw" }}
-        header="Area"
-        modal
-        className="p-fluid"
+        header="Comunicado"
+        contentClassName="px-10"
         onHide={hideDialog}
+        pt={{
+          root: {
+            className: "w-[100vw] sm:w-[80vw] md:w-[60vw]",
+          },
+        }}
+        maximizable
+        blockScroll
       >
         <ModalAnnouncement
           id={idAnnouncement}

@@ -6,4 +6,5 @@ export const categoriesAnnouncements = [
     "Responsabilidad Social",
     "Socialero UPDS",
     "UPDS informa",
+
 ];

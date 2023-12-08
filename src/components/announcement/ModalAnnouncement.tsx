@@ -16,6 +16,48 @@ import { categoriesAnnouncements } from "../../data/categoriesAnnouncements";
 import { Dropdown } from "primereact/dropdown";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useDropzone } from "react-dropzone";
+import toast from "react-hot-toast";
+import { InputTextarea } from "primereact/inputtextarea";
+import ReactQuill from "react-quill";
+import { Tooltip } from "primereact/tooltip";
+import { BiHelpCircle } from "react-icons/bi";
+
+const modules = {
+  toolbar: [
+    [{ header: "1" }, { header: "2" }, { font: [] }],
+    [{ size: [] }],
+    ["bold", "italic", "underline", "strike", "blockquote"],
+    [
+      { list: "ordered" },
+      { list: "bullet" },
+      { indent: "-1" },
+      { indent: "+1" },
+    ],
+    ["link", "image", "video"],
+    ["clean"],
+  ],
+  clipboard: {
+    // toggle to add extra line breaks when pasting HTML:
+    matchVisual: false,
+  },
+};
+
+const formats = [
+  "header",
+  "font",
+  "size",
+  "bold",
+  "italic",
+  "underline",
+  "strike",
+  "blockquote",
+  "list",
+  "bullet",
+  "indent",
+  "link",
+  "image",
+  "video",
+];
 
 interface Props {
   id: string | undefined;
@@ -23,15 +65,9 @@ interface Props {
 }
 
 type DropZoneFile = {
-  path: string;
+  path?: string;
   preview: string;
-  lastModified: number;
-  lastModifiedDate: Date;
-  name: string;
-  size: number;
-  type: string;
-  webkitRelativePath: string;
-};
+} & File;
 
 const ModalAnnouncement = ({ id, hideDialog }: Props) => {
   const uploadRef = useRef<FileUpload | null>(null);
@@ -50,13 +86,16 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
         date: new Date(),
         priority: false,
         superpriority: false,
-        category: "",
+        category: "Actividades Academicas",
+        title: "",
       }
     : {};
   const {
     handleSubmit,
     reset,
     control,
+    register,
+    watch,
     formState: { errors },
   } = useForm<IAnnouncement>({
     mode: "onChange",
@@ -69,8 +108,11 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
     accept: {
       "image/*": [],
     },
+
     onDropRejected: (rejectedFiles) => {
-      console.log(rejectedFiles);
+      rejectedFiles.map((file) =>
+        toast.error(`El archivo: ${file.file.name} no es valido`)
+      );
     },
     onDrop: (acceptedFiles) => {
       console.log(acceptedFiles);
@@ -85,17 +127,23 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
     },
   });
 
-  const thumbs = files.map((file) => {
+  const thumbs = files.map((file, i) => {
     return (
       <>
-        <SwiperSlide key={file.name}>
-          <img
+        <SwiperSlide
+          key={`${file.name}-${i}`}
+          style={{
+            width: "10rem",
+          }}
+        >
+          <Image
+            preview
             src={file.preview}
             alt={file.name}
-            className="block h-40 object-cover"
+            className="block  w-full h-[10rem] object-cover"
             // Revoke data uri after image is loaded
             onLoad={() => {
-              URL.revokeObjectURL(file.preview);
+              //   URL.revokeObjectURL(file.preview);
             }}
           />
         </SwiperSlide>
@@ -104,15 +152,11 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
   });
 
   useEffect(() => {
-    // Make sure to revoke the data uris to avoid memory leaks, will run on unmount
     return () => files.forEach((file) => URL.revokeObjectURL(file.preview));
   }, []);
 
   const onSubmit = async (data: IAnnouncement) => {
     const file = uploadRef.current?.getFiles();
-
-    console.log(data);
-    return;
 
     if (id) {
       await announcementUpdateMutation.mutateAsync({ data, file });
@@ -123,6 +167,30 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
     }
   };
 
+  const fetchImageAsFile = async () => {
+    try {
+      // Obtener la imagen como blob desde la URL
+      const response = await fetch("/logo-dark.png");
+      const blob = await response.blob();
+
+      // Crear un objeto File a partir del blob
+      const fileName = "logo-universidad-privada-domingo-savio.png"; // Puedes cambiar el nombre del archivo según tus necesidades
+      const imageFile = new File([blob], fileName, { type: "image/png" });
+
+      // Establecer el objeto File en el estado
+      setFiles([
+        Object.assign(imageFile, {
+          preview: URL.createObjectURL(imageFile),
+        }),
+      ]);
+    } catch (error) {
+      console.error("Error al obtener la imagen:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchImageAsFile();
+  }, []);
   useEffect(() => {
     if (announcementQuery.data) {
       reset(announcementQuery.data);
@@ -148,118 +216,8 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
     return (
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="p-fluid flex-col space-y-9"
+        className="p-fluid flex-col space-y-8 mt-5"
       >
-        <div className="flex justify-content-center"></div>
-
-        <span className="p-float-label my-5">
-          <Controller
-            name="description"
-            control={control}
-            rules={{ required: "La descripción es requerida" }}
-            render={({ field, fieldState: { error } }) => (
-              <>
-                <InputText
-                  {...field}
-                  value={field.value || ""}
-                  autoFocus
-                  className={classNames({
-                    "border-red-500": errors.description?.message,
-                  })}
-                />
-                <label htmlFor="description">Descripción</label>
-                {error ? (
-                  <small className="text-red-500">{error.message}</small>
-                ) : null}
-              </>
-            )}
-          />
-        </span>
-
-        <Controller
-          name="date"
-          control={control}
-          rules={{ required: "La fecha de inicio es requerida" }}
-          render={({ field, fieldState: { error } }) => (
-            <>
-              <span className="p-float-label">
-                <Calendar
-                  {...field}
-                  onChange={(e) => e.value && field.onChange(e.value)}
-                  showTime
-                  hourFormat="24"
-                  dateFormat="dd/mm/yy"
-                  minDate={new Date()}
-                  hideOnDateTimeSelect
-                  className={classNames({ "p-invalid": error })}
-                />
-                <label> Fechas Inicio</label>
-              </span>
-
-              {error && <small className="text-red-500">{error.message}</small>}
-            </>
-          )}
-        />
-
-        <Controller
-          name="category"
-          control={control}
-          rules={{ required: "La fecha de fin es requerida" }}
-          render={({ field, fieldState: { error } }) => (
-            <>
-              <span className="p-float-label">
-                <Dropdown
-                  {...field}
-                  options={categoriesAnnouncements}
-                  placeholder="Seleccionar Condominios"
-                />
-
-                <label>Categoria</label>
-              </span>
-
-              {error && <small className="text-red-500">{error.message}</small>}
-            </>
-          )}
-        />
-
-        <Controller
-          name="state"
-          control={control}
-          render={({ field }) => (
-            <div className="flex justify-start gap-2">
-              <div className="">
-                <label htmlFor="state">Estado</label>
-              </div>
-              <div className="">
-                <InputSwitch checked={field.value} onChange={field.onChange} />
-              </div>
-            </div>
-          )}
-        />
-
-        {/*  <span className="p-float-label my-5">
-          <Controller
-            name="urlimg"
-            control={control}
-            render={({ field }) => (
-              <>
-                {field.value && (
-                  <div className="card flex justify-center my-4">
-                    <Image
-                      {...field}
-                      src={field.value}
-                      zoomSrc={field.value}
-                      alt="Image"
-                      className="shadow-2 border-round"
-                      preview
-                    />
-                  </div>
-                )}
-              </>
-            )}
-          />
-        </span> */}
-
         <section className="flex flex-col">
           <div {...getRootProps({ className: "dropzone" })}>
             <input {...getInputProps()} />
@@ -269,26 +227,222 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
           </div>
         </section>
 
-        <Swiper
-          spaceBetween={20}
-          slidesPerView={2.5}
-          onSlideChange={() => console.log("slide change")}
-          onSwiper={(swiper) => console.log(swiper)}
-          className="select-none"
-        >
-          {thumbs}
-        </Swiper>
+        {!!files.length && (
+          <Swiper
+            spaceBetween={20}
+            slidesPerView={"auto"}
+            className="select-none cursor-grab"
+            direction="horizontal"
+          >
+            {thumbs}
+          </Swiper>
+        )}
 
-        {/*< FileUpload
-          accept="image/*"
-          maxFileSize={1000000}
-          emptyTemplate={
-            <p className="m-0">Arrastra aquí para subir una foto.</p>
-          }
-          ref={uploadRef}
-          chooseLabel="Subir Imagen"
-          cancelLabel="Cancelar"
-        /> */}
+        <div>
+          <Controller
+            name="title"
+            control={control}
+            rules={{ required: "El titulo es requerido" }}
+            render={({ field, fieldState: { error } }) => (
+              <>
+                <span className="p-float-label ">
+                  <InputText
+                    {...field}
+                    autoFocus
+                    maxLength={200}
+                    className={classNames({
+                      "border-red-500":
+                        errors.title?.message || watch("title").length === 200,
+                    })}
+                  />
+                  <label htmlFor="title">Titulo</label>
+                </span>
+
+                <label
+                  className={classNames({
+                    "text-gray-400": true,
+                    "text-red-400": watch("title").length === 200,
+                  })}
+                >
+                  {watch("title").length}/200
+                </label>
+
+                {error ? (
+                  <small className="text-red-500">{error.message}</small>
+                ) : null}
+              </>
+            )}
+          />
+        </div>
+
+        <div className="!mb-10 !mt-2">
+          <Controller
+            name="description"
+            control={control}
+            rules={{ required: "La descripcion es requerido" }}
+            render={({ field, fieldState: { error } }) => (
+              <>
+                <label className="p-form-label">Descripcion:</label>
+
+                <ReactQuill
+                  {...field}
+                  theme="snow"
+                  formats={formats}
+                  modules={modules}
+                  className={
+                    "border-[0.5px] border-[#ced4da] dark:dark:border-[#0b213f]  " +
+                    classNames({ "border-red-500": error })
+                  }
+                />
+                {error ? (
+                  <small className="p-error">{error.message}</small>
+                ) : null}
+
+                {/*  <span className="p-float-label ">
+                  <InputTextarea
+                    {...field}
+                    rows={5}
+                    className={classNames({
+                      "border-red-500": errors.title?.message,
+                    })}
+                  />
+                  <label htmlFor="title">Descripcion</label>
+                </span>
+
+                {error ? (
+                  <small className="text-red-500">{error.message}</small>
+                ) : null} */}
+              </>
+            )}
+          />
+        </div>
+
+        <div>
+          <div className="flex flex-col space-y-8 lg:flex-row lg:space-y-0 lg:justify-between lg:items-center">
+            <div>
+              <Controller
+                name="category"
+                control={control}
+                rules={{ required: "Categoria requrerida" }}
+                render={({ field, fieldState: { error } }) => (
+                  <>
+                    <span className="p-float-label">
+                      <Dropdown
+                        {...field}
+                        showOnFocus
+                        onChange={(e) => field.onChange(e.value)}
+                        options={categoriesAnnouncements}
+                        placeholder="Selecciona una categoria"
+                      />
+
+                      <label>Categoria</label>
+                    </span>
+
+                    {error && (
+                      <small className="text-red-500">{error.message}</small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
+
+            <div>
+              <Controller
+                name="date"
+                control={control}
+                rules={{ required: "La fecha de inicio es requerida" }}
+                render={({ field, fieldState: { error } }) => (
+                  <>
+                    <span className="p-float-label">
+                      <Calendar
+                        {...field}
+                        onChange={(e) => e.value && field.onChange(e.value)}
+                        showTime
+                        hourFormat="24"
+                        dateFormat="dd/mm/yy"
+                        minDate={new Date()}
+                        hideOnDateTimeSelect
+                        className={classNames({ "p-invalid": error })}
+                      />
+                      <label>Fecha Publicacion</label>
+                    </span>
+
+                    {error && (
+                      <small className="text-red-500">{error.message}</small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex justify-between">
+          <div className="">
+            <label htmlFor="prioridad">Prioridad</label>
+
+            <div className="flex gap-2 py-2">
+              <Controller
+                name="priority"
+                control={control}
+                render={({ field, fieldState: { error } }) => (
+                  <>
+                    <InputSwitch
+                      inputId={field.name}
+                      checked={field.value}
+                      inputRef={field.ref}
+                      onChange={(e) => field.onChange(e.value)}
+                    />
+
+                    {error ? (
+                      <small className="text-red-500">{error.message}</small>
+                    ) : null}
+                  </>
+                )}
+              />
+            </div>
+          </div>
+
+          {watch("priority") && (
+            <div>
+              <div className="flex gap-2 items-center">
+                <label htmlFor="prioridad">Super Prioridad</label>
+                <Button
+                  type="button"
+                  icon={<BiHelpCircle size={20} />}
+                  tooltip={`Cuando se selecciona la opción "Super Prioridad," este
+                  comunicado se destacará en la aplicación móvil al aparecer en
+                  una ventana emergente al ingresar a la aplicación. Ten en cuenta
+                  que solo se mostrarán como máximo tres noticias con "Super
+                  Prioridad" en la ventana emergente.`}
+                  tooltipOptions={{
+                    position: "top",
+                  }}
+                  rounded
+                  text
+                  className="p-0 h-fit w-fit"
+                />
+              </div>
+
+              <div className="flex gap-2 py-2">
+                <Controller
+                  name="superpriority"
+                  control={control}
+                  render={({ field }) => (
+                    <>
+                      <InputSwitch
+                        inputId={field.name}
+                        checked={field.value}
+                        inputRef={field.ref}
+                        onChange={(e) => field.onChange(e.value)}
+                      />
+                    </>
+                  )}
+                />
+              </div>
+            </div>
+          )}
+        </div>
 
         <Button
           type="submit"
@@ -302,13 +456,7 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
     );
   };
 
-  // Resto de tu componente...
-
-  return (
-    <div style={{ maxWidth: 500, width: "95%", marginInline: "auto" }}>
-      {renderForm()}
-    </div>
-  );
+  return <div>{renderForm()}</div>;
 };
 
 export default ModalAnnouncement;

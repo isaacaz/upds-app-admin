@@ -14,44 +14,24 @@ import { useAnnouncements } from "../../hooks/useAnnouncements";
 import { IAnnouncement } from "../../types/announcement/announcement";
 import { categoriesAnnouncements } from "../../data/categoriesAnnouncements";
 import { Dropdown } from "primereact/dropdown";
-
+import { Swiper, SwiperSlide } from "swiper/react";
 import { useDropzone } from "react-dropzone";
-
-const thumbsContainer = {
-  display: "flex",
-  flexDirection: "row",
-  flexWrap: "wrap",
-  marginTop: 16,
-};
-
-const thumb = {
-  display: "inline-flex",
-  borderRadius: 2,
-  border: "1px solid #eaeaea",
-  marginBottom: 8,
-  marginRight: 8,
-  width: 100,
-  height: 100,
-  padding: 4,
-  boxSizing: "border-box",
-};
-
-const thumbInner = {
-  display: "flex",
-  minWidth: 0,
-  overflow: "hidden",
-};
-
-const img = {
-  display: "block",
-  width: "auto",
-  height: "100%",
-};
 
 interface Props {
   id: string | undefined;
   hideDialog: () => void;
 }
+
+type DropZoneFile = {
+  path: string;
+  preview: string;
+  lastModified: number;
+  lastModifiedDate: Date;
+  name: string;
+  size: number;
+  type: string;
+  webkitRelativePath: string;
+};
 
 const ModalAnnouncement = ({ id, hideDialog }: Props) => {
   const uploadRef = useRef<FileUpload | null>(null);
@@ -83,13 +63,19 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
     defaultValues,
   });
 
-  const [files, setFiles] = useState([]);
+  const [files, setFiles] = useState<DropZoneFile[]>([]);
+
   const { getRootProps, getInputProps } = useDropzone({
     accept: {
       "image/*": [],
     },
+    onDropRejected: (rejectedFiles) => {
+      console.log(rejectedFiles);
+    },
     onDrop: (acceptedFiles) => {
+      console.log(acceptedFiles);
       setFiles(
+        //@ts-ignore
         acceptedFiles.map((file) =>
           Object.assign(file, {
             preview: URL.createObjectURL(file),
@@ -99,23 +85,23 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
     },
   });
 
-  const thumbs = files.map((file) => (
-    <div
-      style={thumb}
-      key={file.name}
-    >
-      <div style={thumbInner}>
-        <img
-          src={file.preview}
-          style={img}
-          // Revoke data uri after image is loaded
-          onLoad={() => {
-            URL.revokeObjectURL(file.preview);
-          }}
-        />
-      </div>
-    </div>
-  ));
+  const thumbs = files.map((file) => {
+    return (
+      <>
+        <SwiperSlide key={file.name}>
+          <img
+            src={file.preview}
+            alt={file.name}
+            className="block h-40 object-cover"
+            // Revoke data uri after image is loaded
+            onLoad={() => {
+              URL.revokeObjectURL(file.preview);
+            }}
+          />
+        </SwiperSlide>
+      </>
+    );
+  });
 
   useEffect(() => {
     // Make sure to revoke the data uris to avoid memory leaks, will run on unmount
@@ -245,10 +231,7 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
                 <label htmlFor="state">Estado</label>
               </div>
               <div className="">
-                <InputSwitch
-                  checked={field.value}
-                  onChange={field.onChange}
-                />
+                <InputSwitch checked={field.value} onChange={field.onChange} />
               </div>
             </div>
           )}
@@ -277,13 +260,24 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
           />
         </span> */}
 
-        <section className="container">
+        <section className="flex flex-col">
           <div {...getRootProps({ className: "dropzone" })}>
             <input {...getInputProps()} />
-            <p>Arrasta los archivos aqui, o haz click para seleccionar</p>
+            <p className="text-center">
+              Arrasta los archivos aqui, o haz click para seleccionar
+            </p>
           </div>
-          {/*       <aside style={thumbsContainer}>{thumbs}</aside> */}
         </section>
+
+        <Swiper
+          spaceBetween={20}
+          slidesPerView={2.5}
+          onSlideChange={() => console.log("slide change")}
+          onSwiper={(swiper) => console.log(swiper)}
+          className="select-none"
+        >
+          {thumbs}
+        </Swiper>
 
         {/*< FileUpload
           accept="image/*"

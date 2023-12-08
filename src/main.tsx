@@ -4,6 +4,7 @@ import App from "./App.tsx";
 import "./index.css";
 import "./styles/layout/layout.scss";
 import "./styles/main.css";
+import "react-dropzone/examples/theme.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

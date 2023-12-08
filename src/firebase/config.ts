@@ -3,6 +3,7 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getMessaging } from "firebase/messaging";
 import { getAnalytics } from "firebase/analytics";
+import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_API_KEY,
@@ -19,6 +20,8 @@ export const FirebaseApp = initializeApp(firebaseConfig);
 export const FirebaseAuth = getAuth(FirebaseApp)
 
 export const FirebaseDB = getFirestore(FirebaseApp)
+
+export const FirebaseStorage = getStorage(FirebaseApp)
 
 export const FirebaseAnalytics = getAnalytics(FirebaseApp)
 

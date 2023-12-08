@@ -13,6 +13,7 @@ import Chat from "../pages/Chat";
 import CalendarioAcademico from "../pages/calendario-academico";
 import Faq from "../pages/faq";
 import FaqForm from "../pages/faq/form";
+import Announcements from "../pages/announcements";
 
 const rutasProtegidas = [
   {
@@ -25,7 +26,7 @@ const rutasProtegidas = [
       },
       {
         path: "noticia",
-        element: <Noticia />,
+        element: <Announcements />,
       },
       {
         path: "evento",

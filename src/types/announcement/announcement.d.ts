@@ -1,12 +1,35 @@
-import { ICondominium } from "../condominium/condominium";
+import { IArea } from "../common-area/common-area";
+import { IUserAccount } from "../user";
 
-interface IAnnouncement {
+export interface IAnnouncement {
     id?: string;
+    category: string;
+    date: Date;
+    like: number;
+    pie: string;
+    priority: boolean;
+    superpriority: boolean;
+    title: string;
     description: string;
-    start: Date;
-    end: Date;
+    moreInfoUrl: string;
+    image: string;
+    filename: string;
     state: boolean;
-    urlimg: string;
-    idcondominiums: string[];
-    condominiums?: ICondominium[]
 }
+
+/* 
+export interface IDetailDate {
+    year: number;
+    month: number;
+    day: number;
+    hours: number;
+    minutes: number;
+    seconds: number
+}
+
+interface IStatusReservation2 {
+    id: number;
+    name: "Rechazado" | "Aprobado" | "Pendiente"
+}
+
+type IStatusReservation = "Rechazado" | "Aprobado" | "Pendiente" */

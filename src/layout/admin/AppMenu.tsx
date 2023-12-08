@@ -1,7 +1,7 @@
-import { routesMenu } from "../../routes/layoutMenu";
+import { menu } from "../../routes/layoutMenu";
 import AppMenuitem from "./AppMenuitem";
 import { MenuProvider } from "./";
-import { useAuth } from "../../hooks/useAuth";
+import { useAuth } from "../../hooks";
 
 const AppMenu = () => {
   const { usuario } = useAuth();
@@ -9,7 +9,7 @@ const AppMenu = () => {
   return (
     <MenuProvider>
       <ul className="layout-menu">
-        {routesMenu.map((item, i) => {
+        {menu.map((item, i) => {
           // console.log(item.rol?.includes(user.account.rol));
           if (!item?.seperator) {
             return (

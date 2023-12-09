@@ -4,6 +4,7 @@ import announcementService from "../services/annoucementService";
 import { IAnnouncement } from "../types/announcement/announcement";
 import storageService from "../services/storageService";
 import { firebaseError } from "../firebase/errors";
+import { LazyTableState } from "../pages/announcements";
 
 
 type QueryType =
@@ -13,6 +14,7 @@ type QueryType =
 type HookProps = {
     id?: string;
     params: {
+        columnsFilter?: LazyTableState;
         q?: string,
         limitResults?: number
     };
@@ -21,11 +23,11 @@ type HookProps = {
 
 type PropsCreate = {
     data: IAnnouncement;
-    file?: File[];
+    files?: File[];
 };
 type PropsUpdate = {
     data: Partial<IAnnouncement>;
-    file?: File[];
+    files?: File[];
 };
 
 
@@ -48,7 +50,7 @@ export const useAnnouncements = (props: HookProps) => {
     });
 
     const announcementQuery = useQuery({
-        queryKey: ["announcements", id],
+        queryKey: ["announcement", id || 'disabled'],
         queryFn: () => announcementService.getData(id || ""),
         enabled: !!id,
     });
@@ -56,21 +58,25 @@ export const useAnnouncements = (props: HookProps) => {
     const announcementCreateMutation = useMutation({
         mutationFn: async (data: PropsCreate) => {
             const creacion = async () => {
-                if (!data.file?.length)
-                    throw new Error("No se ha subido un comprobante");
-
-                if (data.file?.length) {
+                if (data.files?.length) {
                     const id = await announcementService.insertData(data.data);
-                    const image = await storageService.onUploadFile(data.file[0], [id], "images");
+                    const image = await storageService.onUploadFile(data.files[0], [id], "images");
                     await announcementService.updateData(
                         {
                             id,
                             image,
-                            filename: data.file[0].name,
+                            filename: data.files[0].name,
                         },
                     );
                 } else {
-                    await announcementService.insertData(data.data);
+                    const image = "https://www.upds.edu.bo/wp-content/uploads/2020/10/upds_logo-1-1-1.png"
+                    const filename = "default-image.png"
+
+                    await announcementService.insertData({
+                        ...data.data,
+                        image,
+                        filename
+                    });
                 }
             };
 
@@ -111,17 +117,17 @@ export const useAnnouncements = (props: HookProps) => {
                     throw new Error("Informacion invalida. No se encontrol el id");
 
                 if (
-                    data.file?.length
+                    data.files?.length
                 ) {
                     const image = await storageService.onUploadFile(
-                        data.file[0],
+                        data.files[0],
                         [data.data.id],
                         "images"
                     );
                     await announcementService.updateData({
                         ...data.data,
                         image,
-                        filename: data.file[0].name,
+                        filename: data.files[0].name,
                     });
                 } else {
                     await announcementService.updateData(data.data);

@@ -3,14 +3,13 @@ import { IUserAccount } from "../user";
 
 export interface IAnnouncement {
     id?: string;
+    title: string;
+    description: string;
     category: string;
     date: Date;
     like: number;
-    pie: string;
     priority: boolean;
     superpriority: boolean;
-    title: string;
-    description: string;
     moreInfoUrl: string;
     image: string;
     filename: string;

@@ -7,7 +7,7 @@ import {
 import { FirebaseStorage } from "../firebase";
 import { TUploadFile } from "../types/storage/storage";
 
-type Storage = "images" | "documents"
+type Storage = "images" | "documents";
 
 /**
  * Upload a file to Firestore and returns the  selected file's url.
@@ -17,11 +17,19 @@ type Storage = "images" | "documents"
  * @returns {string} - URL of the uploaded file.
  */
 
-
-const onUploadFile = async (file: File, extraName: string[], storage: Storage = "images"): Promise<TUploadFile> => {
+const onUploadFile = async (
+  file: File,
+  extraName: string[],
+  storage: Storage = "images"
+): Promise<TUploadFile> => {
   try {
     const storageRef = ref(FirebaseStorage, `${storage}/`);
-    const fullFileName = `${extraName.join("-")}__${new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' })}__${file.name.replaceAll(' ', '-')}`.replaceAll("/", '-');
+    const fullFileName = `${extraName.join(
+      "-"
+    )}__${new Date().getTime()}__${file.name.replaceAll(" ", "-")}`.replaceAll(
+      "/",
+      "-"
+    );
 
     const storageReference = ref(storageRef, fullFileName);
 
@@ -32,10 +40,10 @@ const onUploadFile = async (file: File, extraName: string[], storage: Storage = 
     return {
       filename: file.name,
       url,
-      ref: `${storage}/${fullFileName}`
+      ref: `${storage}/${fullFileName}`,
     };
   } catch (error: any) {
-    throw new Error(error.code)
+    throw new Error(error.code);
   }
 };
 
@@ -43,15 +51,14 @@ const onDeleteFile = async (refFile: string) => {
   try {
     const storageRef = ref(FirebaseStorage, refFile);
     await deleteObject(storageRef);
-    return true
-
+    return true;
   } catch (e: any) {
-    console.error('Error al eliminar el archivo:', e);
+    console.error("Error al eliminar el archivo:", e);
     throw new Error("Error al eliminar" + e.code);
   }
 };
 
 export default {
   onUploadFile,
-  onDeleteFile
-}
+  onDeleteFile,
+};

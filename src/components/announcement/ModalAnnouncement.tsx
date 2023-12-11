@@ -19,7 +19,6 @@ import { useDropzone } from "react-dropzone";
 import toast from "react-hot-toast";
 import ReactQuill from "react-quill";
 import { BiHelpCircle, BiTrash } from "react-icons/bi";
-import { extractPlainText } from "../../helpers/extractPlainText";
 
 const modules = {
   toolbar: [
@@ -63,7 +62,7 @@ interface Props {
   hideDialog: () => void;
 }
 
-type DropZoneFile = {
+export type DropZoneFile = {
   path?: string;
   preview: string;
 } & File;
@@ -89,6 +88,7 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
         moreInfoUrl: "",
       }
     : {};
+
   const {
     handleSubmit,
     reset,
@@ -215,6 +215,7 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
     }
   }, [announcementQuery.data]);
 
+  console.log(announcementQuery.data);
   const renderForm = () => {
     if (announcementQuery.isLoading)
       return (
@@ -245,14 +246,14 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
           </div>
         </section>
 
-        {!!files.length || !!announcementQuery.data?.images.length ? (
+        {!!files.length || !!announcementQuery.data?.images?.length ? (
           <Swiper
             spaceBetween={20}
             slidesPerView={"auto"}
             className="select-none cursor-grab !overflow-visible !w-full"
             direction="horizontal"
           >
-            {announcementQuery.data?.images.map((image, i) => (
+            {announcementQuery.data?.images?.map((image, i) => (
               <SwiperSlide
                 key={`${image.filename}-${i}`}
                 style={{

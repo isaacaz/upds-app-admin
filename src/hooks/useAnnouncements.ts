@@ -52,7 +52,6 @@ export const useAnnouncements = (props: HookProps) => {
 
   const announcementCreateMutation = useMutation({
     mutationFn: async (data: PropsCreate) => {
-
       const creacion = async () => {
         if (data.files?.length) {
           const id = await announcementService.insertData(data.data);
@@ -60,12 +59,12 @@ export const useAnnouncements = (props: HookProps) => {
           const PromiseImages = data.files.map(async (file) => {
             return await storageService.onUploadFile(
               file,
-              [id],
+              [id, file.name],
               "images"
             );
-          })
+          });
 
-          const images = await Promise.all(PromiseImages)
+          const images = await Promise.all(PromiseImages);
 
           await announcementService.updateData({
             id,
@@ -76,9 +75,9 @@ export const useAnnouncements = (props: HookProps) => {
         } else {
           const image = {
             filename: "default-image.jpg",
-            ref: 'images/default-image.JPG',
-            url: 'https://firebasestorage.googleapis.com/v0/b/upds-app-5acec.appspot.com/o/images%2Fdefault-image.JPG?alt=media&token=039de8a4-8715-48d9-9e43-7ec5da3d7f7d'
-          }
+            ref: "images/default-image.JPG",
+            url: "https://firebasestorage.googleapis.com/v0/b/upds-app-5acec.appspot.com/o/images%2Fdefault-image.JPG?alt=media&token=3358b6f6-65b7-49fb-8e28-a57aea712985",
+          };
           const filename = "default-image.png";
 
           await announcementService.insertData({
@@ -102,8 +101,8 @@ export const useAnnouncements = (props: HookProps) => {
       } catch (e: any) {
         throw new Error(
           firebaseError[e.message] ||
-          e.message ||
-          "Hubo un error al crear la reserva"
+            e.message ||
+            "Hubo un error al crear la reserva"
         );
       }
     },
@@ -121,24 +120,41 @@ export const useAnnouncements = (props: HookProps) => {
   const announcementUpdateMutation = useMutation({
     mutationFn: (data: PropsUpdate) => {
       const creacion = async () => {
-        if (!data.data) throw new Error("Informacion invalida");
-
-        if (!data.data.id)
-          throw new Error("Informacion invalida. No se encontrol el id");
-
         if (data.files?.length) {
-          const image = await storageService.onUploadFile(
-            data.files[0],
-            [data.data.id],
-            "images"
-          );
+          const PromiseImages = data.files.map(async (file) => {
+            return await storageService.onUploadFile(
+              file,
+              [data.data.id || "", file.name],
+              "images"
+            );
+          });
+
+          const images = await Promise.all(PromiseImages);
+
           await announcementService.updateData({
-            ...data.data,
-            image,
+            id,
+            image: images[0],
+            images: [...(data.data.images || []), ...images],
             filename: data.files[0].name,
           });
         } else {
-          await announcementService.updateData(data.data);
+          if (data.data.images?.length) {
+            await announcementService.updateData(data.data);
+          } else {
+            const image = {
+              filename: "default-image.jpg",
+              ref: "images/default-image.JPG",
+              url: "https://firebasestorage.googleapis.com/v0/b/upds-app-5acec.appspot.com/o/images%2Fdefault-image.JPG?alt=media&token=3358b6f6-65b7-49fb-8e28-a57aea712985",
+            };
+            const filename = "default-image.png";
+
+            await announcementService.updateData({
+              ...data.data,
+              image,
+              images: [image],
+              filename,
+            });
+          }
         }
       };
 
@@ -179,28 +195,52 @@ export const useAnnouncements = (props: HookProps) => {
   });
 
   const deleteImageMutation = useMutation({
-    mutationFn: ({ data, image }: { data: IAnnouncement, image: TUploadFile }) => {
+    mutationFn: ({
+      data,
+      image,
+    }: {
+      data: IAnnouncement;
+      image: TUploadFile;
+    }) => {
       const deleteFile = async () => {
         if (image.ref !== "images/default-image.JPG") {
-          await storageService.onDeleteFile(image.ref)
-          const images = data.images.filter(img => img.ref !== image.ref)
+          await storageService.onDeleteFile(image.ref);
+          const images = data.images.filter((img) => img.ref !== image.ref);
           await announcementService.updateData({
             id: data.id,
-            images
-          })
+            images,
+          });
         } else {
-          throw new Error("No puedes eliminar la imagen por defecto")
+          if (data.images.length > 1) {
+            const images = data.images.filter(
+              (img) => img.ref !== "images/default-image.JPG"
+            );
+            await announcementService.updateData({
+              id: data.id,
+              images,
+            });
+          } else {
+            throw new Error(
+              "No puedes eliminar la imagen por defecto. Si estas intentando cambiar la imagen por defecto, primero actualiza el comunicado con las nuevas imagenes y luego eliminalo"
+            );
+          }
         }
-      }
+      };
 
-      return toast.promise(deleteFile(), {
-        loading: "Eliminando imagen....",
-        error: (e) => e.message || "Hubo un error al eliminar el comunicado",
-        success: "Imagen eliminada",
-      });
+      return toast.promise(
+        deleteFile(),
+        {
+          loading: "Eliminando imagen....",
+          error: (e) => e.message || "Hubo un error al eliminar el comunicado",
+          success: "Imagen eliminada",
+        },
+        {
+          duration: 7000,
+        }
+      );
     },
     onSuccess: (x, data) => {
-      console.log(x)
+      console.log(x);
       client.invalidateQueries({
         queryKey: ["announcement", data.data.id],
       });
@@ -215,6 +255,6 @@ export const useAnnouncements = (props: HookProps) => {
     announcementCreateMutation,
     announcementUpdateMutation,
     announcementDeleteMutation,
-    deleteImageMutation
+    deleteImageMutation,
   };
 };

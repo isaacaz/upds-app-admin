@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { Navigate, RouteObject } from "react-router-dom";
 import { Layout } from "../layout/admin";
 import Login from "../pages/auth/Login";
+import ChatId from "../pages/chat/chatId";
 
 const Home = lazy(() => import("../pages/dashboard"));
 
@@ -12,7 +13,6 @@ const Announcements = lazy(() => import("../pages/announcements"));
 const AcademicCalendar = lazy(() => import("../pages/academic-calendar"));
 
 const Chat = lazy(() => import("../pages/chat"));
-const ChatId = lazy(() => import("../pages/chat/chatId"));
 
 const Notifications = lazy(() => import("../pages/notifications"));
 

@@ -15,7 +15,6 @@ import {
   AiFillDelete,
   AiOutlineSend,
 } from "react-icons/ai";
-
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog";
 import { useAnnouncements } from "../../hooks/useAnnouncements";
@@ -26,6 +25,7 @@ import { FaExclamationTriangle, FaPlus } from "react-icons/fa";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
 import { IoClose } from "react-icons/io5";
 import { Tag } from "primereact/tag";
+import "swiper/css";
 
 type TFilterValue = {
   value: string | null;

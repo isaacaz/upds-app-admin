@@ -5,12 +5,19 @@ import { useChat } from "../../hooks/useChat";
 import clsx from "clsx";
 import { FaExclamation, FaUsers } from "react-icons/fa";
 import { format, isToday, differenceInDays } from "date-fns";
-import { BiChat } from "react-icons/bi";
+import { BiChat, BiRefresh } from "react-icons/bi";
+import { Button } from "primereact/button";
+import { useState } from "react";
 
 const Chat = () => {
   const { id } = useParams();
+  const [limit, setLimit] = useState(3);
 
-  const { data } = useChat();
+  const { data } = useChat({
+    limit,
+  });
+
+  const moreChats = () => [setLimit((prev) => prev + 3)];
 
   function formatearFecha(fecha: Date) {
     const hoy = new Date();
@@ -34,9 +41,9 @@ const Chat = () => {
 
   return (
     <div className="grid h-full w-full grid-cols-1 xl:grid-cols-12">
-      <div className="border-r bg-gray-100/40 lg:block dark:bg-transparent  col-span-3">
+      <div className="border-r dark:border-[#122949] bg-gray-100/40 lg:block dark:bg-transparent  col-span-3">
         <div className="flex h-full max-h-screen flex-col gap-2">
-          <div className="flex h-[60px] items-center border-b px-6">
+          <div className="flex h-[60px] items-center border-b dark:border-[#122949] px-6">
             <h2 className="font-semibold flex gap-2">
               <FaUsers /> Usuarios
             </h2>
@@ -80,13 +87,20 @@ const Chat = () => {
                   </div>
                 </Link>
               ))}
+
+              <Button
+                icon={<BiRefresh />}
+                text
+                className="!w-full"
+                onClick={moreChats}
+              />
             </nav>
           </div>
         </div>
       </div>
 
       <div className="flex flex-col col col-span-9">
-        <header className="flex h-14 lg:h-[60px] items-center gap-4 border-b bg-gray-100/40 px-6 dark:bg-gray-800/40">
+        <header className="flex h-14 lg:h-[60px] items-center gap-4 border-b dark:border-[#122949] bg-gray-100/40 px-6 dark:bg-transparent">
           <h2 className="font-semibold flex gap-2">
             <BiChat /> Chat
           </h2>

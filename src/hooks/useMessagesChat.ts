@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import chatService2 from "../services/chatService2";
+import chatService from "../services/chatService";
 
 interface HookProps {
   chatId: string;
@@ -11,12 +11,12 @@ export const useMessageChat = ({ chatId }: HookProps) => {
   const [isError, setIsError] = useState(false);
 
   const sendMessage = async (message: string) => {
-    await chatService2.insertMessage(chatId, message);
+    await chatService.insertMessage(chatId, message);
   };
 
   const readChat = async () => {
     try {
-      await chatService2.updateStatus(chatId);
+      await chatService.updateStatus(chatId);
     } catch (e) {
       console.log(e);
       setIsError(true);
@@ -29,14 +29,13 @@ export const useMessageChat = ({ chatId }: HookProps) => {
     const fetchData = async () => {
       if (!chatId) return;
       try {
-        console.log("FETCH MESSAGES CHAT", chatId);
         setIsLoading(true);
 
         if (unsubscribe) {
           unsubscribe();
         }
 
-        unsubscribe = chatService2.getMessagesChat(setData, chatId);
+        unsubscribe = chatService.getMessagesChat(setData, chatId);
 
         setIsLoading(false);
       } catch (error) {

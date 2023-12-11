@@ -7,12 +7,10 @@ import {
   deleteDoc,
   getDoc,
   query,
-  where,
   orderBy,
   startAt,
   endAt,
   limit,
-  startAfter,
 } from "firebase/firestore";
 import { IAnnouncement } from "../types/announcement/announcement";
 import { FirebaseDB } from "../firebase";
@@ -79,11 +77,6 @@ const getAllDataFilter = async ({
     const dataRef = collection(FirebaseDB, DB_ANNOUNCEMENTS_KEY);
     const queryFilters: any[] = [];
 
-    //  queryFilters.push(where("idcondominiums", "array-contains", idcondominium));
-
-    /*  if (columnsFilter?.lastDocPagination) {
-            queryFilters.push(startAfter(columnsFilter.lastDocPagination));
-        } */
     queryFilters.push(orderBy("title", "asc"));
 
     if (q) {
@@ -102,20 +95,8 @@ const getAllDataFilter = async ({
 
     const querySnapshot = await getDocs(finalQuery);
 
-    const documents = querySnapshot.docs;
-
-    if (documents.length > 0) {
-      const lastDoc = documents[documents.length - 1];
-      return { data: documents, lastVisibleDoc: lastDoc };
-    } else {
-      // Si no hay documentos, indica que no hay más páginas
-      return { data: [], lastVisibleDoc: null };
-    }
-
     const data: IAnnouncement[] = querySnapshot.docs.map((doc) => {
       const data = doc.data() as IAnnouncement;
-      /*  const condominiums = await areaService.getData(data.idarea);
-             const reservedBy = await userService.getData(data.idusuario); */
 
       return {
         ...data,
@@ -132,22 +113,35 @@ const getAllDataFilter = async ({
 };
 
 const getData = async (id: string) => {
-  const docRef = doc(FirebaseDB, DB_ANNOUNCEMENTS_KEY, id + "");
-  const docSnap = await getDoc(docRef);
-  console.log(id);
+  try {
+    const docRef = doc(FirebaseDB, DB_ANNOUNCEMENTS_KEY, id + "");
+    const docSnap = await getDoc(docRef);
+    console.log(id);
 
-  const data = docSnap.data() as IAnnouncement;
-  return {
-    ...data,
-    //@ts-ignore
-    date: new Date(data.date.toDate()),
-    id: docSnap.id,
-  };
+    const data = docSnap.data() as IAnnouncement;
+    return {
+      ...data,
+      //@ts-ignore
+      date: new Date(data.date.toDate()),
+      id: docSnap.id,
+    };
+  } catch (e) {
+    console.log(e);
+    throw new Error("Error al obtener data");
+  }
 };
 
 const insertData = async (data: IAnnouncement) => {
-  const doc = await addDoc(collection(FirebaseDB, DB_ANNOUNCEMENTS_KEY), data);
-  return doc.id;
+  try {
+    const doc = await addDoc(
+      collection(FirebaseDB, DB_ANNOUNCEMENTS_KEY),
+      data
+    );
+    return doc.id;
+  } catch (e) {
+    console.log(e);
+    throw new Error("Error al insertar");
+  }
 };
 
 const deleteData = async (id: string) => {

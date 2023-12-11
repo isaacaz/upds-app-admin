@@ -6,6 +6,8 @@ import { Navigate, useParams } from "react-router-dom";
 import { useMessageChat } from "../../hooks/useMessagesChat";
 import { KeyboardEvent, useEffect, useRef, useState } from "react";
 import clsx from "clsx";
+import cloudMessaginService from "../../services/cloudMessaginService";
+import toast from "react-hot-toast";
 
 const ChatId = () => {
   const { id } = useParams();
@@ -40,14 +42,23 @@ const ChatId = () => {
     await sendMessage(message);
 
     const messagesUsers = data.filter((msg) => msg.isSent);
-    //
-    //onLoadChats();
-    //enviarNotificacionDevice({
-    //  title: "Nuevo mensaje",
-    //  body: valueMensaje,
-    //  device: mesajesUsuarios[mesajesUsuarios.length - 1].device,
-    //  to: "chat",
-    //});
+
+    cloudMessaginService
+      .sendNotificationDevice({
+        title: "Nuevo Mensaje",
+        body: message,
+        device: messagesUsers[messagesUsers.length - 1].device,
+        to: "chat",
+      })
+      .catch(() => {
+        toast.error(
+          "ALGO SALIO MAL CON LAS NOTIFICACIONES, POR FAVOR COMUNICAR CON SOPORTE",
+          {
+            duration: 10000,
+          }
+        );
+      });
+
     setMessage("");
     scrollToBottom();
   };

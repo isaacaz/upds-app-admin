@@ -93,12 +93,18 @@ export const LayoutProvider = ({ children }: ChildContainerProps) => {
 
   useEffect(() => {
     localStorage.setItem("settingsLayout", JSON.stringify(layoutConfig));
+
+    if (layoutConfig.theme == "light") {
+      document.documentElement.classList.remove("dark");
+    } else {
+      document.documentElement.classList.add("dark");
+    }
   }, [layoutConfig]);
 
   const replaceLink = (
     linkElement: HTMLLinkElement,
     href: string | null,
-    onComplete: Function
+    onComplete: any
   ) => {
     if (!linkElement || !href) {
       return;

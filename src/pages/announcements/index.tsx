@@ -1,22 +1,13 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { FilterMatchMode } from "primereact/api";
 import {
   DataTable,
   DataTableExpandedRows,
-  DataTableFilterEvent,
   DataTableFilterMeta,
-  DataTablePageEvent,
-  DataTableSortEvent,
   DataTableValueArray,
 } from "primereact/datatable";
-import {
-  Column,
-  ColumnBodyOptions,
-  ColumnFilterApplyClickEvent,
-} from "primereact/column";
+import { Column, ColumnBodyOptions } from "primereact/column";
 import { InputText } from "primereact/inputtext";
-import { Dropdown } from "primereact/dropdown";
-import { Tag } from "primereact/tag";
 import { Image } from "primereact/image";
 import {
   AiFillEye,
@@ -27,22 +18,31 @@ import {
 
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog";
-import { Toast } from "primereact/toast";
 import { useAnnouncements } from "../../hooks/useAnnouncements";
 import ModalAnnouncement from "../../components/announcement/ModalAnnouncement";
-import { FaPlus } from "react-icons/fa";
-import { BiSearch } from "react-icons/bi";
 import { IAnnouncement } from "../../types/announcement/announcement";
-import { data } from "autoprefixer";
+import { BiCheck, BiSearch } from "react-icons/bi";
+import { FaExclamationTriangle, FaPlus } from "react-icons/fa";
+import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
+import { IoClose } from "react-icons/io5";
+import { Tag } from "primereact/tag";
 
-const filterValue = { value: null, matchMode: FilterMatchMode.CONTAINS };
+type TFilterValue = {
+  value: string | null;
+  matchMode: FilterMatchMode;
+};
+
+const filterValue: TFilterValue = {
+  value: null,
+  matchMode: FilterMatchMode.CONTAINS,
+};
 
 const initialStateFilters = {
-  global: filterValue,
-  title: filterValue,
-  description: filterValue,
-  category: filterValue,
-  date: filterValue,
+  global: { ...filterValue },
+  title: { ...filterValue },
+  description: { ...filterValue },
+  category: { ...filterValue },
+  date: { ...filterValue },
 };
 
 export interface LazyTableState {
@@ -56,19 +56,17 @@ export interface LazyTableState {
 }
 
 const Announcements = () => {
-  const [lazyState, setlazyState] = useState<LazyTableState>({
+  /* const [lazyState, setlazyState] = useState<LazyTableState>({
     first: 0,
     rows: 10,
     page: 1,
     sortField: undefined,
     sortOrder: undefined,
     filters: initialStateFilters,
-  });
+  }); */
 
-  const { announcementsQuery } = useAnnouncements({
-    params: {
-      columnsFilter: lazyState,
-    },
+  const { announcementsQuery, announcementDeleteMutation } = useAnnouncements({
+    params: {},
     query: ["announcementsQuery"],
   });
 
@@ -81,6 +79,9 @@ const Announcements = () => {
     DataTableExpandedRows | DataTableValueArray | undefined
   >(undefined);
 
+  const [globalFilterValue, setGlobalFilterValue] = useState<string>("");
+  const [filters, setFilters] = useState(initialStateFilters);
+
   const hideDialog = () => {
     setIdAnnouncement(undefined);
     setDialogAnnouncement(false);
@@ -91,13 +92,42 @@ const Announcements = () => {
     setDialogAnnouncement(true);
   };
 
+  const onGlobalFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    const _filters = { ...filters };
+
+    _filters["global"].value = value;
+    console.log(_filters);
+    setFilters(_filters);
+    setGlobalFilterValue(value);
+  };
+
   const header = (
     <>
-      <h2>Listado de Anuncios</h2>
+      <div className="flex flex-wrap gap-2 justify-between items-center">
+        <h4 className="!m-0 uppercase">Comunicados</h4>
+        <span className="p-input-icon-left flex  items-center">
+          <BiSearch size={15} />
+          <InputText
+            value={globalFilterValue}
+            onChange={onGlobalFilterChange}
+            placeholder="Buscar..."
+          />
+        </span>
+      </div>
+      <div className="mt-2">
+        <Button
+          label="Nuevo"
+          icon={<FaPlus className="mr-2" />}
+          rounded
+          outlined
+          className="mr-2"
+          severity="success"
+          onClick={() => openDialog("")}
+        />
+      </div>
     </>
   );
-
-  const [filters, setFilters] = useState(initialStateFilters);
 
   const formatDateToString = (date: Date) =>
     date.toLocaleDateString("es-Es", {
@@ -131,7 +161,7 @@ const Announcements = () => {
   const rowExpansionTemplate = (data: IAnnouncement) => {
     return (
       <div className="p-2 flex flex-col">
-        <label>LIKES {data.like}</label>
+        <label>LIKES {data.like || 0}</label>
         <label>PRIORIDAD {data.priority ? "SI" : "NO"}</label>
         <label>SUPERPRIORIDAD {data.superpriority ? "SI" : "NO"}</label>
       </div>
@@ -143,7 +173,7 @@ const Announcements = () => {
     option: ColumnBodyOptions
   ) => {
     return (
-      <div className="flex flex-wrap ">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-5 xl:gap-0">
         <Button
           text
           icon={<AiFillEye size={20} />}
@@ -178,7 +208,7 @@ const Announcements = () => {
           tooltipOptions={{
             position: "top",
           }}
-          //   onClick={() => mostrarEliminarNoticiaDialogo(rowData)}
+          onClick={() => confirmDeleteArea(rowData)}
         />
         <Button
           text
@@ -196,46 +226,56 @@ const Announcements = () => {
     );
   };
 
-  const onFilterApplyClick = (e: ColumnFilterApplyClickEvent) => {
+  const bodyCategoryTemplate = (rowData: IAnnouncement) => {
+    return (
+      <Tag value={rowData.category} className="max-w-[8rem] text-ellipsis" />
+    );
+  };
+
+  /* const onFilterApplyClick = (e: ColumnFilterApplyClickEvent) => {
     setFilters({
       ...initialStateFilters,
       //@ts-ignore
       [e.field]: { ...filterValue, value: e.constraints.value },
     });
-  };
+  }; */
 
-  const onPage = (event: DataTablePageEvent) => {
-    setlazyState(event);
-    console.log(event, "ONPAGE");
-  };
-
-  const onSort = (event: DataTableSortEvent) => {
-    setlazyState(event);
-    console.log(event, "ONP SORT");
-  };
-
-  const onFilter = (event: DataTableFilterEvent) => {
-    event["first"] = 0;
-    setlazyState(event);
-    console.log(event, "ON FILTER");
+  const confirmDeleteArea = (data: IAnnouncement) => {
+    confirmDialog({
+      message: "Estas seguro de eliminar?",
+      header: "Confirmar",
+      acceptClassName: "p-button-danger",
+      rejectClassName: "p-button-secondary",
+      acceptLabel: "Si",
+      icon: <FaExclamationTriangle size={20} className="mr-2" />,
+      acceptIcon: <BiCheck size={20} className="mr-2" />,
+      rejectIcon: <IoClose size={20} className="mr-2" />,
+      accept: async () => {
+        await announcementDeleteMutation.mutateAsync(data.id || "");
+      },
+    });
   };
 
   return (
     <div className="datatable-scroll-demo">
+      <ConfirmDialog />
       <div className="card">
         <DataTable
-          value={announcementsQuery.data}
-          paginator
           dataKey="id"
           frozenWidth="2"
           scrollable
+          removableSort
+          paginator
+          value={announcementsQuery.data}
           loading={announcementsQuery.isLoading}
-          rowsPerPageOptions={[2, 5, 10, 25, 50]}
           header={header}
-          // filters={filters}
+          filters={filters}
           emptyMessage="Sin Datos."
           paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
-          currentPageReportTemplate="Viendo {first} a {last} de {totalRecords} Noticias"
+          currentPageReportTemplate="Viendo {first} a {last} de {totalRecords} registros"
+          rowsPerPageOptions={[10, 25, 50]}
+          rows={10}
+          globalFilterFields={["title", "description"]}
           //
           /*           filterDisplay="row"
           lazy
@@ -247,8 +287,8 @@ const Announcements = () => {
           sortField={lazyState.sortField}
           //@ts-ignore
           sortOrder={lazyState.sortOrder} */
-          onFilter={onFilter}
-          filters={lazyState.filters}
+          //  onFilter={onFilter}
+          //  filters={lazyState.filters}
           expandedRows={expandedRows}
           onRowToggle={(e) => setExpandedRows(e.data)}
           rowExpansionTemplate={rowExpansionTemplate}
@@ -260,11 +300,12 @@ const Announcements = () => {
             field="title"
             header="Titulo"
             sortable
-            filter
+
+            /*   filter
             filterPlaceholder="Buscar Titulo"
             showFilterMatchModes={false}
-            onFilterApplyClick={onFilterApplyClick}
-            showFilterMenuOptions={false}
+             onFilterApplyClick={onFilterApplyClick}
+            showFilterMenuOptions={false} */
           />
 
           <Column
@@ -273,25 +314,35 @@ const Announcements = () => {
             header="Descripcion"
             body={bodyDescriptionTemplate}
             sortable
-            filter
+            /*  filter
             filterPlaceholder="Buscar Descripcion"
             showFilterMatchModes={false}
             onFilterApplyClick={(x) => {
               console.log(x);
             }}
-            showFilterMenuOptions={false}
-            style={{ minWidth: "200px" }}
+            showFilterMenuOptions={false} */
           />
-          <Column field="category" header="Categoria" />
+          <Column
+            field="category"
+            header="Categoria"
+            body={bodyCategoryTemplate}
+            sortable
+            align={"center"}
+          />
 
-          <Column field="date" header="Publicacion" body={bodyDateTemplate} />
+          <Column
+            field="date"
+            header="Publicacion"
+            body={bodyDateTemplate}
+            sortable
+          />
           <Column
             body={bodyActionsTemplate}
             header="Acciones"
             field="id"
             frozen
-            style={{ minWidth: "150px" }}
             alignFrozen="right"
+            className="max-w-[15rem] xl:max-w-[10rem]"
           />
         </DataTable>
       </div>

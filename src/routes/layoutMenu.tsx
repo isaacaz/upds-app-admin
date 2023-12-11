@@ -12,14 +12,16 @@ export const menu: AppMenuItem[] = [
   {
     label: "Admin",
     items: [
-      { label: "Noticia", icon: <AiOutlineUnorderedList />, to: "/noticia" },
+      {
+        label: "Comunicados",
+        icon: <AiOutlineUnorderedList />,
+        to: "/comunicados",
+      },
       {
         label: "Calendario Académico",
         icon: <BiCalendar />,
         to: "/calendario-academico",
       },
-      /*             { label: "Evento", icon: <AiOutlineUnorderedList />, to: '/evento' }, */
-      { label: "Banner", icon: <AiOutlineUnorderedList />, to: "/banner" },
       /*        { label: "UpdsResponde", icon: <AiOutlineUnorderedList />, to: '/updsresponde' }, */
       { label: "Chat UPDS", icon: <BiChat />, to: "/chat" },
       {

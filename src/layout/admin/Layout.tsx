@@ -139,14 +139,11 @@ const Layout = () => {
       <p className="a"></p>
       <div className={containerClass}>
         <AppTopbar ref={topbarRef} />
-        <div
-          ref={sidebarRef}
-          className="layout-sidebar"
-        >
+        <div ref={sidebarRef} className="layout-sidebar">
           <AppSidebar />
         </div>
-        <div className="layout-main-container h-full">
-          <div className="layout-main card">
+        <div className="layout-main-container">
+          <div className="card">
             {/* <Navegacion
               className="mb-2"
               inicio="/home"

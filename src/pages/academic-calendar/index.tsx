@@ -1,0 +1,278 @@
+import { useState } from "react";
+import FullCalendar from "@fullcalendar/react";
+import dayGridPlugin from "@fullcalendar/daygrid"; // a plugin!
+import interactionPlugin from "@fullcalendar/interaction"; // needed for dayClick
+import listPlugin from "@fullcalendar/list";
+import multiMonthPlugin from "@fullcalendar/multimonth";
+
+import { Button } from "primereact/button";
+import {
+  addHours,
+  endOfDay,
+  isBefore,
+  isToday,
+  startOfDay,
+  subDays,
+} from "date-fns";
+import { Dialog } from "primereact/dialog";
+import {
+  DateSelectArg,
+  DateSpanApi,
+  DatesSetArg,
+  EventClickArg,
+  EventContentArg,
+  EventDropArg,
+} from "@fullcalendar/core/index.js";
+import { Tooltip } from "primereact/tooltip";
+import { ProgressSpinner } from "primereact/progressspinner";
+import { useAcademicCalendar } from "../../hooks/useAcademicCalendar";
+import { IAcademicCalendar } from "../../types/academic-calendar/academic-calendar";
+import ModalAcademicCalendar from "../../components/academic-calendar/ModalAcademicCalendar";
+
+const AcademicCalendar = () => {
+  const [selectedDate, setSelectedDate] = useState(new Date());
+
+  const { academicCalendarsQuery, academicCalendarUpdateMutation } =
+    useAcademicCalendar({
+      params: {
+        typeCalendar: "Presencial",
+        selectedDate,
+      },
+      query: ["academicCalendarsQuery"],
+    });
+
+  const [visibleModal, setVisibleModal] = useState(false);
+  const [selectedEvento, setSelectedEvento] = useState<
+    Partial<IAcademicCalendar>
+  >({});
+
+  const toggleModal = (manual?: boolean) => {
+    if (!manual) setVisibleModal(!visibleModal);
+    else setVisibleModal(manual);
+  };
+
+  const handleEventClick = (eventInfo: EventClickArg) => {
+    const { title, id, backgroundColor, start, end } = eventInfo.event;
+
+    const reservation = eventInfo.event.extendedProps as IAcademicCalendar;
+
+    setSelectedEvento({
+      ...reservation,
+      id: id,
+      title,
+      color: backgroundColor,
+      start: start as Date,
+      end: end as Date,
+    });
+    toggleModal();
+  };
+
+  const handleResizeClick = async (eventInfo: any) => {
+    const event = eventInfo.event;
+
+    console.log({
+      id: eventInfo.event.id,
+      start: eventInfo.event.start || undefined,
+      end: eventInfo.event.end || undefined,
+    });
+
+    return;
+  };
+
+  const handleDragDrop = async (eventInfo: EventDropArg) => {
+    const event = eventInfo.event;
+
+    if (!event.start || !event.end) return;
+
+    try {
+      await academicCalendarUpdateMutation.mutateAsync({
+        id: event.id,
+        start: event.start,
+        end: event.end,
+        //   startDetail: detailDate(event.start),
+        //   endDetail: detailDate(event.end),
+      });
+    } catch {
+      eventInfo.revert();
+    }
+
+    /*    const newActividad = {
+      idEvento: event.extendedProps.idEvento,
+      title: event.title,
+      color: event.backgroundColor,
+      start: parseFechaFullCalendar(event.start),
+      end: parseFechaFullCalendar(
+        event.end != null ? subDays(event.end, 1) : event.start
+      ),
+    }; */
+
+    /*   await toast.promise(updateEvento(newActividad), {
+      loading: "Guardando actividad",
+      success: "Se ha guardado correctamente!",
+      error: "Hubo un error al guardar :(",
+    }); */
+  };
+
+  const handleSelect = (date: DateSelectArg) => {
+    let start;
+
+    if (isToday(date.start)) {
+      start = addHours(new Date(), 2);
+    } else {
+      start = startOfDay(date.start);
+    }
+    const end = endOfDay(subDays(date.end, 1));
+
+    setSelectedEvento({
+      start,
+      end,
+      color: "a6a7ad",
+      state: true,
+    });
+
+    toggleModal();
+  };
+
+  const onNewEvento = () => {
+    setSelectedEvento({
+      state: true,
+    });
+    toggleModal();
+  };
+
+  const today = startOfDay(new Date());
+  const isDatePast = (date: Date) => isBefore(date, today);
+  const eventAllow = (event: DateSpanApi) => !isDatePast(event.start);
+
+  const renderEvent = (eventInfo: EventContentArg) => {
+    const event = eventInfo.event;
+
+    const reservation = {
+      ...eventInfo.event.extendedProps,
+      id: event.id,
+      color: event.backgroundColor,
+      start: event.start,
+      end: event.end,
+      title: event.title,
+    } as IAcademicCalendar;
+
+    return (
+      <>
+        <Tooltip
+          className="!z-[99999999] "
+          target={`.event-tooltip-${eventInfo.event.id}`}
+          position="top"
+          autoHide={false}
+          pt={{
+            text: {
+              className:
+                "p-3 text-black  dark:text-white bg-white dark:bg-[#0b213f] shadow-xl border dark:border-[#173c70]  ",
+            },
+          }}
+        >
+          {/*  <DetailReservation reservation={reservation} /> */}
+          HOLA WAPO
+        </Tooltip>
+
+        <p
+          className={`mr-1 p-1 w-full event-tooltip-${eventInfo.event.id} text-white !block overflow-hidden`}
+          style={{
+            backgroundColor: "#" + eventInfo.backgroundColor,
+          }}
+        >
+          {" "}
+          <b>{eventInfo.timeText}</b>{" "}
+          <span className="max-w-[1px]"> {eventInfo.event.title}</span> -{" "}
+          {eventInfo.event.extendedProps.description}
+        </p>
+      </>
+    );
+  };
+
+  const handleDatesSet = (arg: DatesSetArg) => {
+    setSelectedDate(arg.view.calendar.getDate());
+  };
+
+  return (
+    <>
+      <Button onClick={() => toggleModal()} label="CREAR" />
+
+      {visibleModal && (
+        <Dialog
+          blockScroll
+          visible={visibleModal}
+          style={{ width: "32rem" }}
+          header="Area"
+          //onHide={hideDialog}
+          onHide={onNewEvento}
+        >
+          <ModalAcademicCalendar
+            reservation={selectedEvento as IAcademicCalendar}
+            hideDialog={toggleModal}
+          />
+        </Dialog>
+      )}
+
+      <div className="relative">
+        <FullCalendar
+          // initialDate={new Date("12/12/2023")}
+          plugins={[
+            multiMonthPlugin,
+            dayGridPlugin,
+            listPlugin,
+            interactionPlugin,
+          ]}
+          /*   validRange={{
+            start: new Date(),
+          }} */
+          // dayCellClassNames={(s) => {
+          //   return s.isPast ? "bg-red-100" : "";
+          // }}
+          // eventAllow={eventAllow}
+          // selectAllow={eventAllow}
+          initialView="dayGridMonth"
+          events={academicCalendarsQuery.data}
+          // showNonCurrentDates={false}
+          selectable
+          dayMaxEvents
+          select={handleSelect}
+          eventClick={handleEventClick}
+          locale={"es"}
+          firstDay={1}
+          moreLinkText={"mas"}
+          buttonText={{
+            today: "Hoy",
+            "all-day": "Todo el dia",
+            multiMonthYear: "Año",
+            dayGridMonth: "Mes",
+            listMonth: "Lista",
+          }}
+          views={{
+            multiMonthFourMonth: {
+              type: "multiMonth",
+              duration: { months: 12 },
+            },
+          }}
+          headerToolbar={{
+            center: "title",
+            left: "dayGridMonth,listMonth",
+          }}
+          editable
+          eventResizableFromStart
+          eventResize={handleResizeClick}
+          eventDrop={handleDragDrop}
+          eventContent={renderEvent}
+          datesSet={handleDatesSet}
+        />
+
+        {academicCalendarsQuery.isLoading && (
+          <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 flex items-center justify-center z-[999999]">
+            <ProgressSpinner />
+          </div>
+        )}
+      </div>
+    </>
+  );
+};
+
+export default AcademicCalendar;

@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, RouteObject } from "react-router-dom";
 import { Layout } from "../layout/admin";
 
 import Login from "../pages/auth/Login";
@@ -14,8 +14,12 @@ import CalendarioAcademico from "../pages/calendario-academico";
 import Faq from "../pages/faq";
 import FaqForm from "../pages/faq/form";
 import Announcements from "../pages/announcements";
+import AcademicCalendar from "../pages/academic-calendar";
 
-const rutasProtegidas = [
+import NewChat from "../pages/chat/index";
+import ChatId from "../pages/chat/chatId";
+
+const rutasProtegidas: RouteObject[] = [
   {
     path: "/",
     element: <Layout />,
@@ -25,7 +29,7 @@ const rutasProtegidas = [
         element: <Home />,
       },
       {
-        path: "noticia",
+        path: "comunicados",
         element: <Announcements />,
       },
       {
@@ -38,11 +42,17 @@ const rutasProtegidas = [
       },
       {
         path: "chat",
-        element: <Chat />,
+        element: <NewChat />,
+        children: [
+          {
+            path: ":id",
+            element: <ChatId />,
+          },
+        ],
       },
       {
         path: "calendario-academico",
-        element: <CalendarioAcademico />,
+        element: <AcademicCalendar />,
       },
       {
         path: "faq",

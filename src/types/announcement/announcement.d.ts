@@ -1,4 +1,5 @@
 import { IArea } from "../common-area/common-area";
+import { TUploadFile } from "../storage/storage";
 import { IUserAccount } from "../user";
 
 export interface IAnnouncement {
@@ -11,7 +12,8 @@ export interface IAnnouncement {
     priority: boolean;
     superpriority: boolean;
     moreInfoUrl: string;
-    image: string;
+    image: TUploadFile
+    images: TUploadFile[];
     filename: string;
     state: boolean;
 }

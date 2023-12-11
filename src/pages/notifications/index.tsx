@@ -118,7 +118,7 @@ const Notifications = () => {
   const bodyActionsTemplate = (rowData: IAnnouncement) => {
     return (
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-5 xl:gap-0">
-        <Button
+        {/* <Button
           text
           icon={<AiFillEdit size={20} />}
           rounded
@@ -129,7 +129,7 @@ const Notifications = () => {
             position: "top",
           }}
           onClick={() => openDialog(rowData.id || "")}
-        />
+        /> */}
         <Button
           text
           icon={<AiFillDelete size={20} />}
@@ -165,9 +165,24 @@ const Notifications = () => {
       acceptClassName: "p-button-danger",
       rejectClassName: "p-button-secondary",
       acceptLabel: "Si",
-      icon: <FaExclamationTriangle size={20} className="mr-2" />,
-      acceptIcon: <BiCheck size={20} className="mr-2" />,
-      rejectIcon: <IoClose size={20} className="mr-2" />,
+      icon: (
+        <FaExclamationTriangle
+          size={20}
+          className="mr-2"
+        />
+      ),
+      acceptIcon: (
+        <BiCheck
+          size={20}
+          className="mr-2"
+        />
+      ),
+      rejectIcon: (
+        <IoClose
+          size={20}
+          className="mr-2"
+        />
+      ),
       accept: async () => {
         await notificationDeleteMutation.mutateAsync(data.id || "");
       },
@@ -275,9 +290,16 @@ const ModalNotification: React.FC<PropsModal> = ({ hideDialog }) => {
     hideDialog();
   };
   return (
-    <form className="space-y-6" action="#" onSubmit={handleSubmit(onSubmit)}>
+    <form
+      className="space-y-6"
+      action="#"
+      onSubmit={handleSubmit(onSubmit)}
+    >
       <div>
-        <label htmlFor="title" className="block mb-2 text-sm font-medium ">
+        <label
+          htmlFor="title"
+          className="block mb-2 text-sm font-medium "
+        >
           Titulo
         </label>
 
@@ -285,10 +307,10 @@ const ModalNotification: React.FC<PropsModal> = ({ hideDialog }) => {
           className={clsx([
             "w-full",
             {
-              "p-invalid": errors.title,
+              "p-invalid": errors.title || watch("title").length >= 100,
             },
           ])}
-          maxLength={40}
+          maxLength={100}
           autoComplete="off"
           {...register("title", {
             required: "El titulo es obligatorio",
@@ -297,10 +319,10 @@ const ModalNotification: React.FC<PropsModal> = ({ hideDialog }) => {
         <small
           className={clsx({
             "text-gray-400": errors?.title,
-            "text-red-500": watch("title").length >= 40,
+            "text-red-500": watch("title").length >= 100,
           })}
         >
-          {watch("title")?.length}/40
+          {watch("title")?.length}/100
         </small>
 
         {errors.title ? (
@@ -308,15 +330,23 @@ const ModalNotification: React.FC<PropsModal> = ({ hideDialog }) => {
         ) : null}
       </div>
       <div>
-        <label htmlFor="password" className="block mb-2 text-sm font-medium e">
+        <label
+          htmlFor="password"
+          className="block mb-2 text-sm font-medium e"
+        >
           Mensaje
         </label>
 
         <InputTextarea
-          className="w-full"
+          className={clsx([
+            "w-full",
+            {
+              "p-invalid": errors?.body || watch("body").length >= 300,
+            },
+          ])}
           rows={4}
           autoResize
-          maxLength={400}
+          maxLength={300}
           {...register("body", {
             required: "El titulo es obligatorio",
           })}
@@ -324,10 +354,10 @@ const ModalNotification: React.FC<PropsModal> = ({ hideDialog }) => {
         <small
           className={clsx({
             "text-gray-400": errors?.body,
-            "text-red-500": watch("body").length >= 400,
+            "text-red-500": watch("body").length >= 300,
           })}
         >
-          {watch("body")?.length}/400
+          {watch("body")?.length}/300
         </small>
 
         {errors.body ? (

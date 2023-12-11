@@ -116,7 +116,6 @@ const getData = async (id: string) => {
   try {
     const docRef = doc(FirebaseDB, DB_ANNOUNCEMENTS_KEY, id + "");
     const docSnap = await getDoc(docRef);
-    console.log(id);
 
     const data = docSnap.data() as IAnnouncement;
     return {

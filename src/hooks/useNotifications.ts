@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { firebaseError } from "../firebase/errors";
 import notificationService from "../services/notificationService";
+import cloudMessaginService from "../services/cloudMessaginService";
+import { INotification } from "../types/notification/notification";
 
 type QueryType = "notificationsQuery" | "notificationQuery";
 
@@ -33,21 +35,33 @@ export const useNotifications = (props: HookProps) => {
   });
 
   const notificationCreateMutation = useMutation({
-    mutationFn: async (data: any) => {
+    mutationFn: async (data: INotification) => {
       try {
-        return await toast.promise(notificationService.insertData(data), {
-          loading: "Creating notification....",
+
+        const onCreateNotification = async () => {
+          await notificationService.insertData(data)
+          const { title, body, to } = data
+
+          await cloudMessaginService.sendNotification({
+            title,
+            body,
+            to
+          })
+        }
+
+        return await toast.promise(onCreateNotification(), {
+          loading: "Creando Notificacion....",
           error: (e: any) =>
             firebaseError[e.message] ||
             e.message ||
-            "There was an error creating the notification",
-          success: "Notification created successfully",
+            "Hubo un error al crear la notificacion",
+          success: "Notificacion creada con exito\nLos usuarios recibiran pronto la notificacion",
         });
       } catch (e: any) {
         throw new Error(
           firebaseError[e.message] ||
-            e.message ||
-            "There was an error creating the notification"
+          e.message ||
+          "There was an error creating the notification"
         );
       }
     },

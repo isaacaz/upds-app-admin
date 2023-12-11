@@ -1,7 +1,7 @@
 type SendNotificationProps = {
   title: string;
   body: string;
-  to: string;
+  to?: string;
 };
 
 const sendNotification = async ({
@@ -38,14 +38,14 @@ const sendNotification = async ({
 type SendNotificationDeviceProps = {
   title: string;
   body: string;
-  to: string;
+  to?: string;
   device: string;
 };
 
 const sendNotificationDevice = async ({
   title,
   body,
-  to,
+  to = "",
   device,
 }: SendNotificationDeviceProps) => {
   const firebaseKey = import.meta.env.VITE_FIREBASE_KEY;

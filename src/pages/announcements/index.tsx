@@ -138,7 +138,7 @@ const Announcements = () => {
   const bodyImageTemplate = (data: IAnnouncement) => {
     return (
       <Image
-        src={data.image}
+        src={data.image.url}
         alt={data.title}
         preview
         className="w-20"
@@ -228,7 +228,10 @@ const Announcements = () => {
 
   const bodyCategoryTemplate = (rowData: IAnnouncement) => {
     return (
-      <Tag value={rowData.category} className="max-w-[8rem] text-ellipsis" />
+      <Tag
+        value={rowData.category}
+        className="max-w-[8rem] text-ellipsis"
+      />
     );
   };
 
@@ -247,9 +250,24 @@ const Announcements = () => {
       acceptClassName: "p-button-danger",
       rejectClassName: "p-button-secondary",
       acceptLabel: "Si",
-      icon: <FaExclamationTriangle size={20} className="mr-2" />,
-      acceptIcon: <BiCheck size={20} className="mr-2" />,
-      rejectIcon: <IoClose size={20} className="mr-2" />,
+      icon: (
+        <FaExclamationTriangle
+          size={20}
+          className="mr-2"
+        />
+      ),
+      acceptIcon: (
+        <BiCheck
+          size={20}
+          className="mr-2"
+        />
+      ),
+      rejectIcon: (
+        <IoClose
+          size={20}
+          className="mr-2"
+        />
+      ),
       accept: async () => {
         await announcementDeleteMutation.mutateAsync(data.id || "");
       },
@@ -293,9 +311,16 @@ const Announcements = () => {
           onRowToggle={(e) => setExpandedRows(e.data)}
           rowExpansionTemplate={rowExpansionTemplate}
         >
-          <Column expander style={{ width: "5rem" }} />
+          <Column
+            expander
+            style={{ width: "5rem" }}
+          />
 
-          <Column field="image" body={bodyImageTemplate} header="Imagen" />
+          <Column
+            field="image"
+            body={bodyImageTemplate}
+            header="Imagen"
+          />
           <Column
             field="title"
             header="Titulo"
@@ -361,7 +386,10 @@ const Announcements = () => {
         maximizable
         blockScroll
       >
-        <ModalAnnouncement id={idAnnouncement} hideDialog={hideDialog} />
+        <ModalAnnouncement
+          id={idAnnouncement}
+          hideDialog={hideDialog}
+        />
       </Dialog>
     </div>
   );

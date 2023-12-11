@@ -5,6 +5,7 @@ import { IAnnouncement } from "../types/announcement/announcement";
 import storageService from "../services/storageService";
 import { firebaseError } from "../firebase/errors";
 import { LazyTableState } from "../pages/announcements";
+import { TUploadFile } from "../types/storage/storage";
 
 type QueryType = "announcementsQuery" | "announcementQuery";
 
@@ -51,27 +52,39 @@ export const useAnnouncements = (props: HookProps) => {
 
   const announcementCreateMutation = useMutation({
     mutationFn: async (data: PropsCreate) => {
+
       const creacion = async () => {
         if (data.files?.length) {
           const id = await announcementService.insertData(data.data);
-          const image = await storageService.onUploadFile(
-            data.files[0],
-            [id],
-            "images"
-          );
+
+          const PromiseImages = data.files.map(async (file) => {
+            return await storageService.onUploadFile(
+              file,
+              [id],
+              "images"
+            );
+          })
+
+          const images = await Promise.all(PromiseImages)
+
           await announcementService.updateData({
             id,
-            image,
+            image: images[0],
+            images,
             filename: data.files[0].name,
           });
         } else {
-          const image =
-            "https://www.upds.edu.bo/wp-content/uploads/2020/10/upds_logo-1-1-1.png";
+          const image = {
+            filename: "default-image.jpg",
+            ref: 'images/default-image.JPG',
+            url: 'https://firebasestorage.googleapis.com/v0/b/upds-app-5acec.appspot.com/o/images%2Fdefault-image.JPG?alt=media&token=039de8a4-8715-48d9-9e43-7ec5da3d7f7d'
+          }
           const filename = "default-image.png";
 
           await announcementService.insertData({
             ...data.data,
             image,
+            images: [image],
             filename,
           });
         }
@@ -89,8 +102,8 @@ export const useAnnouncements = (props: HookProps) => {
       } catch (e: any) {
         throw new Error(
           firebaseError[e.message] ||
-            e.message ||
-            "Hubo un error al crear la reserva"
+          e.message ||
+          "Hubo un error al crear la reserva"
         );
       }
     },
@@ -165,11 +178,43 @@ export const useAnnouncements = (props: HookProps) => {
     },
   });
 
+  const deleteImageMutation = useMutation({
+    mutationFn: ({ data, image }: { data: IAnnouncement, image: TUploadFile }) => {
+      const deleteFile = async () => {
+        if (image.ref !== "images/default-image.JPG") {
+          await storageService.onDeleteFile(image.ref)
+          const images = data.images.filter(img => img.ref !== image.ref)
+          await announcementService.updateData({
+            id: data.id,
+            images
+          })
+        } else {
+          throw new Error("No puedes eliminar la imagen por defecto")
+        }
+      }
+
+      return toast.promise(deleteFile(), {
+        loading: "Eliminando imagen....",
+        error: (e) => e.message || "Hubo un error al eliminar el comunicado",
+        success: "Imagen eliminada",
+      });
+    },
+    onSuccess: (x, data) => {
+      console.log(x)
+      client.invalidateQueries({
+        queryKey: ["announcement", data.data.id],
+      });
+    },
+    onError: (error: any) => {
+      console.log(error);
+    },
+  });
   return {
     announcementsQuery,
     announcementQuery,
     announcementCreateMutation,
     announcementUpdateMutation,
     announcementDeleteMutation,
+    deleteImageMutation
   };
 };

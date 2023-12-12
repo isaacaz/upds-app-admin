@@ -14,7 +14,7 @@ export interface IAcademicCalendar {
   rangeDates?: [Date | null, Date | null];
 }
 
-export type TTypeCalendar = "Presencial" | "Semipresencial" | "Eventos";
+export type TTypeCalendar = "Presencial" | "Semipresencial" | "Eventos" | "Todos";
 
 export interface IDetailDate {
   year: number;

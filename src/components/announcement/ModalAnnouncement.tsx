@@ -130,42 +130,6 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
     },
   });
 
-  const {
-    getRootProps: getRootProps2,
-    getInputProps: getInputProps2,
-    isDragActive: isDragActive2,
-    isFocused,
-  } = useDropzone({
-    accept: {
-      "image/*": [],
-    },
-    maxFiles: 10,
-    maxSize: 100000 * 10,
-    onDropRejected: (rejectedFiles, x) => {
-      rejectedFiles.map((file) =>
-        toast.error(
-          `El archivo: ${file.file.name} no es valido ${file.errors[0].message}`
-        )
-      );
-    },
-    onDrop: (acceptedFiles) => {
-      const validFiles = acceptedFiles.filter(
-        (file) => file.size <= 100000 * 10
-      );
-
-      setFiles(
-        //@ts-ignore
-        validFiles.map((file) =>
-          Object.assign(file, {
-            preview: URL.createObjectURL(file),
-          })
-        )
-      );
-    },
-  });
-
-  console.log({ isDragActive, isDragActive2 });
-
   useEffect(() => {
     return () => files.forEach((file) => URL.revokeObjectURL(file.preview));
   }, []);
@@ -251,13 +215,10 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="p-fluid flex-col space-y-8 mt-5 "
-          /*  onDragOver={(e) => handleDragOver(e)}
-        onDrop={(e) => handleDrop(e)} */
         >
           <section className="flex flex-col">
             <div
-              /*  {...getRootProps2()} */
-              className="dropzone !z-[999999999] !rounded-xl"
+              className="dropzone !z-[999999999] !rounded-xl  bg-transparent"
               onClick={open}
             >
               <input {...getInputProps()} />
@@ -278,7 +239,7 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
                   className={clsx([
                     "transition-all duration-500 group-hover/item:text-lg group-hover/item:font-bold",
                     {
-                      "text-lg font-bold": isDragActive2,
+                      "text-lg font-bold": isDragActive,
                     },
                   ])}
                 >
@@ -301,6 +262,7 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
                   style={{
                     width: "10rem",
                   }}
+                  className="!z-0"
                 >
                   <Image
                     preview

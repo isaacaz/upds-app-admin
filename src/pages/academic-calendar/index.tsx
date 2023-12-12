@@ -26,16 +26,25 @@ import {
 import { Tooltip } from "primereact/tooltip";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { useAcademicCalendar } from "../../hooks/useAcademicCalendar";
-import { IAcademicCalendar } from "../../types/academic-calendar/academic-calendar";
+import {
+  IAcademicCalendar,
+  TTypeCalendar,
+} from "../../types/academic-calendar/academic-calendar";
 import ModalAcademicCalendar from "../../components/academic-calendar/ModalAcademicCalendar";
+import { Card } from "primereact/card";
+import { Dropdown } from "primereact/dropdown";
+
+const tiposCalendario = ["Todos", "Presencial", "Semipresencial", "Eventos"];
 
 const AcademicCalendar = () => {
   const [selectedDate, setSelectedDate] = useState(new Date());
 
+  const [typeCalendar, setTypeCalendar] = useState<TTypeCalendar>("Todos");
+
   const { academicCalendarsQuery, academicCalendarUpdateMutation } =
     useAcademicCalendar({
       params: {
-        typeCalendar: "Presencial",
+        typeCalendar,
         selectedDate,
       },
       query: ["academicCalendarsQuery"],
@@ -193,17 +202,41 @@ const AcademicCalendar = () => {
     setSelectedDate(arg.view.calendar.getDate());
   };
 
+  const header = () => {
+    return (
+      <div className="flex justify-between items-center">
+        <Button
+          onClick={() => toggleModal()}
+          label="CREAR"
+        />
+        <span className="p-float-label">
+          <Dropdown
+            className="min-w-[10rem]"
+            options={tiposCalendario}
+            value={typeCalendar}
+            onChange={(x) => setTypeCalendar(x.value)}
+          />
+          <label htmlFor="">Tipo Calendario</label>
+        </span>
+      </div>
+    );
+  };
+
   return (
     <>
-      <Button onClick={() => toggleModal()} label="CREAR" />
-
       {visibleModal && (
         <Dialog
           blockScroll
           visible={visibleModal}
-          style={{ width: "32rem" }}
-          header="Area"
+          contentClassName="w-full"
+          header="Evento Academico"
           //onHide={hideDialog}
+          pt={{
+            root: {
+              className:
+                "w-[100vw] sm:w-[70vw] md:w-[50vw] lg:w[40vw] max-w-xl",
+            },
+          }}
           onHide={onNewEvento}
         >
           <ModalAcademicCalendar
@@ -213,7 +246,10 @@ const AcademicCalendar = () => {
         </Dialog>
       )}
 
-      <div className="relative">
+      <Card
+        className="relative"
+        header={header}
+      >
         <FullCalendar
           // initialDate={new Date("12/12/2023")}
           plugins={[
@@ -270,7 +306,7 @@ const AcademicCalendar = () => {
             <ProgressSpinner />
           </div>
         )}
-      </div>
+      </Card>
     </>
   );
 };

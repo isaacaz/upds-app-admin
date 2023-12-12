@@ -38,29 +38,51 @@ const getAllDataQuery = async ({
 
     /* queryFilters.push() */
 
-    if (typeCalendar) {
-      //
-    }
-    if (selectedDate) {
-      const startDate = startOfMonth(selectedDate);
+    if (typeCalendar && typeCalendar !== 'Todos') {
+      if (selectedDate) {
+        const startDate = startOfMonth(selectedDate);
 
-      queryFilters.push(
-        and(
-          or(
-            and(
-              where("startDetail.year", "==", startDate.getFullYear()),
-              where("startDetail.month", "==", startDate.getMonth())
-            ),
-            and(
-              where("endDetail.year", "==", startDate.getFullYear()),
-              where("endDetail.month", "==", startDate.getMonth())
+        queryFilters.push(
+          and(
+            where("typeCalendar", 'array-contains', typeCalendar),
+            or(
+              and(
+                where("startDetail.year", "==", startDate.getFullYear()),
+                where("startDetail.month", "==", startDate.getMonth())
+              ),
+              and(
+                where("endDetail.year", "==", startDate.getFullYear()),
+                where("endDetail.month", "==", startDate.getMonth())
+              )
             )
           )
-        )
-      );
+        );
+
+      }
     } else {
-      //     queryFilters.push(where("idcondominium", "==", idcondominium));
+      if (selectedDate) {
+        const startDate = startOfMonth(selectedDate);
+
+        queryFilters.push(
+          and(
+            or(
+              and(
+                where("startDetail.year", "==", startDate.getFullYear()),
+                where("startDetail.month", "==", startDate.getMonth())
+              ),
+              and(
+                where("endDetail.year", "==", startDate.getFullYear()),
+                where("endDetail.month", "==", startDate.getMonth())
+              )
+            )
+          )
+        );
+      } else {
+        //     queryFilters.push(where("idcondominium", "==", idcondominium));
+      }
     }
+
+
 
     const finalQuery = query(dataRef, ...queryFilters);
 
@@ -84,10 +106,11 @@ const getAllDataQuery = async ({
     const data = await Promise.all(dataPromises);
     console.log(data);
     return data;
-  } catch (e) {
+  }
+  catch (e: any) {
     console.log(e);
   }
-};
+}
 
 const getData = async (id: string) => {
   const docRef = doc(FirebaseDB, DB_CALENDAR_KEY, id + "");

@@ -20,7 +20,7 @@ type Props = {
 const defaultProps: Props = {
   params: {
     selectedDate: new Date(),
-    typeCalendar: "Eventos",
+    typeCalendar: "Presencial",
   },
   query: [],
 };

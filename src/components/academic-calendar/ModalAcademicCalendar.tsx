@@ -184,7 +184,7 @@ const ModalAcademicCalendar = ({ reservation, hideDialog }: Props) => {
           />
         </div>
 
-        <div className="flex flex-col sm:flex-row  sm:justify-between gap-5 sm:gap-2 ">
+        {/*    <div className="flex flex-col sm:flex-row  sm:justify-between gap-5 sm:gap-2 ">
           <div>
             <Controller
               name="start"
@@ -239,7 +239,7 @@ const ModalAcademicCalendar = ({ reservation, hideDialog }: Props) => {
               )}
             />
           </div>
-        </div>
+        </div> */}
 
         <div>
           <Controller
@@ -248,12 +248,16 @@ const ModalAcademicCalendar = ({ reservation, hideDialog }: Props) => {
             rules={{ required: "La duracion del evento es requerido" }}
             render={({ field, fieldState: { error } }) => (
               <>
-                <Calendar
-                  {...field}
-                  selectionMode="range"
-                  dateFormat="dd/mm/yy"
-                  readOnlyInput
-                />
+                <span className="p-float-label">
+                  <Calendar
+                    {...field}
+                    selectionMode="range"
+                    dateFormat="dd/mm/yy"
+                    readOnlyInput
+                  />
+
+                  <label htmlFor="H">Fecha</label>
+                </span>
 
                 {error ? (
                   <small className="p-error">{error.message}</small>
@@ -271,7 +275,11 @@ const ModalAcademicCalendar = ({ reservation, hideDialog }: Props) => {
             render={({ field, fieldState: { error } }) => (
               <>
                 <span className="p-float-label ">
-                  <MultiSelect {...field} options={typesCalendar} />
+                  <MultiSelect
+                    {...field}
+                    display="chip"
+                    options={typesCalendar}
+                  />
                   <label htmlFor="title">Tipo de Calendario</label>
                 </span>
                 {error ? (
@@ -327,11 +335,7 @@ const ModalAcademicCalendar = ({ reservation, hideDialog }: Props) => {
     }
   }, [watch("state")]);
 
-  return (
-    <div style={{ maxWidth: 500, width: "95%", marginInline: "auto" }}>
-      {renderForm()}
-    </div>
-  );
+  return <div>{renderForm()}</div>;
 };
 
 export default ModalAcademicCalendar;

@@ -1,6 +1,7 @@
 type SendNotificationProps = {
   title: string;
   body: string;
+  image?: string;
   to?: string;
 };
 
@@ -10,6 +11,7 @@ const DEFAULT_TOPIC_NOTIFICATIONS = "upds-test";
 const sendNotification = async ({
   title,
   body,
+  image,
   to = "",
 }: SendNotificationProps) => {
   const firebaseKey = import.meta.env.VITE_FIREBASE_KEY;
@@ -18,7 +20,7 @@ const sendNotification = async ({
   const notification = {
     title,
     body,
-    //image: "https://tarija.upds.edu.bo/Proyecciones/Content/AppUpds/img/logo%203d.png"
+    image
   };
 
   await fetch(fcmEndpoint, {

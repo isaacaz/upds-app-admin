@@ -1,34 +1,22 @@
 import { useState } from "react";
 import { FilterMatchMode } from "primereact/api";
-import {
-  DataTable,
-  DataTableExpandedRows,
-  DataTableFilterMeta,
-  DataTableValueArray,
-} from "primereact/datatable";
-import { Column, ColumnBodyOptions } from "primereact/column";
+import { DataTable } from "primereact/datatable";
+import { Column } from "primereact/column";
 import { InputText } from "primereact/inputtext";
-import { Image } from "primereact/image";
-import {
-  AiFillEye,
-  AiFillEdit,
-  AiFillDelete,
-  AiOutlineSend,
-} from "react-icons/ai";
+import { AiFillDelete, AiOutlineSend } from "react-icons/ai";
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog";
-import ModalAnnouncement from "../../components/announcement/ModalAnnouncement";
-import { IAnnouncement } from "../../types/announcement/announcement";
 import { BiCheck, BiSearch } from "react-icons/bi";
 import { FaExclamationTriangle, FaPlus } from "react-icons/fa";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
 import { IoClose } from "react-icons/io5";
-import { Tag } from "primereact/tag";
 import { useNotifications } from "../../hooks/useNotifications";
 import { useForm } from "react-hook-form";
-import { INotification } from "../../types/notification/notification";
 import { InputTextarea } from "primereact/inputtextarea";
 import clsx from "clsx";
+import cloudMessaginService from "../../services/cloudMessaginService";
+import { INotification } from "../../types/notification/notification";
+import { useCloudMessaging } from "../../hooks/useCloudMessaging";
 
 type TFilterValue = {
   value: string | null;
@@ -53,6 +41,8 @@ const Notifications = () => {
     params: {},
     query: ["notificationsQuery"],
   });
+
+  const { sendNotificationMutation } = useCloudMessaging();
 
   const [dialogAnnouncement, setDialogAnnouncement] = useState(false);
 
@@ -111,11 +101,11 @@ const Notifications = () => {
     return date.toLocaleDateString("es-Es");
   };
 
-  const bodyDateTemplate = (data: IAnnouncement) => (
+  const bodyDateTemplate = (data: INotification) => (
     <p>{formatDateToString(data.date)}</p>
   );
 
-  const bodyActionsTemplate = (rowData: IAnnouncement) => {
+  const bodyActionsTemplate = (rowData: INotification) => {
     return (
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-5 xl:gap-0">
         {/* <Button
@@ -142,23 +132,24 @@ const Notifications = () => {
           }}
           onClick={() => confirmDelete(rowData)}
         />
+
         <Button
           text
           icon={<AiOutlineSend size={20} />}
           rounded
           outlined
-          tooltip="Reenviar Notificacion"
+          tooltip="Reenviar Notificación"
           severity="warning"
           tooltipOptions={{
             position: "top",
           }}
-          //  onClick={() => alert("NOTIFICAR NOTICIA")}
+          onClick={() => sendNotificationMutation.mutate(rowData)}
         />
       </div>
     );
   };
 
-  const confirmDelete = (data: IAnnouncement) => {
+  const confirmDelete = (data: INotification) => {
     confirmDialog({
       message: "Estas seguro de eliminar?",
       header: "Confirmar",

@@ -3,20 +3,18 @@ import { LayoutContext } from "./";
 
 const AppFooter = () => {
   // CONFIGURACION DE TEMA OSCURO PARA IMAGEN
-  //const { layoutConfig } = useContext(LayoutContext);
+  const { layoutConfig } = useContext(LayoutContext);
 
   return (
     <div className="layout-footer">
       <img
-        src={
-          "https://static.vecteezy.com/system/resources/previews/000/547/230/original/real-estate-building-logo-icon-vector.jpg"
-        }
+        src={`/AppUpds/img/logo-${layoutConfig.theme}.png`}
         alt="Logo"
-        width={60}
-        height={60}
+        height="20"
+        width={25}
         className="mr-2"
       />
-      <span className="font-medium ml-2">NAME</span>
+      <span className="font-medium ml-2">SISTEMAS</span>
     </div>
   );
 };

@@ -31,16 +31,14 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
         className="layout-topbar-logo hidden"
       >
         <img
-          src={`https://static.vecteezy.com/system/resources/previews/000/547/230/original/real-estate-building-logo-icon-vector.jpg`}
+          src={`/AppUpds/img/logo-${layoutConfig.theme}.png`}
           alt="logo"
-          width={100}
-          height={100}
         />
         <span
           className="text-xl font-bold"
           style={{ letterSpacing: ".2rem" }}
         >
-          ADMICASAS
+          UPDS APP
         </span>
       </Link>
 

@@ -29,6 +29,8 @@ import "swiper/css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import { Galleria, GalleriaResponsiveOptions } from "primereact/galleria";
+import { useCloudMessaging } from "../../hooks/useCloudMessaging";
+import { extractPlainText } from "../../helpers/extractPlainText";
 
 type TFilterValue = {
   value: string | null;
@@ -67,45 +69,8 @@ const Announcements = () => {
     sortOrder: undefined,
     filters: initialStateFilters,
   }); */
-  const galleria = useRef(null);
-  const responsiveOptions: GalleriaResponsiveOptions[] = [
-    {
-      breakpoint: "1500px",
-      numVisible: 5,
-    },
-    {
-      breakpoint: "1024px",
-      numVisible: 3,
-    },
-    {
-      breakpoint: "768px",
-      numVisible: 2,
-    },
-    {
-      breakpoint: "560px",
-      numVisible: 1,
-    },
-  ];
 
-  const itemTemplate = (item: IAnnouncement["image"]) => {
-    return (
-      <img
-        src={item.url}
-        alt={item.filename}
-        style={{ width: "100%", display: "block" }}
-      />
-    );
-  };
-
-  const thumbnailTemplate = (item: IAnnouncement["image"]) => {
-    return (
-      <img
-        src={item.url}
-        alt={item.filename}
-        style={{ display: "block" }}
-      />
-    );
-  };
+  const { sendNotificationMutation } = useCloudMessaging();
 
   const { announcementsQuery, announcementDeleteMutation } = useAnnouncements({
     params: {},
@@ -254,7 +219,7 @@ const Announcements = () => {
 
   const bodyActionsTemplate = (rowData: IAnnouncement) => {
     return (
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-5 xl:gap-0">
+      <div className="grid grid-cols-2 2xl:grid-cols-4 gap-5 xl:gap-0">
         <Button
           text
           icon={<AiFillEye size={20} />}
@@ -296,12 +261,23 @@ const Announcements = () => {
           icon={<AiOutlineSend size={20} />}
           rounded
           outlined
-          tooltip="Enviar Notificacion"
+          tooltip="Enviar Notificación"
           severity="warning"
           tooltipOptions={{
             position: "top",
           }}
-          //  onClick={() => alert("NOTIFICAR NOTICIA")}
+          onClick={() => {
+            const { title, description, images, id } = rowData;
+            const body = extractPlainText(description);
+
+            const notification = {
+              title,
+              body,
+              image: images[0].url,
+              to: `/comunicados/${id}`,
+            };
+            sendNotificationMutation.mutate(notification);
+          }}
         />
       </div>
     );

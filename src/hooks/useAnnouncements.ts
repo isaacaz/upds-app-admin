@@ -6,6 +6,8 @@ import storageService from "../services/storageService";
 import { firebaseError } from "../firebase/errors";
 import { LazyTableState } from "../pages/announcements";
 import { TUploadFile } from "../types/storage/storage";
+import cloudMessaginService from "../services/cloudMessaginService";
+import { extractPlainText } from "../helpers/extractPlainText";
 
 type QueryType = "announcementsQuery" | "announcementQuery";
 
@@ -106,7 +108,17 @@ export const useAnnouncements = (props: HookProps) => {
         );
       }
     },
-    onSuccess: () => {
+    onSuccess: (x, { data: { title, description } }) => {
+      const body = extractPlainText(description);
+
+      const notification = {
+        title,
+        body,
+        to: "announcements",
+      };
+
+      cloudMessaginService.sendNotification(notification);
+
       client.invalidateQueries({
         queryKey: ["announcements"],
       });

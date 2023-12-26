@@ -4,6 +4,9 @@ type SendNotificationProps = {
   to?: string;
 };
 
+//! ERROR: CAMBIAR upds-test por upds
+const DEFAULT_TOPIC_NOTIFICATIONS = "upds-test";
+
 const sendNotification = async ({
   title,
   body,
@@ -27,7 +30,7 @@ const sendNotification = async ({
     body: JSON.stringify({
       notification: notification,
       //to: "eCnsr6QjToe-5E1qPvg068:APA91bEvIwWIEg-G-zAPXyw7h6_TdIKj1ZQnZdtevBNVyxjDfJjjldvI6uMlu3FnDhQ3wadHP4rV2BU1u30wFkvdMKUCyg-7zwc34xClh4XDzXpbi1fjTVnCjMrdDP_V4pXhMOfWH7FW",
-      condition: "'upds' in topics",
+      condition: `'${DEFAULT_TOPIC_NOTIFICATIONS}' in topics`,
       data: {
         to,
       },

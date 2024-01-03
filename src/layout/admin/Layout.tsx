@@ -143,7 +143,7 @@ const Layout = () => {
           <AppSidebar />
         </div>
         <div className="layout-main-container">
-          <div className="card">
+          <div className="card relative">
             {/* <Navegacion
               className="mb-2"
               inicio="/home"

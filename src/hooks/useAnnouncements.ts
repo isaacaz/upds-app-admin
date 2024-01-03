@@ -74,19 +74,6 @@ export const useAnnouncements = (props: HookProps) => {
             images,
             filename: data.files[0].name,
           });
-
-          const { title, description } = data.data
-          const body = extractPlainText(description);
-
-          const notification = {
-            title,
-            body,
-            to: "announcements",
-            image: images[0].url
-          };
-
-          cloudMessaginService.sendNotification(notification);
-
         } else {
           const image = {
             filename: "default-image.jpg",
@@ -101,18 +88,6 @@ export const useAnnouncements = (props: HookProps) => {
             images: [image],
             filename,
           });
-
-          const { title, description } = data.data
-          const body = extractPlainText(description);
-
-          const notification = {
-            title,
-            body,
-            to: "announcements",
-            image: image.url
-          };
-
-          cloudMessaginService.sendNotification(notification);
         }
       };
 
@@ -128,12 +103,22 @@ export const useAnnouncements = (props: HookProps) => {
       } catch (e: any) {
         throw new Error(
           firebaseError[e.message] ||
-          e.message ||
-          "Hubo un error al crear la reserva"
+            e.message ||
+            "Hubo un error al crear la reserva"
         );
       }
     },
-    onSuccess: () => {
+    onSuccess: (x, { data: { title, description } }) => {
+      const body = extractPlainText(description);
+
+      const notification = {
+        title,
+        body,
+        to: "announcements",
+      };
+
+      cloudMessaginService.sendNotification(notification);
+
       client.invalidateQueries({
         queryKey: ["announcements"],
       });

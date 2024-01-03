@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import {} from "@fullcalendar/core";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid"; // a plugin!
-import interactionPlugin from "@fullcalendar/interaction"; // needed for dayClick
+import interactionPlugin, { EventDragStopArg } from "@fullcalendar/interaction"; // needed for dayClick
 import listPlugin from "@fullcalendar/list";
 import multiMonthPlugin from "@fullcalendar/multimonth";
 
@@ -33,22 +34,26 @@ import {
 import ModalAcademicCalendar from "../../components/academic-calendar/ModalAcademicCalendar";
 import { Card } from "primereact/card";
 import { Dropdown } from "primereact/dropdown";
+import { FaTrash } from "react-icons/fa";
 
 const tiposCalendario = ["Todos", "Presencial", "Semipresencial", "Eventos"];
 
 const AcademicCalendar = () => {
   const [selectedDate, setSelectedDate] = useState(new Date());
-
+  const [isDragging, setIsDragging] = useState(false);
   const [typeCalendar, setTypeCalendar] = useState<TTypeCalendar>("Todos");
 
-  const { academicCalendarsQuery, academicCalendarUpdateMutation } =
-    useAcademicCalendar({
-      params: {
-        typeCalendar,
-        selectedDate,
-      },
-      query: ["academicCalendarsQuery"],
-    });
+  const {
+    academicCalendarsQuery,
+    academicCalendarUpdateMutation,
+    academicCalendarDeleteMutation,
+  } = useAcademicCalendar({
+    params: {
+      typeCalendar,
+      selectedDate,
+    },
+    query: ["academicCalendarsQuery"],
+  });
 
   const [visibleModal, setVisibleModal] = useState(false);
   const [selectedEvento, setSelectedEvento] = useState<
@@ -180,7 +185,7 @@ const AcademicCalendar = () => {
           }}
         >
           {/*  <DetailReservation reservation={reservation} /> */}
-          HOLA WAPO
+          {eventInfo.event.title}
         </Tooltip>
 
         <p
@@ -202,28 +207,32 @@ const AcademicCalendar = () => {
     setSelectedDate(arg.view.calendar.getDate());
   };
 
-  const header = () => {
-    return (
-      <div className="flex justify-between items-center">
-        <Button
-          onClick={() => toggleModal()}
-          label="CREAR"
-        />
-        <span className="p-float-label">
-          <Dropdown
-            className="min-w-[10rem]"
-            options={tiposCalendario}
-            value={typeCalendar}
-            onChange={(x) => setTypeCalendar(x.value)}
-          />
-          <label htmlFor="">Tipo Calendario</label>
-        </span>
-      </div>
-    );
+  const handleDragStop = async (e: EventDragStopArg) => {
+    try {
+      const trashEl = document.getElementById("fcTrash") as HTMLElement;
+      const trashRect = trashEl?.getBoundingClientRect();
+
+      const eventX = e.jsEvent.pageX;
+      const eventY = e.jsEvent.pageY;
+
+      if (
+        eventX >= trashRect.left &&
+        eventX <= trashRect.right &&
+        eventY >= trashRect.top &&
+        eventY <= trashRect.bottom
+      ) {
+        await academicCalendarDeleteMutation.mutateAsync(e.event.id);
+        e.event.remove();
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsDragging(false);
+    }
   };
 
   return (
-    <>
+    <div>
       {visibleModal && (
         <Dialog
           blockScroll
@@ -246,10 +255,50 @@ const AcademicCalendar = () => {
         </Dialog>
       )}
 
-      <Card
-        className="relative"
-        header={header}
+      {/* <Dialog
+        modal={false}
+        visible={isDragging}
+        onHide={() => setIsDragging(false)}
+        position="top-left"
       >
+        <div className="flex items-center justify-center ">
+          <div id="fcTrash" className="bg-red-400 p-10">
+            <FaTrash size={50} />
+          </div>
+        </div>
+      </Dialog>
+ */}
+      <div className="flex justify-between items-center py-5 relative">
+        <Button onClick={() => toggleModal()} label="CREAR" />
+
+        <span className="p-float-label">
+          <Dropdown
+            className="min-w-[10rem]"
+            options={tiposCalendario}
+            value={typeCalendar}
+            onChange={(x) => setTypeCalendar(x.value)}
+          />
+          <label htmlFor="">Tipo Calendario</label>
+        </span>
+
+        {isDragging && (
+          <div className="absolute  left-0 right-0 flex items-center justify-center ">
+            <div id="fcTrash" className="bg-blue-500 p-5 rounded-full ">
+              <FaTrash size={40} color="#fff" />
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/*       {isDragging && (
+        <div className="flex items-center justify-center ">
+          <div id="fcTrash" className="bg-red-400 p-10">
+            <FaTrash size={50} />
+          </div>
+        </div>
+      )} */}
+
+      <div>
         <FullCalendar
           // initialDate={new Date("12/12/2023")}
           plugins={[
@@ -270,6 +319,7 @@ const AcademicCalendar = () => {
           events={academicCalendarsQuery.data}
           // showNonCurrentDates={false}
           selectable
+          eventOverlap
           dayMaxEvents
           select={handleSelect}
           eventClick={handleEventClick}
@@ -299,6 +349,8 @@ const AcademicCalendar = () => {
           eventDrop={handleDragDrop}
           eventContent={renderEvent}
           datesSet={handleDatesSet}
+          eventDragStop={handleDragStop}
+          eventDragStart={() => setIsDragging(true)}
         />
 
         {academicCalendarsQuery.isLoading && (
@@ -306,8 +358,8 @@ const AcademicCalendar = () => {
             <ProgressSpinner />
           </div>
         )}
-      </Card>
-    </>
+      </div>
+    </div>
   );
 };
 

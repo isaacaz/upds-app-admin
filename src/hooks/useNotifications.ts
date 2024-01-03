@@ -37,31 +37,35 @@ export const useNotifications = (props: HookProps) => {
   const notificationCreateMutation = useMutation({
     mutationFn: async (data: INotification) => {
       try {
-        return await toast.promise(notificationService.insertData(data), {
-          loading: "Creando Notificación....",
+        const onCreateNotification = async () => {
+          await notificationService.insertData(data);
+          const { title, body, to } = data;
+
+          await cloudMessaginService.sendNotification({
+            title,
+            body,
+            to,
+          });
+        };
+
+        return await toast.promise(onCreateNotification(), {
+          loading: "Creando Notificacion....",
           error: (e: any) =>
             firebaseError[e.message] ||
             e.message ||
             "Hubo un error al crear la notificacion",
-          success: "Notificación creada con exito\nLos usuarios recibiran pronto la notificacion",
+          success:
+            "Notificacion creada con exito\nLos usuarios recibiran pronto la notificacion",
         });
       } catch (e: any) {
         throw new Error(
           firebaseError[e.message] ||
-          e.message ||
-          "There was an error creating the notification"
+            e.message ||
+            "There was an error creating the notification"
         );
       }
     },
-    onSuccess: async (x, data) => {
-      const { title, body, to } = data
-
-      await cloudMessaginService.sendNotification({
-        title,
-        body,
-        to
-      })
-
+    onSuccess: () => {
       client.invalidateQueries({
         queryKey: ["notifications"],
       });

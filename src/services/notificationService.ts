@@ -55,8 +55,6 @@ const getAllData = async ({ q, limitResults }: GetAllDataQueryParams) => {
         id: doc.id,
       };
     });
-    console.log(4);
-
     return data;
   } catch (e) {
     console.error(e);

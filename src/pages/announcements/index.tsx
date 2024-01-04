@@ -274,8 +274,9 @@ const Announcements = () => {
               title,
               body,
               image: images[0].url,
-              to: `/comunicados/${id}`,
+              to: `/announcements/${id}`,
             };
+            console.log(notification);
             sendNotificationMutation.mutate(notification);
           }}
         />

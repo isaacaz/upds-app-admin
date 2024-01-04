@@ -4,6 +4,7 @@ import { firebaseError } from "../firebase/errors";
 import notificationService from "../services/notificationService";
 import cloudMessaginService from "../services/cloudMessaginService";
 import { INotification } from "../types/notification/notification";
+import { differenceInDays } from "date-fns";
 
 type QueryType = "notificationsQuery" | "notificationQuery";
 
@@ -39,14 +40,18 @@ export const useNotifications = (props: HookProps) => {
       try {
         const onCreateNotification = async () => {
           await notificationService.insertData(data);
-          const { title, body, to } = data;
+          console.log(differenceInDays(data.date, new Date()))
+          if (differenceInDays(data.date, new Date()) <= 1) {
+            const { title, body, to, image } = data;
 
-          await cloudMessaginService.sendNotification({
-            title,
-            body,
-            to,
-          });
-        };
+            await cloudMessaginService.sendNotification({
+              title,
+              body,
+              to,
+              image
+            });
+          };
+        }
 
         return await toast.promise(onCreateNotification(), {
           loading: "Creando Notificacion....",
@@ -60,8 +65,8 @@ export const useNotifications = (props: HookProps) => {
       } catch (e: any) {
         throw new Error(
           firebaseError[e.message] ||
-            e.message ||
-            "There was an error creating the notification"
+          e.message ||
+          "There was an error creating the notification"
         );
       }
     },

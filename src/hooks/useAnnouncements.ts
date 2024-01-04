@@ -8,6 +8,8 @@ import { LazyTableState } from "../pages/announcements";
 import { TUploadFile } from "../types/storage/storage";
 import cloudMessaginService from "../services/cloudMessaginService";
 import { extractPlainText } from "../helpers/extractPlainText";
+import { useNotifications } from "./useNotifications";
+import { INotification } from "../types/notification/notification";
 
 type QueryType = "announcementsQuery" | "announcementQuery";
 
@@ -32,7 +34,9 @@ type PropsUpdate = {
 
 export const useAnnouncements = (props: HookProps) => {
   const client = useQueryClient();
-
+  const { notificationCreateMutation } = useNotifications({
+    params: {}
+  })
   if (!props?.id && !props?.params) {
     throw new Error("Id or idcondominium is missing");
   }
@@ -55,8 +59,11 @@ export const useAnnouncements = (props: HookProps) => {
   const announcementCreateMutation = useMutation({
     mutationFn: async (data: PropsCreate) => {
       const creacion = async () => {
+        let urlImage = "https://firebasestorage.googleapis.com/v0/b/upds-app-5acec.appspot.com/o/images%2Fdefault-image.JPG?alt=media&token=3358b6f6-65b7-49fb-8e28-a57aea712985"
+        let id: string;
+
         if (data.files?.length) {
-          const id = await announcementService.insertData(data.data);
+          id = await announcementService.insertData(data.data);
 
           const PromiseImages = data.files.map(async (file) => {
             return await storageService.onUploadFile(
@@ -74,6 +81,8 @@ export const useAnnouncements = (props: HookProps) => {
             images,
             filename: data.files[0].name,
           });
+
+          urlImage = images[0].url
         } else {
           const image = {
             filename: "default-image.jpg",
@@ -82,43 +91,47 @@ export const useAnnouncements = (props: HookProps) => {
           };
           const filename = "default-image.png";
 
-          await announcementService.insertData({
+          id = await announcementService.insertData({
             ...data.data,
             image,
             images: [image],
             filename,
           });
         }
+
+        const { title, description, date } = data.data
+
+        const body = extractPlainText(description);
+
+        const notification: INotification = {
+          title,
+          body,
+          to: `announcements/${id}`,
+          image: urlImage,
+          date,
+        };
+
+        await notificationCreateMutation.mutateAsync(notification);
       };
 
       try {
         return await toast.promise(creacion(), {
-          loading: "Creando reserva....",
+          loading: "Creando Comunicado....",
           error: (e: any) =>
             firebaseError[e.message] ||
             e.message ||
-            "Hubo un error al crear la reserva",
-          success: "Reserva creada con éxito",
+            "Hubo un error al crear el comunicado",
+          success: "Comunicado creado con éxito",
         });
       } catch (e: any) {
         throw new Error(
           firebaseError[e.message] ||
-            e.message ||
-            "Hubo un error al crear la reserva"
+          e.message ||
+          "Hubo un error al crear el comunicado"
         );
       }
     },
-    onSuccess: (x, { data: { title, description } }) => {
-      const body = extractPlainText(description);
-
-      const notification = {
-        title,
-        body,
-        to: "announcements",
-      };
-
-      cloudMessaginService.sendNotification(notification);
-
+    onSuccess: () => {
       client.invalidateQueries({
         queryKey: ["announcements"],
       });

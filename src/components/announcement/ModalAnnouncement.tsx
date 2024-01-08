@@ -218,7 +218,7 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
         >
           <section className="flex flex-col">
             <div
-              className="dropzone !z-[999999999] !rounded-xl  bg-transparent"
+              className="dropzone !z-[999999999] !rounded-xl  dark:!bg-transparent"
               onClick={open}
             >
               <input {...getInputProps()} />

@@ -1,10 +1,9 @@
 export const categoriesAnnouncements = [
-    "Actividades Academicas",
-    "Actividades UPDS",
-    "Extensión",
-    "Postgrado",
-    "Responsabilidad Social",
-    "Socialero UPDS",
-    "UPDS informa",
-
+  "Actividades Académicas",
+  "Actividades UPDS",
+  "Extensión",
+  "Postgrado",
+  "Responsabilidad Social",
+  "Socialero UPDS",
+  "UPDS informa",
 ];

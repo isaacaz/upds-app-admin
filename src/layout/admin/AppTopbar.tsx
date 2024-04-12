@@ -31,7 +31,7 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
         className="layout-topbar-logo hidden"
       >
         <img
-          src={`/AppUpds/img/logo-${layoutConfig.theme}.png`}
+          src={`/upds-app/img/logo-${layoutConfig.theme}.png`}
           alt="logo"
         />
         <span

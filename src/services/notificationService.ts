@@ -28,9 +28,6 @@ const getAllData = async ({ q, limitResults }: GetAllDataQueryParams) => {
     const dataRef = collection(FirebaseDB, DB_NOTIFICATIONS_KEY);
     const queryFilters: any[] = [];
 
-    /*     queryFilters.push(orderBy("date", "desc"));
-     */
-    console.log(2);
     if (q) {
       queryFilters.push(orderBy("title"), startAt(q), endAt(q + "\uf8ff"));
     }
@@ -41,7 +38,6 @@ const getAllData = async ({ q, limitResults }: GetAllDataQueryParams) => {
 
     const finalQuery = query(dataRef, ...queryFilters);
 
-    console.log(3);
     const querySnapshot = await getDocs(finalQuery);
 
     //@ts-ignore

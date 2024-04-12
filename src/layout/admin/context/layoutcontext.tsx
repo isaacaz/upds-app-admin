@@ -11,8 +11,8 @@ const initialLayoutConfig = {
   ripple: true,
   inputStyle: "outlined",
   menuMode: "static",
-  colorScheme: "dark",
-  theme: "dark",
+  colorScheme: "light",
+  theme: "light",
   scale: 13,
 };
 
@@ -135,9 +135,16 @@ export const LayoutProvider = ({ children }: ChildContainerProps) => {
   useEffect(() => {
     const themeLink = document.getElementById("theme-css") as HTMLLinkElement;
     const themeHref = themeLink ? themeLink.getAttribute("href") : null;
+
     const newHref = themeHref
-      ? themeHref.replace("dark", layoutConfig.theme)
+      ? themeHref.replace("light", layoutConfig.theme)
       : null;
+
+    /* console.log({
+      themeLink,
+      themeHref,
+      newHref,
+    }); */
 
     replaceLink(themeLink, newHref, () => {
       setLayoutConfig((prevState: LayoutConfig) => ({

@@ -17,7 +17,7 @@ const App = () => {
 
   useEffect(() => {
     onAuthStateChanged(FirebaseAuth, async (user) => {
-      console.log(user);
+      //console.log(user);
       if (!user) return onLogout();
       onRefresh(user);
     });
@@ -30,14 +30,16 @@ const App = () => {
       <PrimeReactProvider value={{ ripple: true }}>
         <LayoutProvider>
           <RouterProvider
-            router={createBrowserRouter(router(status === "autenticado"))}
+            router={createBrowserRouter(router(status === "autenticado"), {
+              basename: "/upds-app",
+            })}
           />
 
           <Toaster />
         </LayoutProvider>
       </PrimeReactProvider>
 
-      <ReactQueryDevtools initialIsOpen={false} />
+      <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
     </QueryClientProvider>
   );
 };

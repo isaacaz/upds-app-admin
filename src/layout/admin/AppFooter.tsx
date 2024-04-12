@@ -8,7 +8,7 @@ const AppFooter = () => {
   return (
     <div className="layout-footer">
       <img
-        src={`/AppUpds/img/logo-${layoutConfig.theme}.png`}
+        src={`/upds-app/img/logo-${layoutConfig.theme}.png`}
         alt="Logo"
         height="20"
         width={25}

@@ -5,8 +5,7 @@ type SendNotificationProps = {
   to?: string;
 };
 
-//! ERROR: CAMBIAR upds-test por upds
-const DEFAULT_TOPIC_NOTIFICATIONS = "upds-test";
+const DEFAULT_TOPIC_NOTIFICATIONS = "upds-app";
 
 const sendNotification = async ({
   title,
@@ -20,7 +19,7 @@ const sendNotification = async ({
   const notification = {
     title,
     body,
-    image
+    image,
   };
 
   await fetch(fcmEndpoint, {
@@ -59,7 +58,7 @@ const sendNotificationDevice = async ({
   const notification = {
     title,
     body,
-    //image: "https://tarija.upds.edu.bo/Proyecciones/Content/AppUpds/img/logo%203d.png"
+    //image: "https://tarija.upds.edu.bo/Proyecciones/Content/upds-app/img/logo%203d.png"
   };
 
   await fetch(fcmEndpoint, {

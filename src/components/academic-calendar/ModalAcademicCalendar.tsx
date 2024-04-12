@@ -43,6 +43,7 @@ const ModalAcademicCalendar = ({ reservation, hideDialog }: Props) => {
               ? null
               : reservation.end,
           ],
+          description: reservation.description ? reservation.description : "",
         }
       : {
           start: new Date(),
@@ -50,6 +51,7 @@ const ModalAcademicCalendar = ({ reservation, hideDialog }: Props) => {
           state: false,
           fullDay: false,
           rangeDates: [new Date(), new Date()],
+          description: "",
         };
 
   const {
@@ -159,7 +161,6 @@ const ModalAcademicCalendar = ({ reservation, hideDialog }: Props) => {
           <Controller
             name="description"
             control={control}
-            rules={{ required: "La descripcion es requerido" }}
             render={({ field, fieldState: { error } }) => (
               <>
                 <span className="p-float-label ">

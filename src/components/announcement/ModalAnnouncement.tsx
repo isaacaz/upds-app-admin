@@ -112,10 +112,12 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
       "image/*": [],
     },
     noClick: true,
-    maxSize: 100000 * 10,
+    maxSize: 300000 * 10,
     onDropRejected: (rejectedFiles) => {
       rejectedFiles.map((file) =>
-        toast.error(`El archivo: ${file.file.name} no es valido`)
+        toast.error(
+          `El archivo: ${file.file.name} no es valido. Verifica que sea una imagen y el tamaño no sobrepase los 3MB`
+        )
       );
     },
     onDrop: (acceptedFiles) => {

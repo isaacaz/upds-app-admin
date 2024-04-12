@@ -3,6 +3,10 @@ import { Navigate, RouteObject } from "react-router-dom";
 import { Layout } from "../layout/admin";
 import Login from "../pages/auth/Login";
 import ChatId from "../pages/chat/chatId";
+import MailPage from "@/pages/layout-test/pages";
+import LayoutAdmin from "@/modules/shared/layout/admin";
+import HomeChat from "@/modules/chat/pages";
+import ChatDetail from "@/modules/chat/pages/[id]";
 
 const Home = lazy(() => import("../pages/dashboard"));
 
@@ -19,7 +23,7 @@ const Notifications = lazy(() => import("../pages/notifications"));
 const rutasProtegidas: RouteObject[] = [
   {
     path: "/",
-    element: <Layout />,
+    element: <LayoutAdmin />,
     children: [
       {
         path: "",
@@ -31,11 +35,11 @@ const rutasProtegidas: RouteObject[] = [
       },
       {
         path: "chat",
-        element: <Chat />,
+        element: <HomeChat />,
         children: [
           {
             path: ":id",
-            element: <ChatId />,
+            element: <ChatDetail />,
           },
         ],
       },
@@ -70,6 +74,10 @@ const rutasProtegidas: RouteObject[] = [
       },
     ],
   },
+  /*   {
+    path: "test",
+    element: <LayoutAdmin />,
+  }, */
   {
     path: "/*",
     element: <Navigate to="" />,

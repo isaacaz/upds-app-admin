@@ -8,7 +8,7 @@ export const enviarNotificacion = async ({ title, body, to = "" }) => {
     const notification = {
         title,
         body,
-        //image: "https://tarija.upds.edu.bo/Proyecciones/Content/AppUpds/img/logo%203d.png"
+        //image: "https://tarija.upds.edu.bo/Proyecciones/Content/upds-app/img/logo%203d.png"
     };
 
     const response = await fetch(fcmEndpoint, {
@@ -30,7 +30,7 @@ export const enviarNotificacion = async ({ title, body, to = "" }) => {
     if (response.ok) {
         toast.success("Notificación enviada exitosamente")
     } else {
-        toast.error('Error al enviar la notificación:', + response.statusText)
+        toast.error('Error al enviar la notificación:' + response.statusText)
     }
 };
 
@@ -41,7 +41,7 @@ export const enviarNotificacionDevice = async ({ title, body, device, to }) => {
     const notification = {
         title,
         body,
-        //image: "https://tarija.upds.edu.bo/Proyecciones/Content/AppUpds/img/logo%203d.png"
+        //image: "https://tarija.upds.edu.bo/Proyecciones/Content/upds-app/img/logo%203d.png"
     };
 
     const response = await fetch(fcmEndpoint, {
@@ -63,6 +63,6 @@ export const enviarNotificacionDevice = async ({ title, body, device, to }) => {
     if (response.ok) {
         toast.success("Notificación enviada exitosamente")
     } else {
-        toast.error('Error al enviar la notificación:', + response.statusText)
+        toast.error('Error al enviar la notificación: ' + response.statusText)
     }
 };

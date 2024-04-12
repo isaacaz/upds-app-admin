@@ -11,6 +11,7 @@ import {
 import { FirebaseDB } from "../firebase/config";
 import { IMessage } from "../types/chat/message";
 import { IUserChat } from "../types/chat/user-chat";
+import { MessageType } from "../modules/chat/data/schema";
 
 export const getChatsRealtime = (setData: any, limitDocs = 10) => {
   const chatRef = collection(FirebaseDB, "CHATS");
@@ -62,16 +63,16 @@ export const getMessagesChat = (setData: any, chatId: string) => {
   }
 };
 
-export const insertMessage = async (chatId: string, message: string) => {
-  const newMensaje = {
+export const insertMessage = async (chatId: string, message: MessageType) => {
+  /*  const newMensaje = {
     message: message.trim(),
     isSent: false,
     date: new Date(),
     device: "null",
     uname: "UPDS",
-  };
+  }; */
 
-  await addDoc(collection(FirebaseDB, `CHATS/${chatId}/messages`), newMensaje);
+  await addDoc(collection(FirebaseDB, `CHATS/${chatId}/messages`), message);
 };
 
 export const updateStatus = async (chatId: string) => {

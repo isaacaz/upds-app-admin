@@ -23,10 +23,10 @@ export interface IUser {
 export interface IFormLogin {
   email: string;
   password: string;
-  rememberEmail: boolean;
+  recordarUsuario: boolean;
 }
 
-export interface IUserAccount{
+export interface IUserAccount {
   id: string;
   email: string;
   name: string;

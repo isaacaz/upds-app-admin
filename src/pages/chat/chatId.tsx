@@ -48,7 +48,7 @@ const ChatId = () => {
         title: "Nuevo Mensaje",
         body: message,
         device: messagesUsers[messagesUsers.length - 1].device,
-        to: "chat",
+        to: "/upds-responde",
       })
       .catch(() => {
         toast.error(

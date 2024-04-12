@@ -6,12 +6,12 @@ const initialState = {
     usuario: {},
 }
 
-export const useAuthStore = create(
-    (set) => ({
+export const useAuthStore = create<any>(
+    (set: any) => ({
         ...initialState,
-        setToken: (token) => set(state => ({ ...state, token })),
-        setUsuario: (usuario) => set(state => ({ ...state, usuario })),
-        setLogin: (data) => set(() => {
+        setToken: (token: any) => set((state: any) => ({ ...state, token })),
+        setUsuario: (usuario: any) => set((state: any) => ({ ...state, usuario })),
+        setLogin: (data: any) => set(() => {
             localStorage.setItem('auth', 'true')
             return {
                 status: "autenticado",
@@ -22,7 +22,7 @@ export const useAuthStore = create(
             localStorage.removeItem('auth')
             return set(() => ({ ...initialState, status: "no autenticado" }))
         },
-        setStatus: (status) => set(state => ({ ...state, status }))
+        setStatus: (status: any) => set((state: any) => ({ ...state, status }))
     }),
 )
 

@@ -22,9 +22,9 @@ export default function Faq() {
     firstFetch: true,
   });
 
-  const [globalFilter, setGlobalFilter] = useState(null);
-  const [selectedItems, setSelectedItems] = useState(null);
-  const [selectedItem, setSelectedItem] = useState(null);
+  const [globalFilter, setGlobalFilter] = useState<any>(null);
+  const [selectedItems, setSelectedItems] = useState<any>(null);
+  const [selectedItem, setSelectedItem] = useState<any>(null);
 
   const leftToolbarTemplate = () => {
     return (
@@ -52,14 +52,14 @@ export default function Faq() {
         <i className="pi pi-search" />
         <InputText
           type="search"
-          onInput={(e) => setGlobalFilter(e.target.value)}
+          onInput={(e: any) => setGlobalFilter(e.target.value)}
           placeholder="Buscar..."
         />
       </span>
     </div>
   );
 
-  const actionsButtons = (rowData, option) => {
+  const actionsButtons = (rowData: any, option: any) => {
     return (
       <>
         <Button
@@ -127,7 +127,10 @@ export default function Faq() {
         ></div>
       </Dialog>
 
-      <Toolbar className="mb-4" start={leftToolbarTemplate}></Toolbar>
+      <Toolbar
+        className="mb-4"
+        start={leftToolbarTemplate}
+      ></Toolbar>
 
       <DataTable
         value={data}
@@ -147,7 +150,10 @@ export default function Faq() {
         //size="small"
         emptyMessage="No hay datos que mostrar"
       >
-        <Column selectionMode="multiple" exportable={false}></Column>
+        <Column
+          selectionMode="multiple"
+          exportable={false}
+        ></Column>
         <Column
           field="titulo"
           header="Titulo"

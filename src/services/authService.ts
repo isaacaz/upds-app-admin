@@ -11,6 +11,8 @@ export const login = async (data) => {
       password
     );
 
+    console.log(response);
+
     const { uid } = response.user;
 
     return {

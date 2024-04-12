@@ -7,8 +7,8 @@ export const useConfigPage = create(
         (set) => ({
             layout: "list",
             title: "Proyectos añadidos recientemente",
-            toggleLayout: () => set(state => ({ layout: state.layout == "list" ? "grid" : "list" })),
-            setTitle: (title) => set(state => ({ ...state, title })),
+            toggleLayout: () => set((state: any) => ({ layout: state.layout == "list" ? "grid" : "list" })),
+            setTitle: (title: any) => set((state: any) => ({ ...state, title })),
         }),
         {
             name: "configPage",

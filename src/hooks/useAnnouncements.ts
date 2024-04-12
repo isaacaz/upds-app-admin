@@ -6,7 +6,6 @@ import storageService from "../services/storageService";
 import { firebaseError } from "../firebase/errors";
 import { LazyTableState } from "../pages/announcements";
 import { TUploadFile } from "../types/storage/storage";
-import cloudMessaginService from "../services/cloudMessaginService";
 import { extractPlainText } from "../helpers/extractPlainText";
 import { useNotifications } from "./useNotifications";
 import { INotification } from "../types/notification/notification";
@@ -35,8 +34,8 @@ type PropsUpdate = {
 export const useAnnouncements = (props: HookProps) => {
   const client = useQueryClient();
   const { notificationCreateMutation } = useNotifications({
-    params: {}
-  })
+    params: {},
+  });
   if (!props?.id && !props?.params) {
     throw new Error("Id or idcondominium is missing");
   }
@@ -59,7 +58,8 @@ export const useAnnouncements = (props: HookProps) => {
   const announcementCreateMutation = useMutation({
     mutationFn: async (data: PropsCreate) => {
       const creacion = async () => {
-        let urlImage = "https://firebasestorage.googleapis.com/v0/b/upds-app-5acec.appspot.com/o/images%2Fdefault-image.JPG?alt=media&token=3358b6f6-65b7-49fb-8e28-a57aea712985"
+        let urlImage =
+          "https://firebasestorage.googleapis.com/v0/b/upds-app-5acec.appspot.com/o/images%2Fdefault-image.JPG?alt=media&token=3358b6f6-65b7-49fb-8e28-a57aea712985";
         let id: string;
 
         if (data.files?.length) {
@@ -82,7 +82,7 @@ export const useAnnouncements = (props: HookProps) => {
             filename: data.files[0].name,
           });
 
-          urlImage = images[0].url
+          urlImage = images[0].url;
         } else {
           const image = {
             filename: "default-image.jpg",
@@ -99,7 +99,7 @@ export const useAnnouncements = (props: HookProps) => {
           });
         }
 
-        const { title, description, date } = data.data
+        const { title, description, date } = data.data;
 
         const body = extractPlainText(description);
 
@@ -126,8 +126,8 @@ export const useAnnouncements = (props: HookProps) => {
       } catch (e: any) {
         throw new Error(
           firebaseError[e.message] ||
-          e.message ||
-          "Hubo un error al crear el comunicado"
+            e.message ||
+            "Hubo un error al crear el comunicado"
         );
       }
     },
@@ -187,7 +187,7 @@ export const useAnnouncements = (props: HookProps) => {
         loading: "Actualizando reserva....",
         error: (e: any) =>
           e.message || "Hubo un error al actualizar la reserva",
-        success: "Reserva actualizada con éxito",
+        success: "Anuncio actualizada con éxito",
       });
     },
     onSuccess: () => {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import chatService from "../services/chatService";
+import { MessageType } from "../modules/chat/data/schema";
 
 interface HookProps {
   chatId: string;
@@ -10,7 +11,7 @@ export const useMessageChat = ({ chatId }: HookProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
 
-  const sendMessage = async (message: string) => {
+  const sendMessage = async (message: MessageType) => {
     await chatService.insertMessage(chatId, message);
   };
 

@@ -40,18 +40,22 @@ export const useNotifications = (props: HookProps) => {
       try {
         const onCreateNotification = async () => {
           await notificationService.insertData(data);
-          console.log(differenceInDays(data.date, new Date()))
+
           if (differenceInDays(data.date, new Date()) <= 1) {
             const { title, body, to, image } = data;
+            console.log(
+              "🚀 ~ onCreateNotification ~ { title, body, to, image }:",
+              { title, body, to, image }
+            );
 
             await cloudMessaginService.sendNotification({
               title,
               body,
               to,
-              image
+              image,
             });
-          };
-        }
+          }
+        };
 
         return await toast.promise(onCreateNotification(), {
           loading: "Creando Notificacion....",
@@ -65,8 +69,8 @@ export const useNotifications = (props: HookProps) => {
       } catch (e: any) {
         throw new Error(
           firebaseError[e.message] ||
-          e.message ||
-          "There was an error creating the notification"
+            e.message ||
+            "There was an error creating the notification"
         );
       }
     },

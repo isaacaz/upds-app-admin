@@ -83,7 +83,7 @@ export const useAcademicCalendar = ({
         loading: "Actualizando reserva....",
         error: (e: any) =>
           e.message || "Hubo un error al actualizar la reserva",
-        success: "Reserva actualizada con éxito",
+        success: "Evento actualizada con éxito",
       });
     },
     onSuccess: () => {

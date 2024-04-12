@@ -4,7 +4,7 @@ import faqService from '../services/faqService';
 export const useFaq = ({ firstFetch = true }) => {
     const [isLoading, setIsLoading] = useState(firstFetch);
     const [isError, setIsError] = useState(false);
-    const [data, setData] = useState([]);
+    const [data, setData] = useState<any[]>([]);
 
 
     const getFaqs = async () => {
@@ -21,7 +21,7 @@ export const useFaq = ({ firstFetch = true }) => {
         }
     }
 
-    const getFaq = async (id) => {
+    const getFaq = async (id: any) => {
         setIsLoading(true);
         try {
             const data = await faqService.get(id + "");
@@ -33,7 +33,7 @@ export const useFaq = ({ firstFetch = true }) => {
         }
     }
 
-    const createFaq = async (faq) => {
+    const createFaq = async (faq: any) => {
         setIsLoading(true)
         try {
             await faqService.insert(faq);
@@ -45,7 +45,7 @@ export const useFaq = ({ firstFetch = true }) => {
         }
     }
 
-    const updateFaq = async (faq) => {
+    const updateFaq = async (faq: any) => {
         setIsLoading(true)
         try {
             await faqService.update(faq);
@@ -57,7 +57,7 @@ export const useFaq = ({ firstFetch = true }) => {
         }
     }
 
-    const deleteFaq = async (faq) => {
+    const deleteFaq = async (faq: any) => {
         try {
             await faqService.deleteDocum(faq.id + "");
             getFaqs();

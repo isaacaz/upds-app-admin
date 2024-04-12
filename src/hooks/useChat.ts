@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import chatService from "../services/chatService";
-import { IUserChat } from "../types/chat/user-chat";
+import { ChatUserType } from "@/modules/chat/data/schema";
 
 type HookProps = {
   limit: number;
 };
 export const useChat = ({ limit }: HookProps) => {
-  const [data, setData] = useState<IUserChat[]>([]);
+  const [data, setData] = useState<ChatUserType[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
 

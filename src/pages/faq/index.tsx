@@ -15,6 +15,7 @@ import {
   AiOutlineSend,
 } from "react-icons/ai";
 import { Dialog } from "primereact/dialog";
+import { Search } from "lucide-react";
 
 export default function Faq() {
   const navigate = useNavigate();
@@ -46,10 +47,12 @@ export default function Faq() {
   };
 
   const header = (
-    <div className="flex flex-wrap gap-2 align-items-center justify-content-between">
+    <div className="flex flex-wrap gap-2 items-center justify-between">
       <h4 className="m-0">Preguntas Frecuentes</h4>
+
       <span className="p-input-icon-left">
-        <i className="pi pi-search" />
+        <Search size={20} />
+
         <InputText
           type="search"
           onInput={(e: any) => setGlobalFilter(e.target.value)}
@@ -127,10 +130,7 @@ export default function Faq() {
         ></div>
       </Dialog>
 
-      <Toolbar
-        className="mb-4"
-        start={leftToolbarTemplate}
-      ></Toolbar>
+      <Toolbar className="mb-4" start={leftToolbarTemplate}></Toolbar>
 
       <DataTable
         value={data}
@@ -150,10 +150,7 @@ export default function Faq() {
         //size="small"
         emptyMessage="No hay datos que mostrar"
       >
-        <Column
-          selectionMode="multiple"
-          exportable={false}
-        ></Column>
+        <Column selectionMode="multiple" exportable={false}></Column>
         <Column
           field="titulo"
           header="Titulo"

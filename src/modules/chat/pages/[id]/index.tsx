@@ -19,28 +19,30 @@ const ChatDetail = () => {
   const [isMobile, setIsMobile] = useState(false);
 
   const onSendMessage = async (msg: MessageType) => {
-    console.log("🚀 ~ onSendMessage ~ msg:", msg);
-    //await sendMessage(message);
+    await sendMessage(msg);
 
-    /*  const messagesUsers = data.filter((msg) => msg.isSent);
+    const messagesUsers = data.filter((msg) => msg.isSent);
 
-    cloudMessaginService
-      .sendNotificationDevice({
-        title: "Nuevo Mensaje",
-        body: message,
-        device: messagesUsers[messagesUsers.length - 1].device,
-        to: "/upds-responde",
-      })
-      .catch(() => {
-        toast.error(
-          "ALGO SALIO MAL CON LAS NOTIFICACIONES, POR FAVOR COMUNICAR CON SOPORTE",
-          {
-            duration: 10000,
-          }
-        );
-      });
+    const device = messagesUsers[messagesUsers.length - 1]?.device ?? null;
 
-    setMessage(""); */
+    if (device) {
+      cloudMessaginService
+        .sendNotificationDevice({
+          title: "Tienes un Nuevo Mensaje",
+          body: msg.message,
+          device,
+          to: "/upds-responde",
+        })
+        .catch(() => {
+          toast.error(
+            "ALGO SALIO MAL CON LAS NOTIFICACIONES, POR FAVOR COMUNICAR CON SOPORTE",
+            {
+              duration: 10000,
+            }
+          );
+        });
+    }
+
     //scrollToBottom();
   };
 

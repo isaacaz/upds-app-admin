@@ -60,7 +60,7 @@ export function ChatLayout({
         collapsedSize={navCollapsedSize}
         collapsible={true}
         minSize={isMobile ? 0 : 24}
-        maxSize={isMobile ? 8 : 30}
+        maxSize={isMobile ? 8 : 35}
         onCollapse={() => {
           setIsCollapsed(true);
           localStorage.setItem(

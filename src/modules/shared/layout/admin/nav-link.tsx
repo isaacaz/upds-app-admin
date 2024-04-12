@@ -21,7 +21,7 @@ const NavLink: React.FC<NavLinkProps> = (props) => {
     <Link
       to={to}
       className={cn([
-        "flex items-center gap-3 rounded-lg p-3 text-muted-foreground  hover:text-primary hover:bg-muted transition-all duration-300",
+        "flex items-center gap-3 rounded-lg p-3 text-muted-foreground  hover:text-primary dark:hover:text-primary-foreground hover:bg-muted dark:hover:bg-primary/30 transition-all duration-300",
         isActiveLink &&
           "bg-primary text-primary-foreground hover:text-muted hover:bg-primary/80 ",
       ])}
@@ -33,7 +33,8 @@ const NavLink: React.FC<NavLinkProps> = (props) => {
         <Badge
           className={cn([
             "ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full",
-            isActiveLink && "bg-background text-primary hover:text-primary",
+            isActiveLink &&
+              "bg-background text-primary hover:text-primary dark:bg-primary-foreground",
           ])}
         >
           {label}

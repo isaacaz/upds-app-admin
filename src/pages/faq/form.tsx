@@ -111,11 +111,8 @@ const FaqForm = () => {
   }, []);
 
   return (
-    <div className="card">
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="p-fluid"
-      >
+    <div className="card p-10">
+      <form onSubmit={handleSubmit(onSubmit)} className="p-fluid space-y-4">
         <div className="field">
           <Controller
             name="titulo"
@@ -123,10 +120,7 @@ const FaqForm = () => {
             rules={{ required: "El titulo es requerido" }}
             render={({ field, fieldState: { error } }) => (
               <>
-                <label
-                  htmlFor={field.name}
-                  className="p-d-block font-bold"
-                >
+                <label htmlFor={field.name} className="p-d-block font-bold">
                   Titulo:
                 </label>
 
@@ -153,10 +147,7 @@ const FaqForm = () => {
             rules={{ required: "La categoria es requerida" }}
             render={({ field, fieldState: { error } }) => (
               <>
-                <label
-                  htmlFor={field.name}
-                  className="p-d-block font-bold"
-                >
+                <label htmlFor={field.name} className="p-d-block font-bold">
                   Categoria:
                 </label>
                 <Dropdown
@@ -185,10 +176,7 @@ const FaqForm = () => {
             rules={{ required: "La descripcion es requerida" }}
             render={({ field, fieldState: { error } }) => (
               <>
-                <label
-                  htmlFor={field.name}
-                  className="p-d-block font-bold"
-                >
+                <label htmlFor={field.name} className="p-d-block font-bold">
                   Descripcion:
                 </label>
 

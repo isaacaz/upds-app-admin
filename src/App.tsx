@@ -9,6 +9,7 @@ import { FirebaseAuth } from "./firebase/config";
 import { LayoutProvider } from "./layout/admin";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { ThemeProvider } from "./components/custom/theme/theme-provider";
 
 const queryClient = new QueryClient();
 
@@ -27,19 +28,24 @@ const App = () => {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <PrimeReactProvider value={{ ripple: true }}>
-        <LayoutProvider>
-          <RouterProvider
-            router={createBrowserRouter(router(status === "autenticado"), {
-              basename: "/upds-app",
-            })}
-          />
+      <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+        <PrimeReactProvider value={{ ripple: true }}>
+          <LayoutProvider>
+            <RouterProvider
+              router={createBrowserRouter(router(status === "autenticado"), {
+                basename: "/upds-app",
+              })}
+            />
 
-          <Toaster />
-        </LayoutProvider>
-      </PrimeReactProvider>
+            <Toaster />
+          </LayoutProvider>
+        </PrimeReactProvider>
 
-      <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
+        <ReactQueryDevtools
+          initialIsOpen={false}
+          buttonPosition="bottom-left"
+        />
+      </ThemeProvider>
     </QueryClientProvider>
   );
 };

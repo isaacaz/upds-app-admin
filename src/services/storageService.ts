@@ -7,7 +7,7 @@ import {
 import { FirebaseStorage } from "../firebase";
 import { TUploadFile } from "../types/storage/storage";
 
-type Storage = "images" | "documents";
+type Storage = "images" | "chat";
 
 /**
  * Upload a file to Firestore and returns the  selected file's url.

@@ -8,6 +8,7 @@ import NavLink from "./nav-link";
 import AccountSwitch from "./account-switch";
 import { Suspense } from "react";
 import { links } from "./links";
+import ThemeSwitch from "@/components/custom/theme/theme-switch";
 
 export default function LayoutAdmin() {
   const menu = links.map((link) => (
@@ -22,22 +23,22 @@ export default function LayoutAdmin() {
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
-      <div className="hidden border-r bg-muted/40 md:block">
+      <div className="hidden border-r  md:block">
         <div className="flex h-full max-h-screen flex-col gap-2">
           <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
             <Link to="/" className="flex items-center gap-2 font-semibold">
-              <Package2 className="h-6 w-6" />
-              <span className="">Acme Inc</span>
+              <img src="/upds-app/img/default-upds.png" className="h-6 w-6" />
+              <span className="">UPDS APP</span>
             </Link>
-            <Button variant="outline" size="icon" className="ml-auto h-8 w-8">
+            {/*  <Button variant="outline" size="icon" className="ml-auto h-8 w-8">
               <Bell className="h-4 w-4" />
               <span className="sr-only">Toggle notifications</span>
-            </Button>
+            </Button> */}
           </div>
           <div className="flex-1">
-            <div className="px-2 py-2">
+            {/*         <div className="px-2 py-2">
               <AccountSwitch className="w-full" />
-            </div>
+            </div> */}
             <nav className="grid items-start px-2 text-sm font-medium lg:px-4 gap-1">
               {menu}
             </nav>
@@ -62,7 +63,7 @@ export default function LayoutAdmin() {
       </div>
 
       <div className="grid">
-        <header className="flex h-[var(--header-height)] items-center gap-4 border-b bg-muted/40 px-4 lg:px-6">
+        <header className="flex h-[var(--header-height)] items-center gap-4 border-b   px-4 lg:px-6">
           <Sheet>
             <SheetTrigger asChild>
               <Button
@@ -94,20 +95,13 @@ export default function LayoutAdmin() {
               </div> */}
             </SheetContent>
           </Sheet>
-          <div className="w-full flex-1">
-            <form>
-              <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search products..."
-                  className="w-full appearance-none bg-background pl-8 shadow-none md:w-2/3 lg:w-1/3"
-                />
-              </div>
-            </form>
-          </div>
 
-          <NavUser />
+          <div className="w-full flex-1"></div>
+
+          <div>
+            <ThemeSwitch />
+            <NavUser />
+          </div>
         </header>
 
         <main className="flex  flex-col  h-[calc(100svh-var(--header-height))] overflow-y-auto">

@@ -286,10 +286,7 @@ const Announcements = () => {
 
   const bodyCategoryTemplate = (rowData: IAnnouncement) => {
     return (
-      <Tag
-        value={rowData.category}
-        className="max-w-[8rem] text-ellipsis"
-      />
+      <Tag value={rowData.category} className="max-w-[8rem] text-ellipsis" />
     );
   };
 
@@ -308,24 +305,9 @@ const Announcements = () => {
       acceptClassName: "p-button-danger",
       rejectClassName: "p-button-secondary",
       acceptLabel: "Si",
-      icon: (
-        <FaExclamationTriangle
-          size={20}
-          className="mr-2"
-        />
-      ),
-      acceptIcon: (
-        <BiCheck
-          size={20}
-          className="mr-2"
-        />
-      ),
-      rejectIcon: (
-        <IoClose
-          size={20}
-          className="mr-2"
-        />
-      ),
+      icon: <FaExclamationTriangle size={20} className="mr-2" />,
+      acceptIcon: <BiCheck size={20} className="mr-2" />,
+      rejectIcon: <IoClose size={20} className="mr-2" />,
       accept: async () => {
         await announcementDeleteMutation.mutateAsync(data.id || "");
       },
@@ -333,7 +315,7 @@ const Announcements = () => {
   };
 
   return (
-    <div className="datatable-scroll-demo">
+    <div className="datatable-scroll-demo p-8">
       <ConfirmDialog />
 
       <div className="card">
@@ -370,16 +352,9 @@ const Announcements = () => {
           onRowToggle={(e) => setExpandedRows(e.data)}
           rowExpansionTemplate={rowExpansionTemplate}
         >
-          <Column
-            expander
-            style={{ width: "5rem" }}
-          />
+          <Column expander style={{ width: "5rem" }} />
 
-          <Column
-            field="image"
-            body={bodyImageTemplate}
-            header="Imagen"
-          />
+          <Column field="image" body={bodyImageTemplate} header="Imagen" />
           <Column
             field="title"
             header="Titulo"
@@ -445,10 +420,7 @@ const Announcements = () => {
         maximizable
         blockScroll
       >
-        <ModalAnnouncement
-          id={idAnnouncement}
-          hideDialog={hideDialog}
-        />
+        <ModalAnnouncement id={idAnnouncement} hideDialog={hideDialog} />
       </Dialog>
     </div>
   );
@@ -490,11 +462,7 @@ export const Carousel: React.FC<Props> = ({ data }) => {
 
   const thumbnailTemplate = (item: IAnnouncement["image"]) => {
     return (
-      <img
-        src={item.url}
-        alt={item.filename}
-        style={{ display: "block" }}
-      />
+      <img src={item.url} alt={item.filename} style={{ display: "block" }} />
     );
   };
 

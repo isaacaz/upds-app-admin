@@ -232,7 +232,7 @@ const AcademicCalendar = () => {
   };
 
   return (
-    <div>
+    <div className="p-6">
       {visibleModal && (
         <Dialog
           blockScroll

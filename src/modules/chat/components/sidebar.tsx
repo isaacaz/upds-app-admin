@@ -12,12 +12,20 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 /*  */
 
 import { Link, useParams } from "react-router-dom";
-import { format, isToday, differenceInDays } from "date-fns";
+import {
+  format,
+  isToday,
+  differenceInDays,
+  formatDistanceToNow,
+} from "date-fns";
 import { useState } from "react";
 import { useChat } from "@/hooks/useChat";
 import { ChatUserType } from "../data/schema";
 import { useChatStore } from "../store/use-chat-store";
-
+import { Badge } from "@/components/ui/badge";
+import { IoAlertSharp } from "react-icons/io5";
+import es from "date-fns/locale/es";
+import { formatDifferenceDate } from "@/modules/shared/utils/formatDifferenceDate";
 interface SidebarProps {
   isCollapsed: boolean;
   onClick?: () => void;
@@ -35,26 +43,6 @@ export function Sidebar({ isCollapsed, isMobile }: SidebarProps) {
   });
 
   const moreChats = () => [setLimit((prev) => prev + 3)];
-
-  function formatearFecha(fecha: Date) {
-    const hoy = new Date();
-
-    if (isToday(fecha)) {
-      return format(fecha, "HH:mm a");
-    } else {
-      const diferenciaDias = differenceInDays(hoy, fecha);
-
-      if (diferenciaDias === 1) {
-        return "ayer";
-      } else if (diferenciaDias === 2) {
-        return "anteayer";
-      } else if (diferenciaDias > 2 && diferenciaDias <= 7) {
-        return `hace ${diferenciaDias} días`;
-      } else {
-        return format(fecha, "dd/MM/yy");
-      }
-    }
-  }
 
   return (
     <div
@@ -92,7 +80,7 @@ export function Sidebar({ isCollapsed, isMobile }: SidebarProps) {
         </div>
       )}
 
-      <nav className="grid gap-1 px-2 group-[[data-collapsed=true]]:justify-center group-[[data-collapsed=true]]:px-2">
+      <nav className="grid gap-1 group-[[data-collapsed=true]]:justify-center group-[[data-collapsed=true]]:px-2">
         {data.map((chat, index) =>
           isCollapsed ? (
             <TooltipProvider key={index}>
@@ -104,16 +92,26 @@ export function Sidebar({ isCollapsed, isMobile }: SidebarProps) {
                       buttonVariants({ variant: "ghost", size: "icon" }),
                       "h-11 w-11 md:h-16 md:w-16",
 
-                      "dark:bg-muted dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-white"
+                      "dark:bg-muted dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-white relative"
                     )}
                     onClick={() => changeSelectedUser(chat)}
                   >
                     <Avatar className="flex justify-center items-center">
                       <AvatarFallback>{chat.uname[0]}</AvatarFallback>
                     </Avatar>
+
+                    {!chat.isRead && (
+                      <div className="absolute top-0 right-0 text-xs">
+                        <Badge className=" w-5 h-5 rounded-full flex justify-center items-center  text-xs p-0">
+                          <IoAlertSharp />
+                        </Badge>
+                      </div>
+                    )}
+
                     <span className="sr-only">{chat.uname}</span>
                   </Link>
                 </TooltipTrigger>
+
                 <TooltipContent
                   side="right"
                   className="flex items-center gap-4"
@@ -129,8 +127,8 @@ export function Sidebar({ isCollapsed, isMobile }: SidebarProps) {
               className={cn(
                 buttonVariants({ variant: "ghost", size: "xl" }),
 
-                "dark:bg-muted dark:text-white dark:hover:bg-muted dark:hover:text-white shrink",
-                "justify-start gap-4"
+                "dark:bg-muted dark:text-white dark:hover:bg-muted dark:hover:text-white shrink px-2",
+                "justify-start gap-2"
               )}
               onClick={() => changeSelectedUser(chat)}
             >
@@ -138,11 +136,23 @@ export function Sidebar({ isCollapsed, isMobile }: SidebarProps) {
                 <AvatarFallback>{chat.uname[0]}</AvatarFallback>
               </Avatar>
 
-              <div className="flex flex-col max-w-28">
-                <span>{chat.uname}</span>
+              <div className="flex flex-col max-w-[80%]">
+                <span className="truncate ">{chat.uname}</span>
                 <span className="text-zinc-300 text-xs truncate ">
                   Nuevo mensaje
                 </span>
+              </div>
+
+              <div className="ml-auto flex flex-col items-center gap-1">
+                {!chat.isRead && (
+                  <Badge className=" w-4 h-4 rounded-full flex justify-center items-center  text-xs p-0">
+                    <IoAlertSharp />
+                  </Badge>
+                )}
+
+                <p className="text-xs ">
+                  {formatDifferenceDate(chat.latestMessage)}
+                </p>
               </div>
             </Link>
           )

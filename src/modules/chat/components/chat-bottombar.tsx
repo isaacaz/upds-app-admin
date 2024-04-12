@@ -1,37 +1,31 @@
-import {
-  FileImage,
-  Mic,
-  Paperclip,
-  PlusCircle,
-  SendHorizontal,
-  ThumbsUp,
-} from "lucide-react";
+import { FileImage, SendHorizontal, ThumbsUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import React, { useRef, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-//import { Textarea } from "@/components/ui/textarea";
 import { EmojiPicker } from "../../../components/custom/emoji-picker";
 import { MessageType } from "../data/schema";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import { InputTextarea } from "primereact/inputtextarea";
-import { Textarea } from "@/components/ui/textarea";
+import storageService from "@/services/storageService";
 
 interface ChatBottombarProps {
   onSendMessage: (newMessage: MessageType) => void;
   isMobile: boolean;
+  openImageSelecter: () => void;
+  selectedImage: File | null;
+  clearFiles: () => void;
 }
-
-export const BottombarIcons = [{ icon: FileImage }, { icon: Paperclip }];
 
 export default function ChatBottombar({
   onSendMessage,
   isMobile,
+  openImageSelecter,
+  selectedImage,
+  clearFiles,
 }: ChatBottombarProps) {
+  const BottombarIcons = [{ icon: FileImage, action: openImageSelecter }];
+  const [isLoading, setIsLoading] = useState(false);
+
   const [message, setMessage] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -40,13 +34,6 @@ export default function ChatBottombar({
   };
 
   const handleThumbsUp = () => {
-    /*     const newMensaje = {
-      message: message.trim(),
-      isSent: false,
-      date: new Date(),
-      device: "null",
-      uname: "UPDS",
-    }; */
     const newMessage: MessageType = {
       message: "👍",
       isSent: false,
@@ -59,8 +46,29 @@ export default function ChatBottombar({
     //setMessage("");
   };
 
-  const handleSend = () => {
-    if (message.trim()) {
+  const handleSend = async () => {
+    setIsLoading(true);
+
+    if (selectedImage) {
+      const image = await storageService.onUploadFile(
+        selectedImage,
+        [selectedImage.name],
+        "chat"
+      );
+
+      const newMessage: MessageType = {
+        date: new Date(),
+        device: "null",
+        isSent: false,
+        message,
+        type: "image",
+        image: image.url,
+      };
+
+      onSendMessage(newMessage);
+      setMessage("");
+      clearFiles();
+    } else if (message.trim()) {
       const newMessage: MessageType = {
         date: new Date(),
         device: "null",
@@ -76,6 +84,8 @@ export default function ChatBottombar({
         inputRef.current.focus();
       }
     }
+
+    setIsLoading(false);
   };
 
   const handleKeyPress = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -93,7 +103,7 @@ export default function ChatBottombar({
   return (
     <div className="p-2 flex justify-between w-full items-center gap-2">
       <div className="flex">
-        <Popover>
+        {/*  <Popover>
           <PopoverTrigger asChild>
             <Link
               to="#"
@@ -106,6 +116,7 @@ export default function ChatBottombar({
               <PlusCircle size={20} className="text-muted-foreground" />
             </Link>
           </PopoverTrigger>
+          
           <PopoverContent side="top" className="w-full p-2">
             {message.trim() || isMobile ? (
               <div className="flex gap-2">
@@ -146,21 +157,21 @@ export default function ChatBottombar({
               </Link>
             )}
           </PopoverContent>
-        </Popover>
-        {!message.trim() && !isMobile && (
+        </Popover> */}
+        {!isMobile && (
           <div className="flex">
             {BottombarIcons.map((icon, index) => (
-              <Link
+              <button
                 key={index}
-                to="#"
                 className={cn(
                   buttonVariants({ variant: "ghost", size: "icon" }),
                   "h-9 w-9",
                   "dark:bg-muted dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-white"
                 )}
+                onClick={icon.action}
               >
                 <icon.icon size={20} className="text-muted-foreground" />
-              </Link>
+              </button>
             ))}
           </div>
         )}
@@ -190,6 +201,7 @@ export default function ChatBottombar({
             placeholder="Aa"
             autoResize
             className=" w-full  resize-none max-h-52 !overflow-y-auto"
+            disabled={isLoading}
           />
 
           <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
@@ -204,9 +216,9 @@ export default function ChatBottombar({
           </div>
         </div>
 
-        {message.trim() ? (
-          <Link
-            to="#"
+        {message.trim() || selectedImage ? (
+          <button
+            disabled={isLoading}
             className={cn(
               buttonVariants({ variant: "ghost", size: "icon" }),
               "h-9 w-9",
@@ -215,10 +227,10 @@ export default function ChatBottombar({
             onClick={handleSend}
           >
             <SendHorizontal size={20} className="text-muted-foreground" />
-          </Link>
+          </button>
         ) : (
-          <Link
-            to="#"
+          <button
+            disabled={isLoading}
             className={cn(
               buttonVariants({ variant: "ghost", size: "icon" }),
               "h-9 w-9",
@@ -227,7 +239,7 @@ export default function ChatBottombar({
             onClick={handleThumbsUp}
           >
             <ThumbsUp size={20} className="text-muted-foreground" />
-          </Link>
+          </button>
         )}
       </>
     </div>

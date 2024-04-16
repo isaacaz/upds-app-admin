@@ -7,6 +7,7 @@ import MailPage from "@/pages/layout-test/pages";
 import LayoutAdmin from "@/modules/shared/layout/admin";
 import HomeChat from "@/modules/chat/pages";
 import ChatDetail from "@/modules/chat/pages/[id]";
+import DashboardPage from "@/modules/dashboard/pages";
 
 const Home = lazy(() => import("../pages/dashboard"));
 
@@ -27,7 +28,7 @@ const rutasProtegidas: RouteObject[] = [
     children: [
       {
         path: "",
-        element: <Home />,
+        element: <DashboardPage />,
       },
       {
         path: "comunicados",

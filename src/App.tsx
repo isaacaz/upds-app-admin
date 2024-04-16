@@ -29,7 +29,90 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-        <PrimeReactProvider value={{ ripple: true }}>
+        <PrimeReactProvider
+          value={{
+            ripple: true,
+            pt: {
+              datatable: {
+                header: {
+                  className: "bg-background dark:border-none",
+                },
+                root: {
+                  className: "!text-white bg-green",
+                },
+                table: {
+                  className: "bg-background text-foreground", // IMPORNTATE
+                },
+                thead: {
+                  className: "bg-background",
+                },
+                row: {
+                  root: {
+                    className: "bg-inherit rowwwww",
+                  },
+                },
+                column: {
+                  headerCell(options) {
+                    return {
+                      className: options?.props?.frozen
+                        ? "bg-background text-inherit"
+                        : "bg-inherit text-inherit",
+                    };
+                  },
+                  bodyCell(options) {
+                    return {
+                      className: options?.props?.frozen
+                        ? "bg-background text-inherit"
+                        : "bg-inherit text-inherit",
+                    };
+                  },
+                },
+                bodyRow: {
+                  className: "bg-inherit text-inherit",
+                },
+                paginator: {
+                  root: {
+                    className: "bg-background text-foreground ", // IMPORTANT
+                  },
+                  current: {
+                    className: "text-inherit",
+                  },
+                  pageButton: {
+                    className: "bg-background", // IMP
+                  },
+                  pages: {
+                    className: "bg-red-400", // IMP
+                  },
+                  JTPInput: {
+                    input: {
+                      root: {
+                        className: "bg-red-400",
+                      },
+                    },
+                  },
+                },
+              },
+              inputtextarea: {
+                root: {
+                  className: "bg-background",
+                },
+              },
+              inputtext: {
+                root: {
+                  className: "bg-background",
+                },
+              },
+              dropdown: {
+                root: {
+                  className: "bg-background",
+                },
+                item: {
+                  className: "bg-background",
+                },
+              },
+            },
+          }}
+        >
           <LayoutProvider>
             <RouterProvider
               router={createBrowserRouter(router(status === "autenticado"), {

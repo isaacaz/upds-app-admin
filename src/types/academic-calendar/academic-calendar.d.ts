@@ -10,11 +10,15 @@ export interface IAcademicCalendar {
   end: Date;
   startDetail: IDetailDate;
   endDetail: IDetailDate;
-  typeCalendar: TTypeCalendar;
+  typeCalendar: TTypeCalendar[];
   rangeDates?: [Date | null, Date | null];
 }
 
-export type TTypeCalendar = "Presencial" | "Semipresencial" | "Eventos" | "Todos";
+export type TTypeCalendar =
+  | "Presencial"
+  | "Semipresencial"
+  | "Eventos"
+  | "Todos";
 
 export interface IDetailDate {
   year: number;

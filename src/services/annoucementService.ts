@@ -11,6 +11,7 @@ import {
   startAt,
   endAt,
   limit,
+  getCountFromServer,
 } from "firebase/firestore";
 import { IAnnouncement } from "../types/announcement/announcement";
 import { FirebaseDB } from "../firebase";
@@ -21,11 +22,11 @@ type GetAllDataQueryParams = {
   limitResults?: number;
 };
 
-const DB_ANNOUNCEMENTS_KEY = "ANNOUNCEMENTS";
+const FIREBASE_KEY = "ANNOUNCEMENTS";
 
 const getAllData = async ({ q, limitResults }: GetAllDataQueryParams) => {
   try {
-    const dataRef = collection(FirebaseDB, DB_ANNOUNCEMENTS_KEY);
+    const dataRef = collection(FirebaseDB, FIREBASE_KEY);
     const queryFilters: any[] = [];
 
     //  queryFilters.push(where("idcondominiums", "array-contains", idcondominium));
@@ -74,7 +75,7 @@ const getAllDataFilter = async ({
   columnsFilter,
 }: GetAllDataFilterParams) => {
   try {
-    const dataRef = collection(FirebaseDB, DB_ANNOUNCEMENTS_KEY);
+    const dataRef = collection(FirebaseDB, FIREBASE_KEY);
     const queryFilters: any[] = [];
 
     queryFilters.push(orderBy("title", "asc"));
@@ -114,7 +115,7 @@ const getAllDataFilter = async ({
 
 const getData = async (id: string) => {
   try {
-    const docRef = doc(FirebaseDB, DB_ANNOUNCEMENTS_KEY, id + "");
+    const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
     const docSnap = await getDoc(docRef);
 
     const data = docSnap.data() as IAnnouncement;
@@ -132,10 +133,7 @@ const getData = async (id: string) => {
 
 const insertData = async (data: IAnnouncement) => {
   try {
-    const doc = await addDoc(
-      collection(FirebaseDB, DB_ANNOUNCEMENTS_KEY),
-      data
-    );
+    const doc = await addDoc(collection(FirebaseDB, FIREBASE_KEY), data);
     return doc.id;
   } catch (e) {
     console.log(e);
@@ -145,7 +143,7 @@ const insertData = async (data: IAnnouncement) => {
 
 const deleteData = async (id: string) => {
   try {
-    const docRef = doc(FirebaseDB, DB_ANNOUNCEMENTS_KEY, id + "");
+    const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
     await deleteDoc(docRef);
   } catch (error: any) {
     console.error("Error al eliminar:", error);
@@ -157,11 +155,25 @@ const updateData = async (data: Partial<IAnnouncement>) => {
   try {
     const id = data.id;
     delete data.id;
-    const docRef = doc(FirebaseDB, DB_ANNOUNCEMENTS_KEY, id + "");
+    const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
     await updateDoc(docRef, data as any);
   } catch (error: any) {
     console.error("Error al actualizar", error);
     throw new Error("No se pudo actualizar");
+  }
+};
+
+const getTotalAnnouncements = async () => {
+  try {
+    const chatRef = collection(FirebaseDB, FIREBASE_KEY);
+    const q = query(chatRef);
+
+    const snapshot = await getCountFromServer(q);
+
+    return snapshot.data().count;
+  } catch (error) {
+    console.log("🚀 ~ getTotalFaqs ~ error:", error);
+    throw new Error(error);
   }
 };
 
@@ -172,4 +184,5 @@ export default {
   insertData,
   updateData,
   deleteData,
+  getTotalAnnouncements,
 };

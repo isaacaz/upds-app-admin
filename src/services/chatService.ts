@@ -7,14 +7,21 @@ import {
   doc,
   addDoc,
   updateDoc,
+  getCountFromServer,
+  where,
+  getDocs,
+  startAfter,
 } from "firebase/firestore";
 import { FirebaseDB } from "../firebase/config";
 import { IMessage } from "../types/chat/message";
 import { IUserChat } from "../types/chat/user-chat";
 import { MessageType } from "../modules/chat/data/schema";
+import th from "date-fns/locale/th/index.js";
+
+const FIREBASE_KEY = "CHATS";
 
 export const getChatsRealtime = (setData: any, limitDocs = 10) => {
-  const chatRef = collection(FirebaseDB, "CHATS");
+  const chatRef = collection(FirebaseDB, FIREBASE_KEY);
 
   const q = query(chatRef, orderBy("latestMessage", "desc"), limit(limitDocs));
 
@@ -38,7 +45,7 @@ export const getChatsRealtime = (setData: any, limitDocs = 10) => {
 
 export const getMessagesChat = (setData: any, chatId: string) => {
   try {
-    const chatRef = doc(FirebaseDB, "CHATS", chatId);
+    const chatRef = doc(FirebaseDB, FIREBASE_KEY, chatId);
 
     const q = query(collection(chatRef, "messages"), orderBy("date", "desc"));
 
@@ -76,10 +83,179 @@ export const insertMessage = async (chatId: string, message: MessageType) => {
 };
 
 export const updateStatus = async (chatId: string) => {
-  const noticia = doc(FirebaseDB, "CHATS", chatId);
+  const noticia = doc(FirebaseDB, FIREBASE_KEY, chatId);
   await updateDoc(noticia, {
     isRead: 1,
   });
+};
+
+const getTotalChats = async () => {
+  try {
+    const chatRef = collection(FirebaseDB, FIREBASE_KEY);
+    const q = query(chatRef, where("latestMessage", "!=", null));
+
+    const snapshot = await getCountFromServer(q);
+
+    return snapshot.data().count;
+  } catch (error) {
+    console.log("🚀 ~ getTotalChats ~ error:", error);
+    throw new Error(error);
+  }
+};
+
+const getPendingChats = async () => {
+  try {
+    const chatRef = collection(FirebaseDB, FIREBASE_KEY);
+    const q = query(
+      chatRef,
+      where("latestMessage", "!=", null),
+      where("isRead", "==", 0)
+    );
+
+    const snapshot = await getCountFromServer(q);
+
+    return snapshot.data().count;
+  } catch (error) {
+    console.log("🚀 ~ getPendingChats ~ error:", error);
+    throw new Error(error);
+  }
+};
+
+const calcAvgTimeResponse = async () => {
+  const chatsQuery = query(collection(FirebaseDB, FIREBASE_KEY));
+  const chatSnapshots = await getDocs(chatsQuery);
+
+  let totalTiempoRespuesta = 0;
+  let totalRespuestas = 0;
+
+  await Promise.all(
+    chatSnapshots.docs.map(async (chatDoc) => {
+      const chatId = chatDoc.id;
+      console.log("🚀 ~ chatSnapshots.forEach ~ chatDoc:", chatDoc.data());
+
+      const messagesQuery = query(
+        collection(doc(FirebaseDB, "CHATS", chatId), "messages"),
+        where("isSent", "==", true),
+        orderBy("date")
+      );
+
+      const messageSnapshots = await getDocs(messagesQuery);
+
+      const pastAdminReponses = [];
+
+      await Promise.all(
+        messageSnapshots.docs.map(async (messageDoc) => {
+          const messageData = messageDoc.data();
+
+          if (messageData.isSent) {
+            const dateUsuario = messageData.date.toDate();
+
+            const respuestasQuery = query(
+              collection(doc(FirebaseDB, "CHATS", chatId), "messages"),
+              where("isSent", "==", false),
+              orderBy("date"),
+              startAfter(messageDoc)
+            );
+            const respuestasSnapshots = await getDocs(respuestasQuery);
+
+            if (!respuestasSnapshots.empty) {
+              if (pastAdminReponses.includes(respuestasSnapshots.docs[0].id))
+                return;
+
+              const primerRespuesta = respuestasSnapshots.docs[0].data();
+              pastAdminReponses.push(respuestasSnapshots.docs[0].id);
+
+              const dateAdmin = primerRespuesta.date.toDate();
+              //--
+              // primerRespuesta.date = primerRespuesta.date.toDate();
+              // messageData.date = messageData.date.toDate();
+              //--
+              const tiempoRespuesta = dateAdmin - dateUsuario;
+              totalTiempoRespuesta += tiempoRespuesta;
+              totalRespuestas++;
+
+              /*        console.log("🚀 ~ messageSnapshots.forEach ~ data:", {
+                mensaje: messageData,
+                primerRespuesta,
+                dateAdmin,
+                tiempoRespuesta,
+                totalTiempoRespuesta,
+                totalRespuestas,
+              }); */
+            }
+          }
+        })
+      );
+    })
+  );
+
+  const tiempoPromedio = totalTiempoRespuesta / totalRespuestas;
+
+  return {
+    totalTiempoRespuesta,
+    totalRespuestas,
+    tiempoPromedio,
+  };
+};
+
+const getActivityByYear = async () => {
+  try {
+    const chatsRef = collection(FirebaseDB, FIREBASE_KEY);
+    const chatsSnapshots = await getDocs(chatsRef);
+
+    const pastMessages = [];
+
+    const activityByMonth = {};
+
+    // Iterar sobre todos los chats
+    await Promise.all(
+      chatsSnapshots.docs.map(async (chatDoc) => {
+        const chatId = chatDoc.id;
+
+        const messagesQuery = query(
+          collection(doc(FirebaseDB, "CHATS", chatId), "messages"),
+          where("isSent", "==", true),
+          orderBy("date")
+        );
+        const messageSnapshots = await getDocs(messagesQuery);
+
+        messageSnapshots.forEach((messageDoc) => {
+          const messageData = messageDoc.data();
+          const date = messageData.date.toDate();
+          const month = date.toLocaleString("es-ES", { month: "long" });
+          const year = date.getFullYear();
+
+          const pastMessage = `${chatId}-${year}-${month}`;
+
+          if (pastMessages.includes(pastMessage)) return;
+          pastMessages.push(pastMessage);
+
+          const key = `${year}-${month}`;
+
+          if (!activityByMonth[key]) {
+            activityByMonth[key] = 1;
+          } else {
+            activityByMonth[key]++;
+          }
+        });
+      })
+    );
+
+    // Formatear los resultados
+    const data = Object.keys(activityByMonth).map((key) => {
+      return {
+        month: key.split("-")[1],
+        year: key.split("-")[0],
+        chatCount: activityByMonth[key],
+      };
+    });
+    console.log("🚀 ~ data ~ data:", data);
+
+    return data;
+  } catch (error) {
+    console.log("🚀 ~ getActivityByYear ~ error:", error);
+    throw new Error(error);
+  }
 };
 
 export default {
@@ -87,4 +263,8 @@ export default {
   getMessagesChat,
   insertMessage,
   updateStatus,
+  getTotalChats,
+  getPendingChats,
+  calcAvgTimeResponse,
+  getActivityByYear,
 };

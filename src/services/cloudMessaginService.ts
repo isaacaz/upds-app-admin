@@ -44,12 +44,14 @@ type SendNotificationDeviceProps = {
   body: string;
   to?: string;
   device: string;
+  image?: string;
 };
 
 const sendNotificationDevice = async ({
   title,
   body,
   to = "",
+  image,
   device,
 }: SendNotificationDeviceProps) => {
   const firebaseKey = import.meta.env.VITE_FIREBASE_KEY;
@@ -58,6 +60,7 @@ const sendNotificationDevice = async ({
   const notification = {
     title,
     body,
+    image,
     //image: "https://tarija.upds.edu.bo/Proyecciones/Content/upds-app/img/logo%203d.png"
   };
 

@@ -10,17 +10,18 @@ import {
   where,
   and,
   or,
+  getCountFromServer,
 } from "firebase/firestore";
 
 import { IReservation } from "../types/reserve/reserve";
-import { startOfMonth } from "date-fns";
+import { endOfWeek, startOfMonth, startOfWeek } from "date-fns";
 import { FirebaseDB } from "../firebase";
 import {
   IAcademicCalendar,
   TTypeCalendar,
 } from "../types/academic-calendar/academic-calendar";
 
-const DB_CALENDAR_KEY = "ACADEMIC_CALENDAR";
+const FIREBASE_KEY = "ACADEMIC_CALENDAR";
 
 type GetAllDataQueryParams = {
   typeCalendar?: TTypeCalendar;
@@ -32,19 +33,19 @@ const getAllDataQuery = async ({
   selectedDate,
 }: GetAllDataQueryParams = {}) => {
   try {
-    const dataRef = collection(FirebaseDB, DB_CALENDAR_KEY);
+    const dataRef = collection(FirebaseDB, FIREBASE_KEY);
 
     const queryFilters: any[] = [];
 
     /* queryFilters.push() */
 
-    if (typeCalendar && typeCalendar !== 'Todos') {
+    if (typeCalendar && typeCalendar !== "Todos") {
       if (selectedDate) {
         const startDate = startOfMonth(selectedDate);
 
         queryFilters.push(
           and(
-            where("typeCalendar", 'array-contains', typeCalendar),
+            where("typeCalendar", "array-contains", typeCalendar),
             or(
               and(
                 where("startDetail.year", "==", startDate.getFullYear()),
@@ -57,7 +58,6 @@ const getAllDataQuery = async ({
             )
           )
         );
-
       }
     } else {
       if (selectedDate) {
@@ -82,8 +82,6 @@ const getAllDataQuery = async ({
       }
     }
 
-
-
     const finalQuery = query(dataRef, ...queryFilters);
 
     const querySnapshot = await getDocs(finalQuery);
@@ -106,14 +104,13 @@ const getAllDataQuery = async ({
     const data = await Promise.all(dataPromises);
     console.log(data);
     return data;
-  }
-  catch (e: any) {
+  } catch (e: any) {
     console.log(e);
   }
-}
+};
 
 const getData = async (id: string) => {
-  const docRef = doc(FirebaseDB, DB_CALENDAR_KEY, id + "");
+  const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
   const docSnap = await getDoc(docRef);
   const data = {
     ...(docSnap.data() as IReservation),
@@ -123,13 +120,13 @@ const getData = async (id: string) => {
 };
 
 const insertData = async (data: IAcademicCalendar) => {
-  const document = await addDoc(collection(FirebaseDB, DB_CALENDAR_KEY), data);
+  const document = await addDoc(collection(FirebaseDB, FIREBASE_KEY), data);
   return document.id;
 };
 
 const deleteData = async (id: string) => {
   try {
-    const docRef = doc(FirebaseDB, DB_CALENDAR_KEY, id + "");
+    const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
     await deleteDoc(docRef);
   } catch (error: any) {
     console.error("Error al eliminar:", error);
@@ -141,11 +138,123 @@ const updateData = async (data: Partial<IAcademicCalendar>) => {
   try {
     const id = data.id;
     delete data.id;
-    const docRef = doc(FirebaseDB, DB_CALENDAR_KEY, id + "");
+    const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
     await updateDoc(docRef, data as any);
   } catch (error: any) {
     console.error("Error al actualizar", error);
     throw new Error("No se pudo actualizar");
+  }
+};
+
+/* ANALITYCS */
+
+const getTotalEvents = async () => {
+  try {
+    const chatRef = collection(FirebaseDB, FIREBASE_KEY);
+    const q = query(chatRef);
+
+    const snapshot = await getCountFromServer(q);
+
+    return snapshot.data().count;
+  } catch (error) {
+    console.log("🚀 ~ getTotalEvents ~ error:", error);
+    throw new Error(error);
+  }
+};
+
+const getEventsByMonth = async (month: Date) => {
+  try {
+    const eventsRef = collection(FirebaseDB, FIREBASE_KEY);
+
+    const q = query(
+      eventsRef,
+      where("start", ">=", new Date(month.getFullYear(), month.getMonth(), 1)),
+      where(
+        "start",
+        "<",
+        new Date(month.getFullYear(), month.getMonth() + 1, 1)
+      )
+    );
+
+    const snapshot = await getDocs(q);
+
+    const events = snapshot.docs.map(
+      (doc) =>
+        ({
+          id: doc.id,
+          ...doc.data(),
+        } as IAcademicCalendar)
+    );
+
+    return events;
+  } catch (error) {
+    console.log("Error al obtener eventos por mes:", error);
+    throw error;
+  }
+};
+
+const getEventsByWeek = async (date: Date) => {
+  try {
+    const eventsRef = collection(FirebaseDB, "ACADEMIC_CALENDAR");
+
+    const startOfWeekDate = startOfWeek(date);
+    const endOfWeekDate = endOfWeek(date);
+
+    const q = query(
+      eventsRef,
+      where("start", ">=", startOfWeekDate),
+      where("start", "<", endOfWeekDate)
+    );
+
+    const snapshot = await getDocs(q);
+
+    const events = snapshot.docs.map(
+      (doc) =>
+        ({
+          id: doc.id,
+          ...doc.data(),
+        } as IAcademicCalendar)
+    );
+
+    return events;
+  } catch (error) {
+    console.log("Error al obtener eventos por semana:", error);
+    throw error;
+  }
+};
+
+export type EventsInRangeType = {
+  start: Date;
+  end: Date;
+};
+
+const getEventsInRange = async ({ start, end }: EventsInRangeType) => {
+  try {
+    const eventsRef = collection(FirebaseDB, FIREBASE_KEY);
+
+    const q = query(
+      eventsRef,
+      where("start", ">=", start),
+      where("start", "<", end)
+    );
+
+    const snapshot = await getDocs(q);
+
+    const events = snapshot.docs.map((doc) => {
+      const data = doc.data();
+
+      return {
+        ...data,
+        id: doc.id,
+        start: data.start.toDate(),
+        end: data.end.toDate(),
+      } as IAcademicCalendar;
+    });
+
+    return events;
+  } catch (error) {
+    console.log("Error al obtener eventos por rango:", error);
+    throw error;
   }
 };
 
@@ -155,4 +264,8 @@ export default {
   insertData,
   deleteData,
   updateData,
+  getEventsByMonth,
+  getEventsByWeek,
+  getEventsInRange,
+  getTotalEvents,
 };

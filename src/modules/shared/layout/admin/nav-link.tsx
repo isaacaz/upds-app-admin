@@ -32,7 +32,7 @@ const NavLink: React.FC<NavLinkProps> = (props) => {
       {label && (
         <Badge
           className={cn([
-            "ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full",
+            "ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full hover:bg-background",
             isActiveLink &&
               "bg-background text-primary hover:text-primary dark:bg-primary-foreground",
           ])}

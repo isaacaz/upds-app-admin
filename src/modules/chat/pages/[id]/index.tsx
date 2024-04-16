@@ -32,6 +32,7 @@ const ChatDetail = () => {
           body: msg.message,
           device,
           to: "/upds-responde",
+          image: msg.image ? msg.image : undefined,
         })
         .catch(() => {
           toast.error(

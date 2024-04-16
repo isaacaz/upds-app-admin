@@ -92,7 +92,8 @@ export function Sidebar({ isCollapsed, isMobile }: SidebarProps) {
                       buttonVariants({ variant: "ghost", size: "icon" }),
                       "h-11 w-11 md:h-16 md:w-16",
 
-                      "dark:bg-muted dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-white relative"
+                      "dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-white relative",
+                      !chat.isRead && "bg-muted/60 dark:bg-muted/60"
                     )}
                     onClick={() => changeSelectedUser(chat)}
                   >
@@ -127,8 +128,9 @@ export function Sidebar({ isCollapsed, isMobile }: SidebarProps) {
               className={cn(
                 buttonVariants({ variant: "ghost", size: "xl" }),
 
-                "dark:bg-muted dark:text-white dark:hover:bg-muted dark:hover:text-white shrink px-2",
-                "justify-start gap-2"
+                " dark:text-white dark:hover:bg-muted dark:hover:text-white shrink px-2",
+                "justify-start gap-2",
+                !chat.isRead && "bg-muted/60 dark:bg-muted/60"
               )}
               onClick={() => changeSelectedUser(chat)}
             >

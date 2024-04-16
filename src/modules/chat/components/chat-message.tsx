@@ -23,12 +23,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, selectedUser }) => {
           </Avatar>
         )}
 
-        <div className="flex flex-col">
+        <div className="flex flex-col w-full max-w-xs">
           {message.type === "image" && message.image && (
             <Image
               src={message.image}
               preview
-              imageClassName="w-40 object-cover"
+              imageClassName="w-full object-cover"
             />
           )}
 

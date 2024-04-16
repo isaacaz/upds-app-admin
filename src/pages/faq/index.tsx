@@ -99,7 +99,7 @@ export default function Faq() {
   /*   if (isLoading) return <h1>CARGANDO</h1>; */
 
   return (
-    <div className="card">
+    <div className="card p-10">
       {/*   <Link to="/faq/create">
                 <Button label='Crear' />
             </Link> */}
@@ -153,21 +153,9 @@ export default function Faq() {
         <Column selectionMode="multiple" exportable={false}></Column>
         <Column
           field="titulo"
-          header="Titulo"
+          header="Pregunta"
           sortable
           className="max-w-xs"
-        ></Column>
-        <Column
-          field="descripcion"
-          header="Descripcion"
-          body={(rowData) => (
-            <>
-              <div
-                className={`!h-20 max-w-3xl overflow-hidden line-clamp-3`}
-                dangerouslySetInnerHTML={{ __html: rowData.descripcion }}
-              ></div>
-            </>
-          )}
         ></Column>
 
         <Column

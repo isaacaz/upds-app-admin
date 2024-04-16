@@ -156,24 +156,9 @@ const Notifications = () => {
       acceptClassName: "p-button-danger",
       rejectClassName: "p-button-secondary",
       acceptLabel: "Si",
-      icon: (
-        <FaExclamationTriangle
-          size={20}
-          className="mr-2"
-        />
-      ),
-      acceptIcon: (
-        <BiCheck
-          size={20}
-          className="mr-2"
-        />
-      ),
-      rejectIcon: (
-        <IoClose
-          size={20}
-          className="mr-2"
-        />
-      ),
+      icon: <FaExclamationTriangle size={20} className="mr-2" />,
+      acceptIcon: <BiCheck size={20} className="mr-2" />,
+      rejectIcon: <IoClose size={20} className="mr-2" />,
       accept: async () => {
         await notificationDeleteMutation.mutateAsync(data.id || "");
       },
@@ -181,7 +166,7 @@ const Notifications = () => {
   };
 
   return (
-    <div className="datatable-scroll-demo">
+    <div className="datatable-scroll-demo p-10">
       <ConfirmDialog />
       <div className="card">
         <DataTable
@@ -281,16 +266,9 @@ const ModalNotification: React.FC<PropsModal> = ({ hideDialog }) => {
     hideDialog();
   };
   return (
-    <form
-      className="space-y-6"
-      action="#"
-      onSubmit={handleSubmit(onSubmit)}
-    >
+    <form className="space-y-6" action="#" onSubmit={handleSubmit(onSubmit)}>
       <div>
-        <label
-          htmlFor="title"
-          className="block mb-2 text-sm font-medium "
-        >
+        <label htmlFor="title" className="block mb-2 text-sm font-medium ">
           Titulo
         </label>
 
@@ -321,10 +299,7 @@ const ModalNotification: React.FC<PropsModal> = ({ hideDialog }) => {
         ) : null}
       </div>
       <div>
-        <label
-          htmlFor="password"
-          className="block mb-2 text-sm font-medium e"
-        >
+        <label htmlFor="password" className="block mb-2 text-sm font-medium e">
           Mensaje
         </label>
 

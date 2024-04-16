@@ -44,10 +44,10 @@
   --surface-overlay: #ffffff;
   --surface-border: #e5e7eb;
   --surface-hover: #f4f4f5;
-  --focus-ring: 0 0 0 1px #6366F1;
+  --focus-ring: 0 0 0 1px #223B82;
   --maskbg: rgba(0, 0, 0, 0.4);
   --highlight-bg: #EEF2FF;
-  --highlight-text-color: #312E81;
+  --highlight-text-color: #223B82;
   color-scheme: light;
 }
 
@@ -147,7 +147,7 @@
   --indigo-200: #bcbdf9;
   --indigo-300: #9ea0f6;
   --indigo-400: #8183f4;
-  --indigo-500: #6366f1;
+  --indigo-500: #223B82;
   --indigo-600: #5457cd;
   --indigo-700: #4547a9;
   --indigo-800: #363885;
@@ -386,7 +386,7 @@
   .p-link:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-component-overlay-enter {
@@ -437,7 +437,7 @@
   .p-autocomplete .p-autocomplete-multiple-container:not(.p-disabled).p-focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
     border-color: #223B82;
   }
 
@@ -458,7 +458,7 @@
     padding: 0.375rem 0.75rem;
     margin-right: 0.5rem;
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
     border-radius: 0.375rem;
   }
 
@@ -498,7 +498,7 @@
   }
 
   .p-autocomplete-panel .p-autocomplete-items .p-autocomplete-item.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
@@ -565,7 +565,7 @@
   .p-datepicker .p-datepicker-header .p-datepicker-next:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-datepicker .p-datepicker-header .p-datepicker-title {
@@ -616,14 +616,14 @@
   }
 
   .p-datepicker table td>span.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
   .p-datepicker table td>span:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-datepicker table td.p-datepicker-today>span {
@@ -633,7 +633,7 @@
   }
 
   .p-datepicker table td.p-datepicker-today>span.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
@@ -670,7 +670,7 @@
   .p-datepicker .p-timepicker button:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-datepicker .p-timepicker button:last-child {
@@ -700,7 +700,7 @@
   }
 
   .p-datepicker .p-monthpicker .p-monthpicker-month.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
@@ -715,7 +715,7 @@
   }
 
   .p-datepicker .p-yearpicker .p-yearpicker-year.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
@@ -743,7 +743,7 @@
   .p-datepicker:not(.p-disabled) table td span:not(.p-highlight):not(.p-disabled):focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-datepicker:not(.p-disabled) .p-monthpicker .p-monthpicker-month:not(.p-disabled):not(.p-highlight):hover {
@@ -753,7 +753,7 @@
   .p-datepicker:not(.p-disabled) .p-monthpicker .p-monthpicker-month:not(.p-disabled):focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-datepicker:not(.p-disabled) .p-yearpicker .p-yearpicker-year:not(.p-disabled):not(.p-highlight):hover {
@@ -763,7 +763,7 @@
   .p-datepicker:not(.p-disabled) .p-yearpicker .p-yearpicker-year:not(.p-disabled):focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   @media screen and (max-width: 769px) {
@@ -788,7 +788,7 @@
   .p-cascadeselect:not(.p-disabled).p-focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
     border-color: #223B82;
   }
 
@@ -847,11 +847,11 @@
   .p-cascadeselect-panel .p-cascadeselect-items .p-cascadeselect-item .p-cascadeselect-item-content:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-cascadeselect-panel .p-cascadeselect-items .p-cascadeselect-item.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
@@ -925,7 +925,7 @@
   .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
     border-color: #223B82;
   }
 
@@ -967,7 +967,7 @@
   .p-chips .p-chips-multiple-container:not(.p-disabled).p-focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
     border-color: #223B82;
   }
 
@@ -1033,7 +1033,7 @@
   .p-dropdown:not(.p-disabled).p-focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
     border-color: #223B82;
   }
 
@@ -1124,7 +1124,7 @@
   }
 
   .p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
@@ -1270,7 +1270,7 @@
   .p-inputswitch.p-focus .p-inputswitch-slider {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-inputswitch:not(.p-disabled):hover .p-inputswitch-slider {
@@ -1313,7 +1313,7 @@
   .p-inputtext:enabled:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
     border-color: #223B82;
   }
 
@@ -1445,14 +1445,14 @@
   }
 
   .p-listbox .p-listbox-list .p-listbox-item.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
   .p-listbox .p-listbox-list .p-listbox-item:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-listbox .p-listbox-list .p-listbox-item-group {
@@ -1506,7 +1506,7 @@
   }
 
   .p-mention-panel .p-mention-items .p-mention-item.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
@@ -1524,7 +1524,7 @@
   .p-multiselect:not(.p-disabled).p-focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
     border-color: #223B82;
   }
 
@@ -1632,7 +1632,7 @@
   .p-multiselect-panel .p-multiselect-header .p-multiselect-close:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-multiselect-panel .p-multiselect-items {
@@ -1650,7 +1650,7 @@
   }
 
   .p-multiselect-panel .p-multiselect-items .p-multiselect-item.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
@@ -1662,7 +1662,7 @@
   .p-multiselect-panel .p-multiselect-items .p-multiselect-item:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-multiselect-panel .p-multiselect-items .p-multiselect-item .p-checkbox {
@@ -1747,7 +1747,7 @@
   .p-radiobutton .p-radiobutton-box:not(.p-disabled).p-focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
     border-color: #223B82;
   }
 
@@ -1815,7 +1815,7 @@
   .p-rating .p-rating-item:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-rating .p-rating-item.p-rating-item-active .p-rating-icon {
@@ -1915,7 +1915,7 @@
   .p-slider .p-slider-handle:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-slider .p-slider-range {
@@ -1941,7 +1941,7 @@
   .p-treeselect:not(.p-disabled).p-focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
     border-color: #223B82;
   }
 
@@ -2036,7 +2036,7 @@
   .p-treeselect-panel .p-treeselect-header .p-treeselect-close:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-treeselect-panel .p-treeselect-items-wrapper .p-tree {
@@ -2210,7 +2210,7 @@
   .p-button:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-button .p-button-label {
@@ -3036,7 +3036,7 @@
   .p-button.p-button-link:enabled:focus,
   .p-button.p-button-link:not(button):not(a):not(.p-disabled):focus {
     background: transparent;
-    box-shadow: 0 0 0 0.2rem #6366F1;
+    box-shadow: 0 0 0 0.2rem #223B82;
     border-color: transparent;
   }
 
@@ -3491,7 +3491,7 @@
   .p-carousel .p-carousel-content .p-carousel-next:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-carousel .p-carousel-indicators {
@@ -3517,7 +3517,7 @@
 
   .p-carousel .p-carousel-indicators .p-carousel-indicator.p-highlight button {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-datatable .p-paginator-top {
@@ -3579,7 +3579,7 @@
     height: 1.143rem;
     min-width: 1.143rem;
     line-height: 1.143rem;
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
     margin-left: 0.5rem;
   }
@@ -3612,7 +3612,7 @@
   }
 
   .p-datatable .p-sortable-column:focus-visible {
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
     outline: 0 none;
   }
 
@@ -3657,7 +3657,7 @@
   .p-datatable .p-datatable-tbody>tr>td .p-row-editor-cancel:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-datatable .p-datatable-tbody>tr>td .p-row-editor-save {
@@ -3670,12 +3670,12 @@
 
   .p-datatable .p-datatable-tbody>tr>td.p-highlight {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-datatable .p-datatable-tbody>tr.p-highlight {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-datatable .p-datatable-tbody>tr.p-datatable-dragpoint-top>td {
@@ -3692,7 +3692,7 @@
   }
 
   .p-datatable.p-datatable-selectable .p-datatable-tbody>tr.p-selectable-row:focus-visible {
-    outline: 0.15rem solid #6366F1;
+    outline: 0.15rem solid #223B82;
     outline-offset: -0.15rem;
   }
 
@@ -3702,7 +3702,7 @@
   }
 
   .p-datatable.p-datatable-selectable-cell .p-datatable-tbody>tr.p-selectable-row>td.p-selectable-cell:focus-visible {
-    outline: 0.15rem solid #6366F1;
+    outline: 0.15rem solid #223B82;
     outline-offset: -0.15rem;
   }
 
@@ -3814,15 +3814,15 @@
 
   .p-datatable.p-datatable-striped .p-datatable-tbody>tr.p-row-odd.p-highlight {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-datatable.p-datatable-striped .p-datatable-tbody>tr.p-row-odd.p-highlight .p-row-toggler {
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-datatable.p-datatable-striped .p-datatable-tbody>tr.p-row-odd.p-highlight .p-row-toggler:hover {
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-datatable.p-datatable-striped .p-datatable-tbody>tr.p-row-odd+.p-row-expanded {
@@ -3996,13 +3996,13 @@
   .p-column-filter-menu-button.p-column-filter-menu-button-active,
   .p-column-filter-menu-button.p-column-filter-menu-button-active:hover {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-column-filter-menu-button:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-column-filter-clear-button {
@@ -4024,7 +4024,7 @@
   .p-column-filter-clear-button:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-column-filter-overlay {
@@ -4051,7 +4051,7 @@
   }
 
   .p-column-filter-overlay .p-column-filter-row-items .p-column-filter-row-item.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
@@ -4063,7 +4063,7 @@
   .p-column-filter-overlay .p-column-filter-row-items .p-column-filter-row-item:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-column-filter-overlay .p-column-filter-row-items .p-column-filter-separator {
@@ -4167,11 +4167,11 @@
   .p-orderlist .p-orderlist-list .p-orderlist-item:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-orderlist .p-orderlist-list .p-orderlist-item.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
@@ -4190,7 +4190,7 @@
 
   .p-organizationchart .p-organizationchart-node-content.p-highlight {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-organizationchart .p-organizationchart-node-content.p-highlight .p-node-toggler i {
@@ -4227,7 +4227,7 @@
   .p-organizationchart .p-organizationchart-node-content .p-node-toggler:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-paginator {
@@ -4314,7 +4314,7 @@
   .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
     background: #EEF2FF;
     border-color: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-paginator .p-paginator-pages .p-paginator-page:not(.p-highlight):hover {
@@ -4384,11 +4384,11 @@
   .p-picklist .p-picklist-list .p-picklist-item:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-picklist .p-picklist-list .p-picklist-item.p-highlight {
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
   }
 
@@ -4430,7 +4430,7 @@
   .p-tree .p-tree-container .p-treenode .p-treenode-content .p-tree-toggler:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-tree .p-tree-container .p-treenode .p-treenode-content .p-treenode-icon {
@@ -4449,22 +4449,22 @@
   .p-tree .p-tree-container .p-treenode .p-treenode-content:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-tree .p-tree-container .p-treenode .p-treenode-content.p-highlight {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-tree .p-tree-container .p-treenode .p-treenode-content.p-highlight .p-tree-toggler,
   .p-tree .p-tree-container .p-treenode .p-treenode-content.p-highlight .p-treenode-icon {
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-tree .p-tree-container .p-treenode .p-treenode-content.p-highlight .p-tree-toggler:hover,
   .p-tree .p-tree-container .p-treenode .p-treenode-content.p-highlight .p-treenode-icon:hover {
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-tree .p-tree-container .p-treenode .p-treenode-content.p-treenode-selectable:not(.p-highlight):hover {
@@ -4562,7 +4562,7 @@
   }
 
   .p-treetable .p-sortable-column {
-    outline-color: #6366F1;
+    outline-color: #223B82;
   }
 
   .p-treetable .p-sortable-column .p-sortable-column-icon {
@@ -4575,7 +4575,7 @@
     height: 1.143rem;
     min-width: 1.143rem;
     line-height: 1.143rem;
-    color: #312E81;
+    color: #223B82;
     background: #EEF2FF;
     margin-left: 0.5rem;
   }
@@ -4631,7 +4631,7 @@
   .p-treetable .p-treetable-tbody>tr>td .p-treetable-toggler:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-treetable .p-treetable-tbody>tr>td .p-treetable-toggler+.p-checkbox {
@@ -4643,21 +4643,21 @@
   }
 
   .p-treetable .p-treetable-tbody>tr:focus-visible {
-    outline: 0.15rem solid #6366F1;
+    outline: 0.15rem solid #223B82;
     outline-offset: -0.15rem;
   }
 
   .p-treetable .p-treetable-tbody>tr.p-highlight {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-treetable .p-treetable-tbody>tr.p-highlight .p-treetable-toggler {
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-treetable .p-treetable-tbody>tr.p-highlight .p-treetable-toggler:hover {
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-treetable.p-treetable-selectable .p-treetable-tbody>tr:not(.p-highlight):hover,
@@ -4723,15 +4723,15 @@
 
   .p-treetable.p-treetable-striped .p-treetable-tbody>tr.p-row-odd.p-highlight {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-treetable.p-treetable-striped .p-treetable-tbody>tr.p-row-odd.p-highlight .p-row-toggler {
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-treetable.p-treetable-striped .p-treetable-tbody>tr.p-row-odd.p-highlight .p-row-toggler:hover {
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-treetable.p-treetable-striped .p-treetable-tbody>tr.p-row-odd+.p-row-expanded {
@@ -4825,7 +4825,7 @@
   .p-accordion .p-accordion-header:not(.p-disabled) .p-accordion-header-link:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-accordion .p-accordion-header:not(.p-highlight):not(.p-disabled):hover .p-accordion-header-link {
@@ -4963,7 +4963,7 @@
   .p-fieldset.p-fieldset-toggleable .p-fieldset-legend a:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-fieldset.p-fieldset-toggleable .p-fieldset-legend:hover {
@@ -5038,7 +5038,7 @@
   .p-panel .p-panel-header .p-panel-header-icon:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-panel.p-panel-toggleable .p-panel-header {
@@ -5115,7 +5115,7 @@
   .p-tabview .p-tabview-nav li .p-tabview-nav-link:not(.p-disabled):focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 1px #6366F1;
+    box-shadow: inset 0 0 0 1px #223B82;
   }
 
   .p-tabview .p-tabview-nav li:not(.p-highlight):not(.p-disabled):hover .p-tabview-nav-link {
@@ -5145,7 +5145,7 @@
   .p-tabview .p-tabview-nav-btn.p-link:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 1px #6366F1;
+    box-shadow: inset 0 0 0 1px #223B82;
   }
 
   .p-tabview .p-tabview-panels {
@@ -5268,7 +5268,7 @@
   .p-dialog .p-dialog-header .p-dialog-header-icon:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-dialog .p-dialog-header .p-dialog-header-icon:last-child {
@@ -5401,7 +5401,7 @@
   .p-sidebar .p-sidebar-header .p-sidebar-icon:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-sidebar .p-sidebar-header+.p-sidebar-content {
@@ -5487,7 +5487,7 @@
   .p-breadcrumb .p-breadcrumb-list li .p-menuitem-link:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-breadcrumb .p-breadcrumb-list li .p-menuitem-link .p-menuitem-text {
@@ -5561,7 +5561,7 @@
   .p-contextmenu .p-menuitem-link:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-contextmenu .p-submenu-list {
@@ -5752,7 +5752,7 @@
   .p-megamenu .p-megamenu-root-list>.p-menuitem>.p-menuitem-link:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-megamenu .p-megamenu-root-list>.p-menuitem>.p-menuitem-link>.p-submenu-icon {
@@ -5819,7 +5819,7 @@
   .p-megamenu .p-menuitem-link:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-megamenu .p-megamenu-panel {
@@ -5883,7 +5883,7 @@
   .p-megamenu .p-megamenu-button:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-megamenu .p-submenu-icon {
@@ -5956,7 +5956,7 @@
   .p-megamenu.p-megamenu-mobile-active .p-megamenu-root-list>.p-menuitem>.p-menuitem-link:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-megamenu.p-megamenu-mobile-active .p-megamenu-root-list>.p-menuitem>.p-menuitem-link>.p-submenu-icon {
@@ -6037,7 +6037,7 @@
   .p-menu .p-menuitem-link:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-menu.p-menu-overlay {
@@ -6109,7 +6109,7 @@
   .p-menubar .p-menuitem-link:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-menubar .p-menubar-root-list>.p-menuitem>.p-menuitem-link {
@@ -6153,7 +6153,7 @@
   .p-menubar .p-menubar-root-list>.p-menuitem>.p-menuitem-link:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-menubar .p-menubar-root-list>.p-menuitem.p-menuitem-active>.p-menuitem-link,
@@ -6233,7 +6233,7 @@
     .p-menubar .p-menubar-button:focus {
       outline: 0 none;
       outline-offset: 0;
-      box-shadow: 0 0 0 1px #6366F1;
+      box-shadow: 0 0 0 1px #223B82;
     }
 
     .p-menubar .p-menubar-root-list {
@@ -6305,7 +6305,7 @@
     .p-menubar .p-menubar-root-list>.p-menuitem>.p-menuitem-link:focus {
       outline: 0 none;
       outline-offset: 0;
-      box-shadow: inset 0 0 0 0.15rem #6366F1;
+      box-shadow: inset 0 0 0 0.15rem #223B82;
     }
 
     .p-menubar .p-menubar-root-list>.p-menuitem>.p-menuitem-link>.p-submenu-icon {
@@ -6388,7 +6388,7 @@
   .p-panelmenu .p-panelmenu-header>a:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-panelmenu .p-panelmenu-header:not(.p-highlight):not(.p-disabled)>a:hover {
@@ -6467,7 +6467,7 @@
   .p-panelmenu .p-panelmenu-content .p-menuitem .p-menuitem-link:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-panelmenu .p-panelmenu-content .p-menuitem .p-menuitem-link .p-panelmenu-icon {
@@ -6563,7 +6563,7 @@
   .p-slidemenu .p-menuitem-link:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-slidemenu.p-slidemenu-overlay {
@@ -6638,12 +6638,12 @@
   .p-steps .p-steps-item .p-menuitem-link:not(.p-disabled):focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-steps .p-steps-item.p-highlight .p-steps-number {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-steps .p-steps-item.p-highlight .p-steps-title {
@@ -6694,7 +6694,7 @@
   .p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link:not(.p-disabled):focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 1px #6366F1;
+    box-shadow: inset 0 0 0 1px #223B82;
   }
 
   .p-tabmenu .p-tabmenu-nav .p-tabmenuitem:not(.p-highlight):not(.p-disabled):hover .p-menuitem-link {
@@ -6758,7 +6758,7 @@
   .p-tieredmenu .p-menuitem-link:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: inset 0 0 0 0.15rem #6366F1;
+    box-shadow: inset 0 0 0 0.15rem #223B82;
   }
 
   .p-tieredmenu.p-tieredmenu-overlay {
@@ -6894,7 +6894,7 @@
   .p-message .p-message-close:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-message.p-message-info {
@@ -7031,7 +7031,7 @@
   .p-toast .p-toast-message .p-toast-icon-close:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-toast .p-toast-message.p-toast-message-info {
@@ -7156,7 +7156,7 @@
 
   .p-galleria .p-galleria-indicators .p-galleria-indicator.p-highlight button {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-galleria.p-galleria-indicators-bottom .p-galleria-indicator,
@@ -7183,7 +7183,7 @@
 
   .p-galleria.p-galleria-indicator-onitem .p-galleria-indicators .p-galleria-indicator.p-highlight button {
     background: #EEF2FF;
-    color: #312E81;
+    color: #223B82;
   }
 
   .p-galleria .p-galleria-thumbnail-container {
@@ -7215,7 +7215,7 @@
   .p-galleria .p-galleria-thumbnail-container .p-galleria-thumbnail-item-content:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-galleria-mask {
@@ -7339,7 +7339,7 @@
   .p-chip .p-chip-remove-icon:focus-visible {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-chip .p-chip-remove-icon:focus {
@@ -7434,7 +7434,7 @@
   .p-inplace .p-inplace-display:focus {
     outline: 0 none;
     outline-offset: 0;
-    box-shadow: 0 0 0 1px #6366F1;
+    box-shadow: 0 0 0 1px #223B82;
   }
 
   .p-progressbar {
@@ -7576,7 +7576,7 @@
   }
 
   .p-inputswitch.p-focus .p-inputswitch-slider {
-    box-shadow: 0 0 0 2px #6366F1;
+    box-shadow: 0 0 0 2px #223B82;
   }
 
   .p-paginator .p-paginator-pages .p-paginator-page {
@@ -7593,7 +7593,7 @@
   }
 
   .p-button:focus {
-    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #6366F1, 0 1px 2px 0 rgba(0, 0, 0, 0);
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #223B82, 0 1px 2px 0 rgba(0, 0, 0, 0);
   }
 
   .p-button.p-button-secondary:enabled:focus {
@@ -7625,11 +7625,11 @@
   }
 
   .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-focus {
-    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #6366F1, 0 1px 2px 0 rgba(0, 0, 0, 0);
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #223B82, 0 1px 2px 0 rgba(0, 0, 0, 0);
   }
 
   .p-radiobutton:not(.p-radiobutton-disabled) .p-radiobutton-box.p-focus {
-    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #6366F1, 0 1px 2px 0 rgba(0, 0, 0, 0);
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #223B82, 0 1px 2px 0 rgba(0, 0, 0, 0);
   }
 
   .p-datatable .p-datatable-tbody>tr.p-datatable-dragpoint-top>td {

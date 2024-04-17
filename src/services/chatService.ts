@@ -97,7 +97,7 @@ const getTotalChats = async () => {
     const snapshot = await getCountFromServer(q);
 
     return snapshot.data().count;
-  } catch (error) {
+  } catch (error: any) {
     console.log("🚀 ~ getTotalChats ~ error:", error);
     throw new Error(error);
   }
@@ -115,7 +115,7 @@ const getPendingChats = async () => {
     const snapshot = await getCountFromServer(q);
 
     return snapshot.data().count;
-  } catch (error) {
+  } catch (error: any) {
     console.log("🚀 ~ getPendingChats ~ error:", error);
     throw new Error(error);
   }
@@ -141,7 +141,7 @@ const calcAvgTimeResponse = async () => {
 
       const messageSnapshots = await getDocs(messagesQuery);
 
-      const pastAdminReponses = [];
+      const pastAdminReponses: any[] = [];
 
       await Promise.all(
         messageSnapshots.docs.map(async (messageDoc) => {
@@ -198,7 +198,88 @@ const calcAvgTimeResponse = async () => {
   };
 };
 
-const getActivityByYear = async () => {
+const getActivityByYear = async (date: Date) => {
+  try {
+    const yearParam = date.getFullYear();
+
+    const chatsRef = collection(FirebaseDB, FIREBASE_KEY);
+    const chatsSnapshots = await getDocs(chatsRef);
+
+    const pastMessages: any[] = [];
+    const activityByMonth: any = {};
+
+    await Promise.all(
+      chatsSnapshots.docs.map(async (chatDoc) => {
+        const chatId = chatDoc.id;
+
+        const messagesQuery = query(
+          collection(doc(FirebaseDB, "CHATS", chatId), "messages"),
+          where("isSent", "==", true),
+          orderBy("date")
+        );
+        const messageSnapshots = await getDocs(messagesQuery);
+
+        const months = [
+          "Enero",
+          "Febrero",
+          "Marzo",
+          "Abril",
+          "Mayo",
+          "Junio",
+          "Julio",
+          "Agosto",
+          "Septiembre",
+          "Octubre",
+          "Noviembre",
+          "Diciembre",
+        ];
+
+        const chatActivityMonth = months.map((month) => ({
+          month,
+          chatCount: 0,
+        }));
+
+        messageSnapshots.forEach((messageDoc) => {
+          const messageData = messageDoc.data();
+          const date = messageData.date.toDate();
+          const month = date.toLocaleString("es-ES", { month: "long" });
+          const year = date.getFullYear();
+
+          if (year !== yearParam) return;
+
+          const pastMessage = `${chatId}-${month}`;
+
+          if (pastMessages.includes(pastMessage)) return;
+          pastMessages.push(pastMessage);
+
+          const key = `${month}`;
+
+          if (!activityByMonth[key]) {
+            activityByMonth[key] = 1;
+          } else {
+            activityByMonth[key]++;
+          }
+        });
+      })
+    );
+
+    const data = Object.keys(activityByMonth).map((key) => {
+      return {
+        //month: key.split("-")[1],
+        month: key,
+        //year: yearParam,
+        chatCount: activityByMonth[key],
+      };
+    });
+
+    return data;
+  } catch (error: any) {
+    console.log("🚀 ~ getActivityByYear ~ error:", error);
+    throw new Error(error);
+  }
+};
+
+/* const getActivityByYear = async () => {
   try {
     const chatsRef = collection(FirebaseDB, FIREBASE_KEY);
     const chatsSnapshots = await getDocs(chatsRef);
@@ -249,6 +330,7 @@ const getActivityByYear = async () => {
         chatCount: activityByMonth[key],
       };
     });
+
     console.log("🚀 ~ data ~ data:", data);
 
     return data;
@@ -256,7 +338,18 @@ const getActivityByYear = async () => {
     console.log("🚀 ~ getActivityByYear ~ error:", error);
     throw new Error(error);
   }
-};
+}; */
+
+/* 
+ <Line
+            key={year as string}
+            type="monotone"
+            dataKey={year as string}
+            stroke={colorLines[index]}
+            className="fill-primary"
+            activeDot={{ r: 8 }}
+          />
+*/
 
 export default {
   getChatsRealtime,

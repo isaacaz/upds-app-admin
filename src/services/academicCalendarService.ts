@@ -14,7 +14,13 @@ import {
 } from "firebase/firestore";
 
 import { IReservation } from "../types/reserve/reserve";
-import { endOfWeek, startOfMonth, startOfWeek } from "date-fns";
+import {
+  endOfWeek,
+  endOfYear,
+  startOfMonth,
+  startOfWeek,
+  startOfYear,
+} from "date-fns";
 import { FirebaseDB } from "../firebase";
 import {
   IAcademicCalendar,
@@ -156,7 +162,7 @@ const getTotalEvents = async () => {
     const snapshot = await getCountFromServer(q);
 
     return snapshot.data().count;
-  } catch (error) {
+  } catch (error: any) {
     console.log("🚀 ~ getTotalEvents ~ error:", error);
     throw new Error(error);
   }
@@ -258,6 +264,88 @@ const getEventsInRange = async ({ start, end }: EventsInRangeType) => {
   }
 };
 
+const getAnalitycsByYearAndTypeCalendar = async (date: Date) => {
+  try {
+    const eventsRef = collection(FirebaseDB, FIREBASE_KEY);
+
+    // Calcular la fecha de inicio y fin del año
+    const startYear = startOfYear(date);
+    const endYear = endOfYear(date);
+
+    // Construir la consulta
+    const q = query(
+      eventsRef,
+      where("start", ">=", startYear),
+      where("start", "<", endYear)
+    );
+
+    const snapshot = await getDocs(q);
+
+    const months = [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio",
+      "Julio",
+      "Agosto",
+      "Septiembre",
+      "Octubre",
+      "Noviembre",
+      "Diciembre",
+    ];
+
+    const eventsByMonthAndType = months.map((month) => ({
+      month,
+      presencial: 0,
+      semipresencial: 0,
+      eventos: 0,
+    }));
+
+    // Contar eventos por mes y tipo de calendario
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+      const start = data.start.toDate();
+      const monthIndex = start.getMonth();
+
+      if (data.typeCalendar.includes("Presencial")) {
+        eventsByMonthAndType[monthIndex].presencial++;
+      } else if (data.typeCalendar.includes("Semipresencial")) {
+        eventsByMonthAndType[monthIndex].semipresencial++;
+      } else if (data.typeCalendar.includes("Eventos")) {
+        eventsByMonthAndType[monthIndex].eventos++;
+      }
+    });
+
+    const sortedData = eventsByMonthAndType?.toSorted((a, b) => {
+      const months = [
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre",
+      ];
+      return months.indexOf(a.month) - months.indexOf(b.month);
+    });
+
+    return sortedData;
+  } catch (error) {
+    console.log(
+      "Error al obtener análisis por año y tipo de calendario:",
+      error
+    );
+    throw error;
+  }
+};
+
 export default {
   getAllDataQuery,
   getData,
@@ -268,4 +356,5 @@ export default {
   getEventsByWeek,
   getEventsInRange,
   getTotalEvents,
+  getAnalitycsByYearAndTypeCalendar,
 };

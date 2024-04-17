@@ -19,8 +19,8 @@ export const useChatsResponseTimeAvg = () =>
     queryFn: chatService.calcAvgTimeResponse,
   });
 
-export const useChatActivity = () =>
+export const useChatActivity = (date = new Date()) =>
   useQuery({
-    queryKey: ["activity-chats"],
-    queryFn: chatService.getActivityByYear,
+    queryKey: ["activity-chats", date.getFullYear()],
+    queryFn: () => chatService.getActivityByYear(date),
   });

@@ -1,20 +1,11 @@
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { EventsBar } from "../components/events-bar";
-import { EventsOfWeek, TotalEvents } from "../components/calendar-metrics";
+import { CalendarAnalytics } from "../components/calendar-analytics";
+import { EventsOfRange, TotalEvents } from "../components/calendar-metrics";
 import { PendingChats } from "../components/chat-metrics";
 import { TotalFaqs } from "../components/faq-metrics";
 import { TotaAnnouncements } from "../components/announcements-metrics";
 import { ChatActivity } from "../components/chat-activity";
-import { Link } from "react-router-dom";
 import { Wrench } from "lucide-react";
 
 export default function DashboardPage() {
@@ -47,51 +38,12 @@ export default function DashboardPage() {
             </div>
 
             <div className="grid gap-4  lg:grid-cols-7">
-              <Card className="lg:col-span-4">
-                <CardHeader>
-                  <CardTitle>Eventos</CardTitle>
-                </CardHeader>
-                <CardContent className="pl-2">
-                  <EventsBar />
-                </CardContent>
-              </Card>
-              <Card className="lg:col-span-3 w-full">
-                <CardHeader>
-                  <CardTitle>Eventos de la Semana</CardTitle>
-                </CardHeader>
-                <CardContent className="w-full">
-                  <EventsOfWeek />
-                </CardContent>
-                <CardFooter className="flex justify-end">
-                  <Link to="/calendario-academico">
-                    <Button variant="outline">Ver Todos</Button>
-                  </Link>
-                </CardFooter>
-              </Card>
+              <CalendarAnalytics />
+
+              <EventsOfRange />
             </div>
 
-            <Card className="col-span-3">
-              <CardHeader>
-                <CardTitle>Actividad de Mensajeria</CardTitle>
-              </CardHeader>
-              <CardContent className="pl-2">
-                <ChatActivity />
-              </CardContent>
-            </Card>
-            {/*  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-              
-              <Card className="col-span-4">
-                <CardHeader>
-                  <CardTitle>Eventos de la Semana</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <EventsOfWeek />
-                </CardContent>
-                <CardFooter className="flex justify-end">
-                  <Button variant="outline">Ver Todos</Button>
-                </CardFooter>
-              </Card>
-            </div> */}
+            <ChatActivity />
           </TabsContent>
 
           <TabsContent value="notifications" className="space-y-4 h-full ">

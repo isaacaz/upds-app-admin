@@ -14,3 +14,10 @@ export const useEventsTotal = () =>
     queryKey: ["total-events"],
     queryFn: academicCalendarService.getTotalEvents,
   });
+
+export const useCalendarAnalytics = (date = new Date()) =>
+  useQuery({
+    queryKey: ["events-analitycs-calendar", date.getFullYear()],
+    queryFn: () =>
+      academicCalendarService.getAnalitycsByYearAndTypeCalendar(date),
+  });

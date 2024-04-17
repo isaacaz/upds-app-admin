@@ -8,70 +8,59 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import { useChatActivity } from "../hooks/use-chat-metrics";
+import { useChatActivity } from "../../hooks/use-chat-metrics";
+import React from "react";
 
-const data = [
-  {
-    name: "Page A",
-    uv: 4000,
-    pv: 2400,
-    amt: 2400,
-  },
-  {
-    name: "Page B",
-    uv: 3000,
-    pv: 1398,
-    amt: 2210,
-  },
-  {
-    name: "Page C",
-    uv: 2000,
-    pv: 9800,
-    amt: 2290,
-  },
-  {
-    name: "Page D",
-    uv: 2780,
-    pv: 3908,
-    amt: 2000,
-  },
-  {
-    name: "Page E",
-    uv: 1890,
-    pv: 4800,
-    amt: 2181,
-  },
-  {
-    name: "Page F",
-    uv: 2390,
-    pv: 3800,
-    amt: 2500,
-  },
-  {
-    name: "Page G",
-    uv: 3490,
-    pv: 4300,
-    amt: 2100,
-  },
-];
+//const colorLines = ["#337eff", "#8884d8", "#82ca9d", "#FF5733", "#223B82"];
 
-export const ChatActivity = () => {
-  const actiivityChatQuery = useChatActivity();
+type Props = {
+  date: Date;
+};
 
-  if (actiivityChatQuery.isPending) return <div>...</div>;
-  if (actiivityChatQuery.isLoading) return <div>Cargando...</div>;
+export const ChatActivityChart: React.FC<Props> = ({ date }) => {
+  const actiivityChatQuery = useChatActivity(date);
+
   if (actiivityChatQuery.isError)
     return <div>Error: {actiivityChatQuery.error.message}</div>;
-  if (!actiivityChatQuery.data) return <div>No hay datos</div>;
 
-  const data = actiivityChatQuery.data.filter((d) => d.year == "2024");
+  const data = actiivityChatQuery.data?.map((item) => ({
+    ...item,
+    month: item.month[0].toUpperCase() + item.month.slice(1),
+  }));
+
+  const sortedData = data?.toSorted((a, b) => {
+    const months = [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio",
+      "Julio",
+      "Agosto",
+      "Septiembre",
+      "Octubre",
+      "Noviembre",
+      "Diciembre",
+    ];
+    return months.indexOf(a.month) - months.indexOf(b.month);
+  });
+
+  /*   const allYears = data.reduce((acc, item) => {
+    Object.keys(item).forEach((key) => {
+      if (key !== "month") {
+        acc.add(key);s
+      }
+    });
+    return acc;
+  }, new Set()); */
 
   return (
     <ResponsiveContainer width="100%" height={350}>
       <LineChart
         width={500}
         height={300}
-        data={data}
+        data={sortedData ?? []}
         margin={{
           top: 5,
           right: 30,
@@ -88,11 +77,24 @@ export const ChatActivity = () => {
 
         <Line
           type="monotone"
-          dataKey="chatCount"
+          dataKey={"chatCount"}
+          /* stroke={""} */
           className="fill-primary"
           activeDot={{ r: 8 }}
-          name="2024"
+          name={date.getFullYear() + ""}
         />
+
+        {/*  {Array.from(allYears).map((year, index) => (
+          <Line
+            key={year as string}
+            type="monotone"
+            dataKey={year as string}
+            stroke={colorLines[index]}
+            className="fill-primary"
+            activeDot={{ r: 8 }}
+          />
+        ))} */}
+
         {/*   <Line
           type="monotone"
           data={data.filter((d) => d.year == "2024")}

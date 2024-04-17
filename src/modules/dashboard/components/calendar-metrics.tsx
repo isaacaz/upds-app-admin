@@ -1,11 +1,29 @@
-import { endOfWeek, startOfWeek } from "date-fns";
+import { endOfMonth, endOfWeek, startOfMonth, startOfWeek } from "date-fns";
 import {
   useCalendarEventsInRange,
   useEventsTotal,
 } from "../hooks/use-calendar-metrics";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { CalendarDays } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const TotalEvents = () => {
   const eventsQuery = useEventsTotal();
@@ -78,4 +96,141 @@ const EventsOfWeek = () => {
   );
 };
 
-export { TotalEvents, EventsOfWeek };
+type EventListProps = {
+  start: Date;
+  end: Date;
+};
+
+const EventList: React.FC<EventListProps> = ({ start, end }) => {
+  const calendarEventsQuery = useCalendarEventsInRange({
+    start,
+    end,
+  });
+
+  if (calendarEventsQuery.isPending) return <EventSkeleton />;
+  if (calendarEventsQuery.isLoading) return <EventSkeleton />;
+  if (calendarEventsQuery.isError)
+    return <div>Error: {calendarEventsQuery?.error?.message}</div>;
+  if (!calendarEventsQuery.isLoading && !calendarEventsQuery.data?.length)
+    return <div>No hay datos</div>;
+
+  return (
+    <ScrollArea className="">
+      <div className="space-y-6 max-h-80 mr-4 ">
+        {calendarEventsQuery.data.map((event) => {
+          const dateEvent = event.start.toLocaleDateString("es-ES", {
+            year: "2-digit",
+            month: "2-digit",
+            day: "2-digit",
+          });
+
+          const isPast = event.start < new Date();
+
+          return (
+            <div
+              className={cn([
+                "flex items-center relative  ",
+                isPast && " opacity-60 ",
+              ])}
+              key={event.id}
+            >
+              <div
+                className="w-1 h-1 rounded-full "
+                style={{
+                  backgroundColor: "#" + event.color,
+                }}
+              ></div>
+
+              <div className="space-y-1 ml-3">
+                <p className="text-sm font-medium leading-none">
+                  {event.title}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  {event.typeCalendar.join(",")}
+                </p>
+              </div>
+
+              <div
+                className={cn([
+                  "ml-auto font-medium text-sm",
+                  isPast && " line-through ",
+                ])}
+              >
+                {dateEvent}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </ScrollArea>
+  );
+};
+
+type RangeEvent = "Day" | "Month" | "Week";
+
+const EventsOfRange = () => {
+  const [selectedRange, setSelectedRange] = useState<RangeEvent>("Month");
+
+  const ranges = {
+    Day: {
+      start: new Date(),
+      end: new Date(),
+    },
+    Week: {
+      start: startOfWeek(new Date()),
+      end: endOfWeek(new Date()),
+    },
+    Month: {
+      start: startOfMonth(new Date()),
+      end: endOfMonth(new Date()),
+    },
+  };
+
+  return (
+    <Card className="lg:col-span-3 w-full">
+      <CardHeader className="flex flex-row justify-between items-center">
+        <CardTitle>Proximos Eventos</CardTitle>
+
+        <Select
+          value={selectedRange}
+          onValueChange={(val: RangeEvent) => setSelectedRange(val)}
+        >
+          <SelectTrigger className="max-w-[8rem]">
+            <SelectValue placeholder="Rango" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={"Day"}>Día</SelectItem>
+            <SelectItem value={"Week"}>Semana</SelectItem>
+            <SelectItem value={"Month"}>Mes</SelectItem>
+          </SelectContent>
+        </Select>
+      </CardHeader>
+      <CardContent className="w-full">
+        <EventList {...ranges[selectedRange]} />
+      </CardContent>
+      <CardFooter className="flex justify-end">
+        <Link to="/calendario-academico">
+          <Button variant="outline">Ver Todos</Button>
+        </Link>
+      </CardFooter>
+    </Card>
+  );
+};
+
+const EventSkeleton = () => {
+  return (
+    <div className={cn(["flex items-center relative  "])}>
+      <div className="w-1 h-1 rounded-full bg-primary"></div>
+
+      <div className="space-y-2 ml-3">
+        <Skeleton className="w-32 md:w-52 h-3" />
+        <Skeleton className="w-20 h-3" />
+      </div>
+
+      <div className={cn(["ml-auto "])}>
+        <Skeleton className="w-20 h-3" />
+      </div>
+    </div>
+  );
+};
+export { TotalEvents, EventsOfWeek, EventsOfRange };

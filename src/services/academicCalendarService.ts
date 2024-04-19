@@ -15,6 +15,7 @@ import {
 
 import { IReservation } from "../types/reserve/reserve";
 import {
+  addDays,
   endOfWeek,
   endOfYear,
   startOfMonth,
@@ -264,15 +265,46 @@ const getEventsInRange = async ({ start, end }: EventsInRangeType) => {
   }
 };
 
+const CACHE_KEY = "CACHE-ANALITYCS-CALENDAR-";
+
+interface CacheData<T> {
+  cacheTime: string;
+  data: T;
+}
+
+type AnalitycsCalendar = {
+  month: string;
+  presencial: number;
+  semipresencial: number;
+  eventos: number;
+};
+
+const getAnalitycsByYearFromCache = async (year: number) => {
+  const CACHE_STORAGE = CACHE_KEY + year;
+
+  const obj = JSON.parse(
+    localStorage.getItem(CACHE_STORAGE) ?? "{}"
+  ) as CacheData<AnalitycsCalendar[]>;
+
+  if (new Date(obj.cacheTime) > new Date()) {
+    return obj.data;
+  } else {
+    localStorage.removeItem(CACHE_STORAGE);
+    return await getAnalitycsByYearAndTypeCalendar(new Date(year, 0, 1));
+  }
+};
+
 const getAnalitycsByYearAndTypeCalendar = async (date: Date) => {
   try {
     const eventsRef = collection(FirebaseDB, FIREBASE_KEY);
+    const CACHE_STORAGE = CACHE_KEY + date;
 
-    // Calcular la fecha de inicio y fin del año
     const startYear = startOfYear(date);
     const endYear = endOfYear(date);
 
-    // Construir la consulta
+    if (localStorage.getItem(CACHE_STORAGE))
+      return getAnalitycsByYearFromCache(startYear);
+
     const q = query(
       eventsRef,
       where("start", ">=", startYear),
@@ -303,7 +335,6 @@ const getAnalitycsByYearAndTypeCalendar = async (date: Date) => {
       eventos: 0,
     }));
 
-    // Contar eventos por mes y tipo de calendario
     snapshot.forEach((doc) => {
       const data = doc.data();
       const start = data.start.toDate();
@@ -335,6 +366,14 @@ const getAnalitycsByYearAndTypeCalendar = async (date: Date) => {
       ];
       return months.indexOf(a.month) - months.indexOf(b.month);
     });
+
+    localStorage.setItem(
+      CACHE_STORAGE,
+      JSON.stringify({
+        cacheTime: addDays(new Date(), 7),
+        data: sortedData,
+      })
+    );
 
     return sortedData;
   } catch (error) {

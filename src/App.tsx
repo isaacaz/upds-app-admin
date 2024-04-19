@@ -113,15 +113,15 @@ const App = () => {
             },
           }}
         >
-          <LayoutProvider>
-            <RouterProvider
-              router={createBrowserRouter(router(status === "autenticado"), {
-                basename: "/upds-app",
-              })}
-            />
+          {/*    <LayoutProvider> */}
+          <RouterProvider
+            router={createBrowserRouter(router(status === "autenticado"), {
+              basename: "/upds-app",
+            })}
+          />
 
-            <Toaster />
-          </LayoutProvider>
+          <Toaster />
+          {/*  </LayoutProvider> */}
         </PrimeReactProvider>
 
         <ReactQueryDevtools

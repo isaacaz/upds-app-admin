@@ -16,7 +16,8 @@ import { FirebaseDB } from "../firebase/config";
 import { IMessage } from "../types/chat/message";
 import { IUserChat } from "../types/chat/user-chat";
 import { MessageType } from "../modules/chat/data/schema";
-import th from "date-fns/locale/th/index.js";
+import { months } from "@/data/months";
+import { addDays } from "date-fns";
 
 const FIREBASE_KEY = "CHATS";
 
@@ -198,15 +199,50 @@ const calcAvgTimeResponse = async () => {
   };
 };
 
-const getActivityByYear = async (date: Date) => {
+const CACHE_KEY = "CACHE-ACTIVITYBYYEAR-";
+
+interface CacheData<T> {
+  cacheTime: string;
+  data: T;
+}
+
+type ActivityChat = {
+  month: string;
+  chatCount: number;
+};
+
+const getActivityByYearFromCache = async (year: number) => {
+  const CACHE_STORAGE = CACHE_KEY + year;
+  const obj = JSON.parse(
+    localStorage.getItem(CACHE_STORAGE) ?? "{}"
+  ) as CacheData<ActivityChat[]>;
+
+  if (new Date(obj.cacheTime) > new Date()) {
+    return obj.data;
+  } else {
+    localStorage.removeItem(CACHE_STORAGE);
+    return await getActivityByYear(new Date(year, 0, 1));
+  }
+};
+
+const getActivityByYear = async (date: Date): Promise<ActivityChat[]> => {
   try {
     const yearParam = date.getFullYear();
+
+    const CACHE_STORAGE = CACHE_KEY + yearParam;
+    if (localStorage.getItem(CACHE_STORAGE))
+      return getActivityByYearFromCache(yearParam);
 
     const chatsRef = collection(FirebaseDB, FIREBASE_KEY);
     const chatsSnapshots = await getDocs(chatsRef);
 
     const pastMessages: any[] = [];
     const activityByMonth: any = {};
+
+    const chatActivityMonth = months.map((month) => ({
+      month,
+      chatCount: 0,
+    }));
 
     await Promise.all(
       chatsSnapshots.docs.map(async (chatDoc) => {
@@ -219,31 +255,12 @@ const getActivityByYear = async (date: Date) => {
         );
         const messageSnapshots = await getDocs(messagesQuery);
 
-        const months = [
-          "Enero",
-          "Febrero",
-          "Marzo",
-          "Abril",
-          "Mayo",
-          "Junio",
-          "Julio",
-          "Agosto",
-          "Septiembre",
-          "Octubre",
-          "Noviembre",
-          "Diciembre",
-        ];
-
-        const chatActivityMonth = months.map((month) => ({
-          month,
-          chatCount: 0,
-        }));
-
         messageSnapshots.forEach((messageDoc) => {
           const messageData = messageDoc.data();
           const date = messageData.date.toDate();
           const month = date.toLocaleString("es-ES", { month: "long" });
           const year = date.getFullYear();
+          const monthIndex = date.getMonth();
 
           if (year !== yearParam) return;
 
@@ -252,13 +269,14 @@ const getActivityByYear = async (date: Date) => {
           if (pastMessages.includes(pastMessage)) return;
           pastMessages.push(pastMessage);
 
-          const key = `${month}`;
+          chatActivityMonth[monthIndex].chatCount++;
+          /*   const key = `${month}`;
 
           if (!activityByMonth[key]) {
             activityByMonth[key] = 1;
           } else {
             activityByMonth[key]++;
-          }
+          } */
         });
       })
     );
@@ -272,7 +290,19 @@ const getActivityByYear = async (date: Date) => {
       };
     });
 
-    return data;
+    const sortedData = chatActivityMonth?.toSorted((a, b) => {
+      return months.indexOf(a.month) - months.indexOf(b.month);
+    });
+
+    localStorage.setItem(
+      CACHE_STORAGE,
+      JSON.stringify({
+        cacheTime: addDays(new Date(), 2),
+        data: sortedData,
+      })
+    );
+
+    return sortedData;
   } catch (error: any) {
     console.log("🚀 ~ getActivityByYear ~ error:", error);
     throw new Error(error);

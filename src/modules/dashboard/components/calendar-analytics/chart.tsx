@@ -30,7 +30,11 @@ export const CalendarAnalyticsChart: React.FC<Props> = ({ date }) => {
         <YAxis />
 
         <Legend />
-        <Tooltip />
+        <Tooltip
+          contentStyle={{
+            backgroundColor: "hsl(var(--background))",
+          }}
+        />
         <Bar
           dataKey="presencial"
           fill={colorLines[0]}

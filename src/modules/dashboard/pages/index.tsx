@@ -43,7 +43,7 @@ export default function DashboardPage() {
               <EventsOfRange />
             </div>
 
-            <ChatActivity />
+            {<ChatActivity />}
           </TabsContent>
 
           <TabsContent value="notifications" className="space-y-4 h-full ">

@@ -63,7 +63,7 @@ const EventsOfWeek = () => {
     <ScrollArea className="">
       <div className="space-y-6 max-h-80 mr-4 ">
         {calendarEventsQuery.data.map((event) => {
-          const dateEvent = event.start.toLocaleDateString("es-ES", {
+          const dateEvent = event.start?.toLocaleDateString("es-ES", {
             year: "2-digit",
             month: "2-digit",
             day: "2-digit",
@@ -118,7 +118,7 @@ const EventList: React.FC<EventListProps> = ({ start, end }) => {
     <ScrollArea className="">
       <div className="space-y-6 max-h-80 mr-4 ">
         {calendarEventsQuery.data.map((event) => {
-          const dateEvent = event.start.toLocaleDateString("es-ES", {
+          const dateEvent = event.start?.toLocaleDateString("es-ES", {
             year: "2-digit",
             month: "2-digit",
             day: "2-digit",

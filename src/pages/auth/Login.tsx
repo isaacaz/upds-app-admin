@@ -7,7 +7,6 @@ import { useAuth, useLayout } from "../../hooks";
 import { IFormLogin } from "../../types/user";
 
 const Login = () => {
-  const { layoutConfig } = useLayout();
   const { onLogin, isLoading } = useAuth();
 
   const recordoUsuario = localStorage.getItem("usuario");
@@ -35,7 +34,7 @@ const Login = () => {
         <div className="card p-10 shadow-lg rounded-lg w-full max-w-2xl">
           <div className="text-center mb-5 flex flex-col items-center">
             <img
-              src={`/upds-app/img/logo-${layoutConfig.theme}.png`}
+              src={`/upds-app/img/logo-light.png`}
               alt="hyper"
               height={80}
               width={80}
@@ -47,15 +46,9 @@ const Login = () => {
             </span>
           </div>
 
-          <form
-            className="p-fluid"
-            onSubmit={handleSubmit(onSubmit)}
-          >
+          <form className="p-fluid" onSubmit={handleSubmit(onSubmit)}>
             <div className="mb-4">
-              <label
-                htmlFor="correo"
-                className="block text-lg font-medium"
-              >
+              <label htmlFor="correo" className="block text-lg font-medium">
                 Email:
               </label>
               <InputText
@@ -73,10 +66,7 @@ const Login = () => {
             </div>
 
             <div className="mb-4">
-              <label
-                htmlFor="password"
-                className="block text-lg font-medium"
-              >
+              <label htmlFor="password" className="block text-lg font-medium">
                 Contraseña:
               </label>
               <InputText
@@ -145,7 +135,7 @@ const Login = () => {
         <div className="surface-card p-4 shadow-2 border-round w-full lg:w-6">
           <div className="text-center mb-5 flex flex-column align-items-center">
             <img
-              src={`/upds-app/img/logo-${layoutConfig.theme}.png`}
+              src={`/upds-app/img/logo-${layoutConfig?.theme}.png`}
               alt="hyper"
               height={50}
               width={50}

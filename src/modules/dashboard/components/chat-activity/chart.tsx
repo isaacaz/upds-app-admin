@@ -9,7 +9,8 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { useChatActivity } from "../../hooks/use-chat-metrics";
-import React from "react";
+import React, { useMemo } from "react";
+import { months } from "@/data/months";
 
 //const colorLines = ["#337eff", "#8884d8", "#82ca9d", "#FF5733", "#223B82"];
 
@@ -20,31 +21,30 @@ type Props = {
 export const ChatActivityChart: React.FC<Props> = ({ date }) => {
   const actiivityChatQuery = useChatActivity(date);
 
+  const filterData = useMemo(() => {
+    if (!actiivityChatQuery.data?.length) return [];
+
+    const currentDate = new Date();
+    const currentMonth = currentDate.getMonth();
+    const currentYear = currentDate.getFullYear();
+
+    return actiivityChatQuery.data.filter((item) => {
+      const itemMonth = months.indexOf(item.month);
+      const itemYear = date.getFullYear();
+
+      // Si el año del item es mayor que el año actual, lo ignoramos
+      if (itemYear > currentYear) return false;
+      // Si el año del item es igual al año actual y el mes es mayor que el mes actual, lo ignoramos
+      if (itemYear === currentYear && itemMonth > currentMonth) return false;
+
+      return true; // Mantenemos el item si no cumple ninguna de las condiciones anteriores
+    });
+  }, [actiivityChatQuery.data]);
+
   if (actiivityChatQuery.isError)
     return <div>Error: {actiivityChatQuery.error.message}</div>;
 
-  const data = actiivityChatQuery.data?.map((item) => ({
-    ...item,
-    month: item.month[0].toUpperCase() + item.month.slice(1),
-  }));
-
-  const sortedData = data?.toSorted((a, b) => {
-    const months = [
-      "Enero",
-      "Febrero",
-      "Marzo",
-      "Abril",
-      "Mayo",
-      "Junio",
-      "Julio",
-      "Agosto",
-      "Septiembre",
-      "Octubre",
-      "Noviembre",
-      "Diciembre",
-    ];
-    return months.indexOf(a.month) - months.indexOf(b.month);
-  });
+  const data = actiivityChatQuery.data ?? [];
 
   /*   const allYears = data.reduce((acc, item) => {
     Object.keys(item).forEach((key) => {
@@ -60,7 +60,7 @@ export const ChatActivityChart: React.FC<Props> = ({ date }) => {
       <LineChart
         width={500}
         height={300}
-        data={sortedData ?? []}
+        data={filterData}
         margin={{
           top: 5,
           right: 30,
@@ -72,7 +72,11 @@ export const ChatActivityChart: React.FC<Props> = ({ date }) => {
         <XAxis dataKey="month" />
         <YAxis />
 
-        <Tooltip />
+        <Tooltip
+          contentStyle={{
+            backgroundColor: "hsl(var(--background))",
+          }}
+        />
         <Legend />
 
         <Line

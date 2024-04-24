@@ -1,2 +1,2 @@
-export * from './useAuthStore';
-export * from './useConfigPage';
+export * from "./use-auth-store";
+export * from "./useConfigPage";

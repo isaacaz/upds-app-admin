@@ -16,28 +16,28 @@ const firebaseConfig = {
 };
 console.log("🚀 ~ firebaseConfig:", firebaseConfig);
 
-// export const FirebaseApp = initializeApp(firebaseConfig);
-
-// export const FirebaseAuth = getAuth(FirebaseApp);
-
-// export const FirebaseDB = getFirestore(FirebaseApp);
-
-// export const FirebaseStorage = getStorage(FirebaseApp);
-
-// export const FirebaseAnalytics = getAnalytics(FirebaseApp);
-
-// export const FirebaseMessaging = getMessaging(FirebaseApp);
-
 export const FirebaseApp = initializeApp(firebaseConfig);
 
-export const FirebaseAuth = getAuth();
-connectAuthEmulator(FirebaseAuth, "http://127.0.0.1:9099");
+export const FirebaseAuth = getAuth(FirebaseApp);
 
-export const FirebaseDB = getFirestore();
-connectFirestoreEmulator(FirebaseDB, "127.0.0.1", 8081);
+export const FirebaseDB = getFirestore(FirebaseApp);
 
-export const FirebaseStorage = getStorage();
+export const FirebaseStorage = getStorage(FirebaseApp);
 
-export const FirebaseAnalytics = getAnalytics();
+export const FirebaseAnalytics = getAnalytics(FirebaseApp);
 
-export const FirebaseMessaging = getMessaging();
+export const FirebaseMessaging = getMessaging(FirebaseApp);
+
+// export const FirebaseApp = initializeApp(firebaseConfig);
+
+// export const FirebaseAuth = getAuth();
+// connectAuthEmulator(FirebaseAuth, "http://127.0.0.1:9099");
+
+// export const FirebaseDB = getFirestore();
+// connectFirestoreEmulator(FirebaseDB, "127.0.0.1", 8081);
+
+// export const FirebaseStorage = getStorage();
+
+// export const FirebaseAnalytics = getAnalytics();
+
+// export const FirebaseMessaging = getMessaging();

@@ -2,11 +2,10 @@ import { useState } from "react";
 import { Button } from "primereact/button";
 import { Toolbar } from "primereact/toolbar";
 import { Link, useNavigate } from "react-router-dom";
-import { useFaq } from "../../hooks";
+import { useFaq } from "../../hooks/useFaq";
 import { InputText } from "primereact/inputtext";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
-import { Tooltip } from "primereact/tooltip";
 import ReactQuill from "react-quill";
 import {
   AiFillDelete,

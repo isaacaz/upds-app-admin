@@ -9,6 +9,7 @@ import AccountSwitch from "./account-switch";
 import { Suspense } from "react";
 import { links } from "./links";
 import ThemeSwitch from "@/components/custom/theme/theme-switch";
+import { Loader } from "../../components/loader";
 
 export default function LayoutAdmin() {
   const menu = links.map((link) => (
@@ -105,7 +106,11 @@ export default function LayoutAdmin() {
         </header>
 
         <main className="flex  flex-col  h-[calc(100svh-var(--header-height))] overflow-y-auto">
-          <Suspense fallback={<>LOADING</>}>
+          <Suspense
+            fallback={
+              <Loader className="h-[calc(100svh-var(--header-height))]" />
+            }
+          >
             <div className=" flex-1 ">
               <Outlet />
             </div>

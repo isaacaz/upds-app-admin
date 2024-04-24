@@ -42,4 +42,26 @@ export const links = [
     to: "/faq",
     icon: FaQq,
   },
+
+  {
+    title: "Usuarios",
+    to: "/usuarios",
+    icon: FaQq,
+  },
+
+  {
+    title: "Roles",
+    to: "/roles",
+    icon: FaQq,
+  },
+  {
+    title: "Permisos",
+    to: "/permisos",
+    icon: FaQq,
+  },
+  {
+    title: "Permisos Modulos",
+    to: "/permisos-modulos",
+    icon: FaQq,
+  },
 ];

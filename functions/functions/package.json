@@ -9,7 +9,7 @@
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
-    "emulators:start": "firebase emulators:start --import=\"D:/firebase-exports\" --export-on-exit=\"D:/firebase-exports\""
+    "emulators:start": "firebase emulators:start --import ./firebase-export-1713790424451uyrM9A"
   },
   "engines": {
     "node": "18"
@@ -26,7 +26,7 @@
     "eslint-config-google": "^0.14.0",
     "eslint-plugin-import": "^2.25.4",
     "firebase-functions-test": "^3.1.0",
-    "typescript": "^4.9.0"
+    "typescript": "^5.4.5"
   },
   "private": true
 }

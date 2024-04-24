@@ -1,0 +1,76 @@
+import { toast } from "react-hot-toast";
+import authService from "../services/auth-service";
+import { useAuthStore } from "../store/use-auth-store";
+import { useMutation } from "@tanstack/react-query";
+import { LoginForm } from "../data/schema";
+
+export const useAuth = () => {
+  const authStore = useAuthStore();
+
+  const { signIn, signOut, setStatus } = authStore;
+
+  const signInMutation = useMutation({
+    mutationFn: async (data: LoginForm) => {
+      const response = await authService.signIn(data);
+      signIn(response.user);
+
+      toast.success("Sesión iniciada con éxito");
+
+      return response;
+    },
+    onSuccess: () => {
+      setStatus("authenticated");
+    },
+    onError: (e: any) => {
+      console.log("🚀 ~ useAuth ~ e:", e);
+      toast.error(e.response.data.msg || "Hubo un error al iniciar sesión");
+      setStatus("no-authenticated");
+      throw e;
+    },
+  });
+
+  const onLogin = async (data: any) => {
+    if (data.recordarUsuario) {
+      localStorage.setItem("usuario", data.email);
+    } else {
+      localStorage.removeItem("usuario");
+    }
+
+    const response = await toast.promise(authService.signIn(data), {
+      loading: "Autenticando",
+      success: "Has iniciado sesion correctamente!",
+      error: (e) => {
+        return e.message;
+      },
+    });
+
+    signIn(response.user);
+  };
+
+  const onRefresh = async (data: any) => {
+    try {
+      if (!data.email) return;
+
+      const { uid } = data;
+
+      const response = await authService.getProfileByIdUser(uid);
+
+      signIn(response);
+    } catch (e: any) {
+      onLogout();
+    }
+  };
+
+  const onLogout = async () => {
+    signOut();
+    await authService.signOut();
+  };
+
+  return {
+    ...authStore,
+    onLogin,
+    onRefresh,
+    onLogout,
+    signInMutation,
+  };
+};

@@ -1,7 +1,5 @@
 "use client";
-
-import { userData } from "@/modules/chat/data/data";
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -10,7 +8,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Sidebar } from "./sidebar";
 import { Outlet } from "react-router-dom";
-import { ChatUserType } from "../data/schema";
+import { Loader } from "@/modules/shared/components/loader";
 
 interface ChatLayoutProps {
   defaultLayout: number[] | undefined;
@@ -84,7 +82,9 @@ export function ChatLayout({
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize={defaultLayout[1]} minSize={30}>
-        <Outlet />
+        <Suspense fallback={<Loader className="h-full" />}>
+          <Outlet />
+        </Suspense>
       </ResizablePanel>
     </ResizablePanelGroup>
   );

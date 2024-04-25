@@ -8,6 +8,7 @@ import { DropZoneFile } from "@/components/announcement/ModalAnnouncement";
 import { cn } from "@/lib/utils";
 import { Files, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Can } from "@/modules/ability/can";
 
 interface ChatListProps {
   messages?: MessageType[];
@@ -107,13 +108,15 @@ export function ChatList({
         </div>
       )}
 
-      <ChatBottombar
-        onSendMessage={onSendMessage}
-        isMobile={isMobile}
-        openImageSelecter={open}
-        selectedImage={files[0]}
-        clearFiles={clearFiles}
-      />
+      <Can I="RESPONDER" a="CHAT">
+        <ChatBottombar
+          onSendMessage={onSendMessage}
+          isMobile={isMobile}
+          openImageSelecter={open}
+          selectedImage={files[0]}
+          clearFiles={clearFiles}
+        />
+      </Can>
 
       <div
         className={cn([
@@ -129,6 +132,7 @@ export function ChatList({
           </p>
           <Files size={50} className="mx-auto text-white" />
         </div>
+        C
       </div>
     </div>
   );

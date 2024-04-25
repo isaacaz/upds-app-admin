@@ -1,18 +1,16 @@
-
-import { Toaster } from 'react-hot-toast'
-import { useLayout } from '../hooks'
+import { Toaster } from "react-hot-toast";
+import { useTheme } from "./custom/theme/theme-provider";
+import React from "react";
 
 export const Toast = () => {
-    const { layoutConfig } = useLayout()
+  const { theme } = useTheme();
 
-    const toastDark = {
-        borderRadius: '10px',
-        background: '#071426',
-        color: '#fff',
-        border: "1px solid #14396d"
-    }
+  const toastDark = {
+    borderRadius: "10px",
+    background: "#071426",
+    color: "#fff",
+    border: "1px solid #14396d",
+  };
 
-    return (
-        <Toaster toastOptions={{ style: layoutConfig.theme == "dark" ? toastDark : {} }} />
-    )
-}
+  return <Toaster toastOptions={{ style: theme == "dark" ? toastDark : {} }} />;
+};

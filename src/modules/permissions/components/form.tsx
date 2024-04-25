@@ -77,7 +77,7 @@ export const PermissionForm: React.FC<PermissionFormProps> = ({
     } else {
       await permissionCreateMutation.mutateAsync(data);
     }
-    //navigate('/registro-de-materia') // Cambia a la ruta apropiada
+    //   navigate("/permisos"); // Cambia a la ruta apropiada
   };
 
   useEffect(() => {
@@ -151,7 +151,7 @@ export const PermissionForm: React.FC<PermissionFormProps> = ({
                         <CommandGroup>
                           {permissionModules.map((module) => (
                             <CommandItem
-                              value={module.id}
+                              value={module.name}
                               key={module.id}
                               onSelect={() => {
                                 form.setValue(

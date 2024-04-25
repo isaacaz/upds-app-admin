@@ -17,6 +17,12 @@ export default function PermissionsPage() {
 
   const permissions = permissionsQuery.data ?? [];
 
+  const sortedData = permissions.toSorted((a, b) =>
+    (a.permissionModule?.name ?? "").localeCompare(
+      b.permissionModule?.name ?? ""
+    )
+  );
+
   return (
     <div className="flex flex-col gap-5 p-8">
       <div className="flex items-start justify-between">
@@ -27,7 +33,7 @@ export default function PermissionsPage() {
       </div>
       <Separator />
 
-      <DataTable data={permissions} columns={columns} />
+      <DataTable data={sortedData} columns={columns} />
     </div>
   );
 }

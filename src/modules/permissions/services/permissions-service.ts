@@ -6,6 +6,8 @@ import {
   getDocs,
   query,
   where,
+  doc,
+  getDoc,
 } from "firebase/firestore";
 import { Permission } from "../data/schema";
 import { FirebaseDB } from "@/firebase";
@@ -41,27 +43,30 @@ const getAll = async () => {
   }
 };
 
+const getById = async (id: string) => {
+  const dataRef = doc(FirebaseDB, FIREBASE_KEY, id);
+  const docSnap = await getDoc(dataRef);
+
+  if (!docSnap.exists()) throw new Error("No such document!");
+
+  const data = docSnap.data() as Permission;
+
+  const permissionModule = await permissionsModuleService.getById(
+    data.idPermissionModule
+  );
+
+  return {
+    ...data,
+    id: docSnap.id,
+    permissionModule,
+  } as Permission;
+};
+
 const getByArrayIds = async (ids: string[]) => {
   try {
-    const dataRef = query(
-      collection(FirebaseDB, FIREBASE_KEY),
-      where(documentId(), "in", ids)
-    );
-    const snapshot = await getDocs(dataRef);
-
-    const data = await Promise.all(
-      snapshot.docs.map(async (doc) => {
-        const data = doc.data() as Permission;
-
-        const permissionModule = await permissionsModuleService.getById(
-          data.idPermissionModule
-        );
-
-        return {
-          ...data,
-          id: doc.id,
-          permissionModule,
-        } as Permission;
+    const data: Permission[] = await Promise.all(
+      ids.map(async (id) => {
+        return await getById(id);
       })
     );
 
@@ -111,4 +116,5 @@ export default {
   create,
   getByPermissionModule,
   getByArrayIds,
+  getById,
 };

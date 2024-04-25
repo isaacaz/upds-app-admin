@@ -169,7 +169,7 @@ const EventList: React.FC<EventListProps> = ({ start, end }) => {
 type RangeEvent = "Day" | "Month" | "Week";
 
 const EventsOfRange = () => {
-  const [selectedRange, setSelectedRange] = useState<RangeEvent>("Month");
+  const [selectedRange, setSelectedRange] = useState<RangeEvent>("Week");
 
   const ranges = {
     Day: {

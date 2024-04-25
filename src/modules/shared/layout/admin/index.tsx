@@ -1,26 +1,18 @@
-import { Bell, Menu, Package2, Search } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Link, Outlet } from "react-router-dom";
 import NavUser from "./nav-user";
 import NavLink from "./nav-link";
-import AccountSwitch from "./account-switch";
+
 import { Suspense } from "react";
 import { links } from "./links";
 import ThemeSwitch from "@/components/custom/theme/theme-switch";
 import { Loader } from "../../components/loader";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function LayoutAdmin() {
-  const menu = links.map((link) => (
-    <NavLink
-      key={link.to}
-      to={link.to}
-      icon={link.icon}
-      title={link.title}
-      label={link.label}
-    />
-  ));
+  const menu = links.map((link) => <NavLink {...link} key={link.to} />);
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
@@ -99,25 +91,27 @@ export default function LayoutAdmin() {
 
           <div className="w-full flex-1"></div>
 
-          <div>
+          <div className="flex items-center gap-2">
             <ThemeSwitch />
             <NavUser />
           </div>
         </header>
 
-        <main className="flex  flex-col  h-[calc(100svh-var(--header-height))] overflow-y-auto">
-          <Suspense
-            fallback={
-              <Loader className="h-[calc(100svh-var(--header-height))]" />
-            }
-          >
-            <div className=" flex-1 ">
-              <Outlet />
-            </div>
-          </Suspense>
+        <ScrollArea type="always">
+          <main className="flex  flex-col  h-[calc(100svh-var(--header-height))]">
+            <Suspense
+              fallback={
+                <Loader className="h-[calc(100svh-var(--header-height))]" />
+              }
+            >
+              <div className=" flex-1 ">
+                <Outlet />
+              </div>
+            </Suspense>
 
-          <p className="absolute bottom-0">HOLA</p>
-        </main>
+            <p className="absolute bottom-0">HOLA</p>
+          </main>
+        </ScrollArea>
       </div>
     </div>
   );

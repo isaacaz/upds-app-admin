@@ -11,10 +11,7 @@ export const getError = (error: any) => {
   const code = error.code;
 
   const msg = firebaseError[code] ?? defaultMessage;
-  console.log("XD", {
-    code,
-    msg,
-  });
+
   return {
     code,
     msg,

@@ -6,8 +6,8 @@ export const userSchema = z.object({
   name: z.string(),
   email: z.string(),
   position: z.string().optional(),
-  idrol: z.string(),
-  rol: roleSchema.optional(),
+  idRol: z.string(),
+  rol: roleSchema.optional().nullable(),
   /* permissions: z.array(permissionSchema).default([]), */
 });
 

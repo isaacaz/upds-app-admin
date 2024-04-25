@@ -7,3 +7,10 @@ export const useUsers = () =>
     queryFn: userService.getAll,
     staleTime: 1000 * 60 * 60,
   });
+
+export const useUser = (id: string) =>
+  useQuery({
+    queryKey: ["users", id],
+    queryFn: () => userService.getById(id),
+    staleTime: 1000 * 60 * 60,
+  });

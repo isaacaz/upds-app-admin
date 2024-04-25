@@ -1,4 +1,11 @@
-import { addDoc, collection, getDocs } from "firebase/firestore";
+import {
+  addDoc,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  updateDoc,
+} from "firebase/firestore";
 import { User, UserWithoutId } from "../data/schema";
 import { FirebaseDB } from "@/firebase";
 import roleService from "@/modules/roles/services/role-service";
@@ -14,7 +21,13 @@ const getAll = async () => {
       snapshot.docs.map(async (doc) => {
         const data = doc.data() as User;
 
-        const rol = await roleService.getById(data.idrol);
+        console.log("🚀 ~ getAll ~ data:", data);
+
+        const rol = await roleService.getById(data.idRol);
+        console.log("🚀 ~ getAll ~ rol:", {
+          data,
+          rol,
+        });
 
         return {
           ...data,
@@ -31,6 +44,23 @@ const getAll = async () => {
   }
 };
 
+const getById = async (id: string) => {
+  const dataRef = doc(FirebaseDB, FIREBASE_KEY, id);
+  const snapshot = await getDoc(dataRef);
+
+  if (!snapshot.exists()) throw new Error("User not found");
+
+  const data = snapshot.data() as User;
+
+  const rol = await roleService.getById(data.idRol);
+
+  return {
+    ...data,
+    id: snapshot.id,
+    rol,
+  } as User;
+};
+
 const create = async (data: UserWithoutId) => {
   try {
     const document = await addDoc(collection(FirebaseDB, FIREBASE_KEY), data);
@@ -41,7 +71,21 @@ const create = async (data: UserWithoutId) => {
   }
 };
 
+const update = async (data: Partial<User>) => {
+  if (!data.id) return;
+
+  try {
+    await updateDoc(doc(FirebaseDB, FIREBASE_KEY, data.id), data);
+    return data.id;
+  } catch (e: any) {
+    console.log("🚀 ~ create ~ e:", e);
+    throw e;
+  }
+};
+
 export default {
   getAll,
+  getById,
   create,
+  update,
 };

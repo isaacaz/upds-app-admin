@@ -33,17 +33,17 @@ import {
 import { useUserCreate } from "../hooks/use-user-create";
 import { Input } from "@/components/ui/input";
 import { useRoles } from "@/modules/roles/hooks/use-roles";
+import { useUserUpdate } from "../hooks/use-user-update";
 
-interface PermissionFormProps {
+interface UserFormProps {
   initialData?: User | UserWithoutId | null;
 }
 
-export const PermissionForm: React.FC<PermissionFormProps> = ({
-  initialData,
-}) => {
+export const UserForm: React.FC<UserFormProps> = ({ initialData }) => {
   const navigate = useNavigate();
 
   const { userCreateMutation } = useUserCreate();
+  const { userUpdateMutation } = useUserUpdate();
 
   const rolesQuery = useRoles();
   const roles = rolesQuery.data ?? [];
@@ -63,16 +63,15 @@ export const PermissionForm: React.FC<PermissionFormProps> = ({
     defaultValues,
   });
 
-  console.log(form.formState.errors);
-
   const onSubmit = async (data: User) => {
     console.log("🚀 ~ onSubmit ~ data:", data);
     if (initialData) {
-      // Lógica para editar una oferta de curso
+      await userUpdateMutation.mutateAsync(data);
     } else {
-      await userCreateMutation.mutateAsync(data);
+      const id = await userCreateMutation.mutateAsync(data);
     }
-    //navigate('/registro-de-materia') // Cambia a la ruta apropiada
+
+    navigate("/usuarios");
   };
 
   return (
@@ -143,7 +142,7 @@ export const PermissionForm: React.FC<PermissionFormProps> = ({
           />
           <FormField
             control={form.control}
-            name="idrol"
+            name="idRol"
             render={({ field }) => (
               <FormItem className="flex flex-col">
                 <FormLabel>Rol</FormLabel>
@@ -176,7 +175,7 @@ export const PermissionForm: React.FC<PermissionFormProps> = ({
                               value={rol.name}
                               key={rol.id}
                               onSelect={() => {
-                                form.setValue("idrol", rol.id || "");
+                                form.setValue("idRol", rol.id || "");
                               }}
                             >
                               <Check

@@ -1,5 +1,5 @@
 import BreadCrumb from "@/components/custom/breadcrumb";
-import { PermissionForm } from "../components/form";
+import { UserForm } from "../components/form";
 
 const breadcrumbItems = [
   {
@@ -16,7 +16,7 @@ export default function NewUserPage() {
   return (
     <div className="flex-1 space-y-4 p-8">
       <BreadCrumb items={breadcrumbItems} />
-      <PermissionForm initialData={null} />
+      <UserForm initialData={null} />
     </div>
   );
 }

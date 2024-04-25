@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import { userSchema } from "../data/schema";
+import { Can } from "@/modules/ability/can";
+import { Link } from "react-router-dom";
 
 interface DataTableRowActionsProps<TData> {
   row: Row<TData>;
@@ -34,15 +36,20 @@ export function DataTableRowActions<TData>({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[160px]">
-        <DropdownMenuItem>Editar</DropdownMenuItem>
-        <DropdownMenuItem>Hacer una copia</DropdownMenuItem>
-        <DropdownMenuItem>Favorito</DropdownMenuItem>
+        <Can I="ACTUALIZAR" a="USUARIO">
+          <DropdownMenuItem asChild>
+            <Link to={`/usuarios/edit/${user.id}`}>Editar</Link>
+          </DropdownMenuItem>
+        </Can>
+
         <DropdownMenuSeparator />
 
-        <DropdownMenuItem>
-          Eliminar
-          <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
-        </DropdownMenuItem>
+        <Can I="ELIMINAR" a="USUARIO">
+          <DropdownMenuItem>
+            Eliminar
+            <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
+          </DropdownMenuItem>
+        </Can>
       </DropdownMenuContent>
     </DropdownMenu>
   );

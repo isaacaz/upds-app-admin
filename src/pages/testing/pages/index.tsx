@@ -25,6 +25,7 @@ const TestingPage = () => {
       <Button
         onClick={() => {
           modulesMock.forEach((module) => {
+            /* TODO: FILL PERMISSION AND ROLES */
             permissionsModuleService.insertWithId(module);
           });
         }}

@@ -171,6 +171,10 @@ const rutasAuth = [
     element: <LoginPage />,
   },
   {
+    path: "testing",
+    element: <TestingPage />,
+  },
+  {
     path: "/*",
     element: <Navigate to="" />,
   },

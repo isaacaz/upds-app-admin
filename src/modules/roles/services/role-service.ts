@@ -6,6 +6,8 @@ import {
   getDoc,
   getDocs,
   updateDoc,
+  query,
+  where,
 } from "firebase/firestore";
 import { Role } from "../data/schema";
 import { FirebaseDB } from "@/firebase";
@@ -15,7 +17,8 @@ const FIREBASE_KEY = "ROLES";
 const getAll = async () => {
   try {
     const dataRef = collection(FirebaseDB, FIREBASE_KEY);
-    const snapshot = await getDocs(dataRef);
+    const querySnapshot = query(dataRef, where("state", "==", true));
+    const snapshot = await getDocs(querySnapshot);
 
     const data = snapshot.docs.map((doc) => {
       const data = doc.data();
@@ -34,22 +37,27 @@ const getAll = async () => {
   }
 };
 
-const getById = async (id: string): Promise<Role> => {
-  try {
-    const docRef = doc(FirebaseDB, FIREBASE_KEY, id);
-    const docSnap = await getDoc(docRef);
-    if (!docSnap.exists()) throw new Error("No se encontró el documento");
+const getById = async (id: string): Promise<Role | null> => {
+  const docRef = doc(FirebaseDB, FIREBASE_KEY, id);
+  const docSnap = await getDoc(docRef);
 
-    const data = {
-      ...docSnap.data(),
-      id: docSnap.id,
-    } as Role;
+  /* if (!docSnap.exists()) {
+    const error = new Error("No se encontró un rol");
+    //@ts-expect-error code is not in the Error type
+    error.code = "role/not-found";
 
-    return data;
-  } catch (error: any) {
-    console.error("Error al eliminar:", error);
-    throw new Error("No se pudo eliminar");
-  }
+    throw error;
+  } */
+
+  if (!docSnap.exists()) return null;
+
+  console.log("🚀 ~ getById ~ id:", id);
+  const data = {
+    ...docSnap.data(),
+    id: docSnap.id,
+  } as Role;
+  console.log("🚀 ~ getById ~ id:", data);
+  return data;
 };
 
 const create = async (data: Role) => {
@@ -65,7 +73,10 @@ const create = async (data: Role) => {
 const remove = async (id: string) => {
   try {
     const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
-    await deleteDoc(docRef);
+    //await deleteDoc(docRef);
+    await updateDoc(docRef, {
+      state: false,
+    });
   } catch (error: any) {
     console.error("Error al eliminar:", error);
     throw new Error("No se pudo eliminar");

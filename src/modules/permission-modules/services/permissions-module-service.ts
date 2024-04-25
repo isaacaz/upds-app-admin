@@ -1,4 +1,11 @@
-import { collection, getDocs, doc, getDoc, addDoc } from "firebase/firestore";
+import {
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  addDoc,
+  setDoc,
+} from "firebase/firestore";
 import { FirebaseDB } from "@/firebase";
 import permissionsService from "../../permissions/services/permissions-service";
 import { PermissionModule } from "../data/schema";
@@ -65,9 +72,26 @@ const create = async (data: PermissionModule) => {
     throw e;
   }
 };
+
+const insertWithId = async (data: PermissionModule) => {
+  if (!data.id) return;
+
+  try {
+    const dataRef = doc(FirebaseDB, FIREBASE_KEY, data.id);
+
+    const { id, ...dataWithoutId } = data;
+
+    await setDoc(dataRef, dataWithoutId);
+  } catch (e: any) {
+    console.log("🚀 ~ create ~ e:", e);
+    throw e;
+  }
+};
+
 export default {
   getAll,
   getAllWithPermissions,
   getById,
   create,
+  insertWithId,
 };

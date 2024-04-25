@@ -39,7 +39,7 @@ export const useMessageChat = ({ chatId }: HookProps) => {
         unsubscribe = chatService.getMessagesChat(setData, chatId);
 
         setIsLoading(false);
-      } catch (error) {
+      } catch (error: any) {
         setIsError(true);
       }
     };

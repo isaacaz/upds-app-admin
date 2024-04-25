@@ -24,7 +24,7 @@ export const useChat = ({ limit }: HookProps) => {
         unsubscribe = chatService.getChatsRealtime(setData, limit);
 
         setIsLoading(false);
-      } catch (error) {
+      } catch (error: any) {
         setIsError(true);
       }
     };

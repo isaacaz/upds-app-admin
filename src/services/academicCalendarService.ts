@@ -197,7 +197,7 @@ const getEventsByMonth = async (month: Date) => {
     );
 
     return events;
-  } catch (error) {
+  } catch (error: any) {
     console.log("Error al obtener eventos por mes:", error);
     throw error;
   }
@@ -227,7 +227,7 @@ const getEventsByWeek = async (date: Date) => {
     );
 
     return events;
-  } catch (error) {
+  } catch (error: any) {
     console.log("Error al obtener eventos por semana:", error);
     throw error;
   }
@@ -262,7 +262,7 @@ const getEventsInRange = async ({ start, end }: EventsInRangeType) => {
     });
 
     return events;
-  } catch (error) {
+  } catch (error: any) {
     console.log("Error al obtener eventos por rango:", error);
     throw error;
   }
@@ -386,7 +386,7 @@ const getAnalitycsByYearAndTypeCalendar = async (
     );
 
     return sortedData;
-  } catch (error) {
+  } catch (error: any) {
     console.log(
       "Error al obtener análisis por año y tipo de calendario:",
       error

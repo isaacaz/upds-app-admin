@@ -26,37 +26,37 @@ const getAll = async () => {
   return eventos;
 };
 
-const get = async (id) => {
+const get = async (id: any) => {
   const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
   const docSnap = await getDoc(docRef);
   const evento = { ...docSnap.data(), id: docSnap.id };
   return evento;
 };
 
-const insert = async (faq) => {
+const insert = async (faq: any) => {
   try {
     await addDoc(collection(FirebaseDB, FIREBASE_KEY), faq);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error al insertar evento", error);
     throw new Error("No se pudo insertar el evento");
   }
 };
 
-const deleteDocum = async (id) => {
+const deleteDocum = async (id: any) => {
   try {
     const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
     await deleteDoc(docRef);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error al eliminar evento:", error);
     throw new Error("No se pudo eliminar el evento");
   }
 };
 
-const update = async (evento) => {
+const update = async (evento: any) => {
   try {
     const docRef = doc(FirebaseDB, FIREBASE_KEY, evento.id + "");
     await updateDoc(docRef, evento);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error al actualizar evento", error);
     throw new Error("No se pudo actualizar el evento");
   }
@@ -70,7 +70,7 @@ const getTotalFaqs = async () => {
     const snapshot = await getCountFromServer(q);
 
     return snapshot.data().count;
-  } catch (error) {
+  } catch (error: any) {
     console.log("🚀 ~ getTotalFaqs ~ error:", error);
     throw new Error(error);
   }

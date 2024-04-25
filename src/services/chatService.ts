@@ -365,7 +365,7 @@ const getActivityByYear = async (date: Date): Promise<ActivityChat[]> => {
     console.log("🚀 ~ data ~ data:", data);
 
     return data;
-  } catch (error) {
+  } catch (error : any) {
     console.log("🚀 ~ getActivityByYear ~ error:", error);
     throw new Error(error);
   }

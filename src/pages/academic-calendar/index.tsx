@@ -230,7 +230,7 @@ const AcademicCalendar = () => {
         await academicCalendarDeleteMutation.mutateAsync(e.event.id);
         e.event.remove();
       }
-    } catch (error) {
+    } catch (error: any) {
       console.log(error);
     } finally {
       setIsDragging(false);

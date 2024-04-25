@@ -17,6 +17,7 @@ import clsx from "clsx";
 import cloudMessaginService from "../../services/cloudMessaginService";
 import { INotification } from "../../types/notification/notification";
 import { useCloudMessaging } from "../../hooks/useCloudMessaging";
+import { Can } from "@/modules/ability/can";
 
 type TFilterValue = {
   value: string | null;
@@ -120,7 +121,7 @@ const Notifications = () => {
           }}
           onClick={() => openDialog(rowData.id || "")}
         /> */}
-        <Button
+        {/*  <Button
           text
           icon={<AiFillDelete size={20} />}
           rounded
@@ -131,20 +132,22 @@ const Notifications = () => {
             position: "top",
           }}
           onClick={() => confirmDelete(rowData)}
-        />
+        /> */}
 
-        <Button
-          text
-          icon={<AiOutlineSend size={20} />}
-          rounded
-          outlined
-          tooltip="Reenviar Notificación"
-          severity="warning"
-          tooltipOptions={{
-            position: "top",
-          }}
-          onClick={() => sendNotificationMutation.mutate(rowData)}
-        />
+        <Can I="REENVIAR" a="NOTIFICACION">
+          <Button
+            text
+            icon={<AiOutlineSend size={20} />}
+            rounded
+            outlined
+            tooltip="Reenviar Notificación"
+            severity="warning"
+            tooltipOptions={{
+              position: "top",
+            }}
+            onClick={() => sendNotificationMutation.mutate(rowData)}
+          />
+        </Can>
       </div>
     );
   };

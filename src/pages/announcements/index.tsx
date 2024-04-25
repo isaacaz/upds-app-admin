@@ -31,6 +31,7 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import { Galleria, GalleriaResponsiveOptions } from "primereact/galleria";
 import { useCloudMessaging } from "../../hooks/useCloudMessaging";
 import { extractPlainText } from "../../helpers/extractPlainText";
+import { Can } from "@/modules/ability/can";
 
 type TFilterValue = {
   value: string | null;
@@ -232,54 +233,62 @@ const Announcements = () => {
           }}
           //  onClick={() => detalles(rowData)}
         />
-        <Button
-          text
-          icon={<AiFillEdit size={20} />}
-          rounded
-          outlined
-          severity="help"
-          tooltip="Editar"
-          tooltipOptions={{
-            position: "top",
-          }}
-          onClick={() => openDialog(rowData.id || "")}
-        />
-        <Button
-          text
-          icon={<AiFillDelete size={20} />}
-          rounded
-          outlined
-          tooltip="Eliminar"
-          severity="danger"
-          tooltipOptions={{
-            position: "top",
-          }}
-          onClick={() => confirmDeleteArea(rowData)}
-        />
-        <Button
-          text
-          icon={<AiOutlineSend size={20} />}
-          rounded
-          outlined
-          tooltip="Enviar Notificación"
-          severity="warning"
-          tooltipOptions={{
-            position: "top",
-          }}
-          onClick={() => {
-            const { title, description, images, id } = rowData;
-            const body = extractPlainText(description);
+        <Can I="ACTUALIZAR" a={"COMUNICADO"}>
+          <Button
+            text
+            icon={<AiFillEdit size={20} />}
+            rounded
+            outlined
+            severity="help"
+            tooltip="Editar"
+            tooltipOptions={{
+              position: "top",
+            }}
+            onClick={() => openDialog(rowData.id || "")}
+          />
+        </Can>
 
-            const notification = {
-              title,
-              body,
-              image: images[0].url,
-              to: `/announcements/${id}`,
-            };
-            console.log(notification);
-            sendNotificationMutation.mutate(notification);
-          }}
-        />
+        <Can I="ELIMINAR" a={"COMUNICADO"}>
+          <Button
+            text
+            icon={<AiFillDelete size={20} />}
+            rounded
+            outlined
+            tooltip="Eliminar"
+            severity="danger"
+            tooltipOptions={{
+              position: "top",
+            }}
+            onClick={() => confirmDeleteArea(rowData)}
+          />
+        </Can>
+
+        <Can I="ENVIAR_NOTIFICACION" a={"COMUNICADO"}>
+          <Button
+            text
+            icon={<AiOutlineSend size={20} />}
+            rounded
+            outlined
+            tooltip="Enviar Notificación"
+            severity="warning"
+            tooltipOptions={{
+              position: "top",
+            }}
+            onClick={() => {
+              const { title, description, images, id } = rowData;
+              const body = extractPlainText(description);
+
+              const notification = {
+                title,
+                body,
+                image: images[0].url,
+                to: `/announcements/${id}`,
+              };
+              console.log(notification);
+              sendNotificationMutation.mutate(notification);
+            }}
+          />
+        </Can>
       </div>
     );
   };

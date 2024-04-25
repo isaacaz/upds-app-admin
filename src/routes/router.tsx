@@ -1,3 +1,5 @@
+import EditUserPage from "@/modules/users/pages/edit";
+import TestingPage from "@/pages/testing/pages";
 import { lazy } from "react";
 import { Navigate, RouteObject } from "react-router-dom";
 
@@ -123,6 +125,10 @@ const rutasProtegidas: RouteObject[] = [
             path: "new",
             element: <NewUserPage />,
           },
+          {
+            path: "edit/:id",
+            element: <EditUserPage />,
+          },
         ],
       },
       {
@@ -145,6 +151,11 @@ const rutasProtegidas: RouteObject[] = [
       {
         path: "notificaciones",
         element: <NotificationsPage />,
+      },
+      /*  */
+      {
+        path: "testing",
+        element: <TestingPage />,
       },
     ],
   },

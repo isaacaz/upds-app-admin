@@ -15,6 +15,7 @@ import {
 } from "react-icons/ai";
 import { Dialog } from "primereact/dialog";
 import { Search } from "lucide-react";
+import { Can } from "@/modules/ability/can";
 
 export default function Faq() {
   const navigate = useNavigate();
@@ -29,18 +30,14 @@ export default function Faq() {
   const leftToolbarTemplate = () => {
     return (
       <div className="flex flex-wrap gap-2">
-        <Button
-          label="Nuevo"
-          icon="pi pi-plus"
-          severity="success"
-          onClick={() => navigate("/faq/create")}
-        />
-        <Button
-          label="Eliminar"
-          icon="pi pi-trash"
-          severity="danger"
-          disabled={!selectedItems || !selectedItems?.lenght}
-        />
+        <Can I="CREAR" a="PREGUNTA_FRECUENTE">
+          <Button
+            label="Nuevo"
+            icon="pi pi-plus"
+            severity="success"
+            onClick={() => navigate("/faq/create")}
+          />
+        </Can>
       </div>
     );
   };
@@ -72,24 +69,30 @@ export default function Faq() {
           severity="success"
           onClick={() => setSelectedItem(rowData)}
         />
-        <Link to={`/faq/edit/${rowData.id}`}>
+
+        <Can I="EDITAR" a="PREGUNTA_FRECUENTE">
+          <Link to={`/faq/edit/${rowData.id}`}>
+            <Button
+              text
+              icon={<AiFillEdit size={20} />}
+              rounded
+              outlined
+              severity="help"
+              onClick={() => {}}
+            />
+          </Link>
+        </Can>
+
+        <Can I="ELIMINAR" a="PREGUNTA_FRECUENTE">
           <Button
             text
-            icon={<AiFillEdit size={20} />}
+            icon={<AiFillDelete size={20} />}
             rounded
             outlined
-            severity="help"
-            onClick={() => {}}
+            severity="danger"
+            onClick={() => deleteFaq(rowData)}
           />
-        </Link>
-        <Button
-          text
-          icon={<AiFillDelete size={20} />}
-          rounded
-          outlined
-          severity="danger"
-          onClick={() => deleteFaq(rowData)}
-        />
+        </Can>
         {/*      <Button text icon={<AiOutlineSend size={20} />} rounded outlined severity="warning" onClick={() => { }} /> */}
       </>
     );

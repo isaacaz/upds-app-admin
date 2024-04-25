@@ -16,6 +16,7 @@ import {
 import { IReservation } from "../types/reserve/reserve";
 import {
   addDays,
+  addSeconds,
   endOfWeek,
   endOfYear,
   startOfMonth,
@@ -29,6 +30,8 @@ import {
 } from "../types/academic-calendar/academic-calendar";
 
 const FIREBASE_KEY = "ACADEMIC_CALENDAR";
+
+const CACHE_TIME = addDays(new Date(), 7);
 
 type GetAllDataQueryParams = {
   typeCalendar?: TTypeCalendar;
@@ -285,6 +288,11 @@ const getAnalitycsByYearFromCache = async (year: number) => {
   const obj = JSON.parse(
     localStorage.getItem(CACHE_STORAGE) ?? "{}"
   ) as CacheData<AnalitycsCalendar[]>;
+  console.log({
+    cacheStore: new Date(obj.cacheTime),
+    actual: new Date(),
+    condition: new Date(obj.cacheTime) > new Date(),
+  });
 
   if (new Date(obj.cacheTime) > new Date()) {
     return obj.data;
@@ -294,16 +302,18 @@ const getAnalitycsByYearFromCache = async (year: number) => {
   }
 };
 
-const getAnalitycsByYearAndTypeCalendar = async (date: Date) => {
+const getAnalitycsByYearAndTypeCalendar = async (
+  date: Date
+): Promise<AnalitycsCalendar[]> => {
   try {
     const eventsRef = collection(FirebaseDB, FIREBASE_KEY);
-    const CACHE_STORAGE = CACHE_KEY + date;
+    const CACHE_STORAGE = CACHE_KEY + date.getFullYear();
 
     const startYear = startOfYear(date);
     const endYear = endOfYear(date);
 
     if (localStorage.getItem(CACHE_STORAGE))
-      return getAnalitycsByYearFromCache(startYear);
+      return getAnalitycsByYearFromCache(startYear.getFullYear());
 
     const q = query(
       eventsRef,
@@ -370,7 +380,7 @@ const getAnalitycsByYearAndTypeCalendar = async (date: Date) => {
     localStorage.setItem(
       CACHE_STORAGE,
       JSON.stringify({
-        cacheTime: addDays(new Date(), 7),
+        cacheTime: CACHE_TIME,
         data: sortedData,
       })
     );

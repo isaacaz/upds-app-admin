@@ -35,6 +35,8 @@ import ModalAcademicCalendar from "../../components/academic-calendar/ModalAcade
 import { Card } from "primereact/card";
 import { Dropdown } from "primereact/dropdown";
 import { FaTrash } from "react-icons/fa";
+import { Can } from "@/modules/ability/can";
+import { useAbility } from "@/modules/ability/use-ability";
 
 const tiposCalendario = ["Todos", "Presencial", "Semipresencial", "Eventos"];
 
@@ -42,6 +44,8 @@ const AcademicCalendar = () => {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [isDragging, setIsDragging] = useState(false);
   const [typeCalendar, setTypeCalendar] = useState<TTypeCalendar>("Todos");
+
+  const ability = useAbility();
 
   const {
     academicCalendarsQuery,
@@ -128,6 +132,8 @@ const AcademicCalendar = () => {
   };
 
   const handleSelect = (date: DateSelectArg) => {
+    if (!ability.can("CREAR", "CALENDARIO")) return;
+
     let start;
 
     if (isToday(date.start)) {
@@ -269,7 +275,9 @@ const AcademicCalendar = () => {
       </Dialog>
  */}
       <div className="flex justify-between items-center py-5 relative">
-        <Button onClick={() => toggleModal()} label="CREAR" />
+        <Can I="CREAR" a={"CALENDARIO"}>
+          <Button onClick={() => toggleModal()} label="CREAR" />
+        </Can>
 
         <span className="p-float-label">
           <Dropdown
@@ -281,13 +289,15 @@ const AcademicCalendar = () => {
           <label htmlFor="">Tipo Calendario</label>
         </span>
 
-        {isDragging && (
-          <div className="absolute  left-0 right-0 flex items-center justify-center ">
-            <div id="fcTrash" className="bg-blue-500 p-5 rounded-full ">
-              <FaTrash size={40} color="#fff" />
+        <Can I="ELIMINAR" a="CALENDARIO">
+          {isDragging && (
+            <div className="absolute  left-0 right-0 flex items-center justify-center ">
+              <div id="fcTrash" className="bg-blue-500 p-5 rounded-full ">
+                <FaTrash size={40} color="#fff" />
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </Can>
       </div>
 
       {/*       {isDragging && (
@@ -343,7 +353,7 @@ const AcademicCalendar = () => {
             center: "title",
             left: "dayGridMonth,listMonth",
           }}
-          editable
+          editable={ability.can("ACTUALIZAR", "CALENDARIO")}
           eventResizableFromStart
           eventResize={handleResizeClick}
           eventDrop={handleDragDrop}

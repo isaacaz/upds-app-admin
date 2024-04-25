@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useMemo } from "react";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import { onAuthStateChanged } from "firebase/auth";
@@ -7,14 +7,19 @@ import { PrimeReactProvider } from "primereact/api";
 import router from "./routes/router";
 import { FirebaseAuth } from "./firebase/config";
 
-import { ThemeProvider } from "./components/custom/theme/theme-provider";
 import { AbilityContext } from "./modules/ability/ability-context";
 import { getAbility } from "./modules/ability/ability";
 import { useAuth } from "./modules/auth/hooks/use-auth";
 import { Loader } from "./modules/shared/components/loader";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const App = () => {
   const { status, onRefresh, onLogout, user } = useAuth();
+
+  const ability = useMemo(
+    () => (status === "authenticated" ? getAbility(user?.can) : null),
+    [user?.can, status]
+  );
 
   useEffect(() => {
     onAuthStateChanged(FirebaseAuth, async (user) => {
@@ -25,12 +30,10 @@ const App = () => {
 
   if (status === "pending") return <Loader />;
 
-  const ability = getAbility([]);
-
   return (
-    <AbilityContext.Provider value={null}>
-      <Suspense fallback={<Loader />}>
-        <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+    <AbilityContext.Provider value={ability}>
+      <TooltipProvider delayDuration={0}>
+        <Suspense fallback={<Loader />}>
           <PrimeReactProvider
             value={{
               ripple: true,
@@ -116,6 +119,7 @@ const App = () => {
             }}
           >
             {/*    <LayoutProvider> */}
+
             <RouterProvider
               router={createBrowserRouter(router(status === "authenticated"), {
                 basename: "/upds-app",
@@ -125,8 +129,8 @@ const App = () => {
             <Toaster />
             {/*  </LayoutProvider> */}
           </PrimeReactProvider>
-        </ThemeProvider>
-      </Suspense>
+        </Suspense>
+      </TooltipProvider>
     </AbilityContext.Provider>
   );
 };

@@ -17,7 +17,7 @@ import { IMessage } from "../types/chat/message";
 import { IUserChat } from "../types/chat/user-chat";
 import { MessageType } from "../modules/chat/data/schema";
 import { months } from "@/data/months";
-import { addDays } from "date-fns";
+import { addDays, addSeconds } from "date-fns";
 
 const FIREBASE_KEY = "CHATS";
 
@@ -200,6 +200,7 @@ const calcAvgTimeResponse = async () => {
 };
 
 const CACHE_KEY = "CACHE-ACTIVITYBYYEAR-";
+const CACHE_TIME = addSeconds(new Date(), 30);
 
 interface CacheData<T> {
   cacheTime: string;
@@ -297,7 +298,7 @@ const getActivityByYear = async (date: Date): Promise<ActivityChat[]> => {
     localStorage.setItem(
       CACHE_STORAGE,
       JSON.stringify({
-        cacheTime: addDays(new Date(), 2),
+        cacheTime: CACHE_TIME,
         data: sortedData,
       })
     );

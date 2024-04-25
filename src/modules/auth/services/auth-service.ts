@@ -36,10 +36,30 @@ const getProfileByIdUser = async (id: string) => {
   if (!docSnap.exists()) throw new Error("No such document!");
 
   const user = docSnap.data() as User;
+
   const rol = await roleService.getById(user.idRol);
+
+  if (!rol) {
+    const error = new Error("No se encontró un rol");
+    //@ts-expect-error code is not in the Error type
+    error.code = "role/not-found";
+
+    throw error;
+  }
+
   const permissions = await permissionsService.getByArrayIds(rol.idPermissions);
 
-  console.log("🚀 ~ getProfileByIdUser ~ permissions:", permissions);
+  const can: { [key: string]: string[] } = {};
+
+  permissions.forEach((permission) => {
+    const moduleName = permission?.permissionModule?.name ?? "UNKNOWN";
+
+    if (!can[moduleName]) {
+      can[moduleName] = [];
+    }
+
+    can[moduleName].push(permission.type);
+  });
 
   return {
     ...user,
@@ -49,7 +69,7 @@ const getProfileByIdUser = async (id: string) => {
         ...rol,
       },
     },
-    can: [],
+    can,
   } as UserAuth;
 };
 export const signOut = async () => {

@@ -18,7 +18,9 @@ export type UserAuth = {
     idRol: string;
     rol: Role;
   };
-  can: PermissionModule[];
+  can: {
+    [key: string]: string[];
+  };
 };
 
 export type LoginResponse = {

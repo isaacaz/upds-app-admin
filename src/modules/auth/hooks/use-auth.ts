@@ -3,6 +3,7 @@ import authService from "../services/auth-service";
 import { useAuthStore } from "../store/use-auth-store";
 import { useMutation } from "@tanstack/react-query";
 import { LoginForm } from "../data/schema";
+import { getError } from "@/modules/shared/lib/get-error";
 
 export const useAuth = () => {
   const authStore = useAuthStore();
@@ -12,6 +13,7 @@ export const useAuth = () => {
   const signInMutation = useMutation({
     mutationFn: async (data: LoginForm) => {
       const response = await authService.signIn(data);
+
       signIn(response.user);
 
       toast.success("Sesión iniciada con éxito");
@@ -22,8 +24,8 @@ export const useAuth = () => {
       setStatus("authenticated");
     },
     onError: (e: any) => {
-      console.log("🚀 ~ useAuth ~ e:", e);
-      toast.error(e.response.data.msg || "Hubo un error al iniciar sesión");
+      toast.error(getError(e)?.msg ?? "Error al iniciar sesión");
+
       setStatus("no-authenticated");
       throw e;
     },

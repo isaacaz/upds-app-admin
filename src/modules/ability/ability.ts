@@ -1,13 +1,27 @@
 import { defineAbility } from "@casl/ability";
-import { Permission } from "../permissions/data/schema";
-import { PermissionModule } from "../permission-modules/data/schema";
 
-export const getAbility = (permissionModules: PermissionModule[]) => {
+export const getAbility = (permissionModules: { [key: string]: string[] }) => {
   return defineAbility((can) => {
-    permissionModules.forEach((permissionModule) => {
-      permissionModule.permissions.forEach((permission: Permission) => {
-        can(permission.type, permissionModule.name);
+    Object.keys(permissionModules).forEach((module) => {
+      permissionModules[module].forEach((permission) => {
+        //console.log("permission:", permission, " MODULE:", module);
+        can(permission, module);
       });
     });
   });
 };
+/* export const getAbility = (permissionModules: PermissionModule[]) => {
+  return defineAbility((can) => {
+    permissionModules.forEach((permissionModule) => {
+      permissionModule.permissions.forEach((permission: Permission) => {
+        console.log(
+          "permission:",
+          permission.type,
+          " MODULE:",
+          permissionModule.name
+        );
+        can(permission.type, permissionModule.name);
+      });
+    });
+  });
+}; */

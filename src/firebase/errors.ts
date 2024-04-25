@@ -49,8 +49,7 @@ export const authError: { [key: string]: string } = {
     "La URL de continuación proporcionada no es válida.",
   "auth/invalid-creation-time":
     "La hora de creación proporcionada no es válida.",
-  "auth/invalid-credential":
-    "La credenciales no son correctas",
+  "auth/invalid-credential": "La credenciales no son correctas",
   "auth/invalid-login-credentials": "Las credenciales son incorrectas",
   "auth/invalid-disabled-field":
     "El valor proporcionado para la propiedad 'disabled' del usuario no es válido. Debe ser un booleano.",
@@ -132,7 +131,13 @@ export const authError: { [key: string]: string } = {
   "": "Hubo un error. Contacta con soporte",
 };
 
+export const customErrors: { [key: string]: string } = {
+  "role/not-found":
+    "No tienes un rol asignado, contacta con el administrador si crees que es un error.",
+};
+
 export const firebaseError = {
   ...storageError,
   ...authError,
+  ...customErrors,
 };

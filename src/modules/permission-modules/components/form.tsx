@@ -38,7 +38,11 @@ export const PermissionForm: React.FC<PermissionFormProps> = ({
     : "Agregar nueva modulo permiso";
   const action = initialData ? "Guardar Cambios" : "Crear";
 
-  const defaultValues = initialData ? initialData : {};
+  const defaultValues = initialData
+    ? initialData
+    : {
+        name: "",
+      };
 
   const form = useForm<PermissionModule>({
     resolver: zodResolver(permissionModuleSchema),
@@ -54,7 +58,7 @@ export const PermissionForm: React.FC<PermissionFormProps> = ({
     } else {
       await permissionModuleCreateMutation.mutateAsync(data);
     }
-    //navigate('/registro-de-materia') // Cambia a la ruta apropiada
+    navigate("/permisos-modulos"); // Cambia a la ruta apropiada
   };
 
   return (
@@ -78,7 +82,10 @@ export const PermissionForm: React.FC<PermissionFormProps> = ({
                 <FormControl>
                   <Input
                     {...field}
-                    placeholder="Nombre del modulo"
+                    onChange={(e) =>
+                      field.onChange(e.target.value.toUpperCase())
+                    }
+                    placeholder="Nombre del modulo Ej. USUARIO"
                     value={field.value || ""}
                   />
                 </FormControl>
@@ -96,7 +103,7 @@ export const PermissionForm: React.FC<PermissionFormProps> = ({
                 <FormControl>
                   <Input
                     {...field}
-                    placeholder="Descripcion del modulo"
+                    placeholder="Descripcion del modulo Ej. Administracion de usuarios"
                     value={field.value || ""}
                   />
                 </FormControl>

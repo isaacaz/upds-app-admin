@@ -1,16 +1,36 @@
-import { Can } from "@/modules/ability/can";
-import { useAbility } from "@/modules/ability/use-ability";
+import { Button } from "@/components/ui/button";
+
+import permissionsModuleService from "@/modules/permission-modules/services/permissions-module-service";
+import { modulesMock } from "../../../../test-data/modules-mock";
 
 const TestingPage = () => {
-  const ability = useAbility();
+  /*   const ability = useAbility(); */
+
+  /*   const permissionsQuery = usePermissions();
+  const permissions = permissionsQuery.data;
+  console.log("🚀 ~ TestingPage ~ permissions:", permissions);
+
+  const permissionModules = usePermissionsModule();
+  const permissionModule = permissionModules.data;
+  console.log("🚀 ~ TestingPage ~ permissionModule:", permissionModule);
+
+  const rolesQuery = useRoles();
+  const roles = rolesQuery.data;
+  console.log("🚀 ~ TestingPage ~ roles:", roles); */
 
   return (
     <div>
-      <pre>{JSON.stringify(ability, null, 1)}</pre>
-
-      <Can I={"CREAR"} a={"COMUNICADOS"}>
-        <div>Permiso concedido a CREAR comunicados</div>
-      </Can>
+      {/*       <pre>{JSON.stringify(ability, null, 1)}</pre>
+       */}
+      <Button
+        onClick={() => {
+          modulesMock.forEach((module) => {
+            permissionsModuleService.insertWithId(module);
+          });
+        }}
+      >
+        INSERRTAR DOC TEST
+      </Button>
     </div>
   );
 };

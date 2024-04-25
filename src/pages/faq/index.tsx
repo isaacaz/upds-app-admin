@@ -132,7 +132,10 @@ export default function Faq() {
         ></div>
       </Dialog>
 
-      <Toolbar className="mb-4" start={leftToolbarTemplate}></Toolbar>
+      <Toolbar
+        className="mb-4 bg-background border-border"
+        start={leftToolbarTemplate}
+      ></Toolbar>
 
       <DataTable
         value={data}

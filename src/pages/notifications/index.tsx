@@ -83,15 +83,17 @@ const Notifications = () => {
         </span>
       </div>
       <div className="mt-2">
-        <Button
-          label="Nuevo"
-          icon={<FaPlus className="mr-2" />}
-          rounded
-          outlined
-          className="mr-2"
-          severity="success"
-          onClick={() => openDialog("")}
-        />
+        <Can I="CREAR" a="NOTIFICACION">
+          <Button
+            label="Nuevo2"
+            icon={<FaPlus className="mr-2" />}
+            rounded
+            outlined
+            className="mr-2"
+            severity="success"
+            onClick={() => openDialog("")}
+          />
+        </Can>
       </div>
     </>
   );
@@ -224,7 +226,7 @@ const Notifications = () => {
       <Dialog
         visible={dialogAnnouncement}
         // maximized
-        header="Comunicado"
+        header="Notificacion"
         contentClassName="px-10"
         onHide={hideDialog}
         pt={{

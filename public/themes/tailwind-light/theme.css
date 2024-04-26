@@ -1286,7 +1286,7 @@
   }
 
   .p-inputswitch.p-inputswitch-checked:not(.p-disabled):hover .p-inputswitch-slider {
-    background: #4338CA;
+    background: #1A2E65;
   }
 
   .p-inputswitch.p-invalid .p-inputswitch-slider {
@@ -1865,8 +1865,8 @@
   }
 
   .p-selectbutton .p-button.p-highlight:hover {
-    background: #4338CA;
-    border-color: #4338CA;
+    background: #1A2E65;
+    border-color: #1A2E65;
     color: #ffffff;
   }
 
@@ -2096,8 +2096,8 @@
   }
 
   .p-togglebutton.p-button.p-highlight:hover {
-    background: #4338CA;
-    border-color: #4338CA;
+    background: #1A2E65;
+    border-color: #1A2E65;
     color: #ffffff;
   }
 
@@ -2122,16 +2122,16 @@
 
   .p-button:enabled:hover,
   .p-button:not(button):not(a):not(.p-disabled):hover {
-    background: #4338CA;
+    background: #1A2E65;
     color: #ffffff;
-    border-color: #4338CA;
+    border-color: #1A2E65;
   }
 
   .p-button:enabled:active,
   .p-button:not(button):not(a):not(.p-disabled):active {
-    background: #4338CA;
+    background: #1A2E65;
     color: #ffffff;
-    border-color: #4338CA;
+    border-color: #1A2E65;
   }
 
   .p-button.p-button-outlined {
@@ -5344,7 +5344,7 @@
   }
 
   .p-overlaypanel .p-overlaypanel-close:enabled:hover {
-    background: #4338CA;
+    background: #1A2E65;
     color: #ffffff;
   }
 

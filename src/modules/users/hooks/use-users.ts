@@ -14,3 +14,10 @@ export const useUser = (id: string) =>
     queryFn: () => userService.getById(id),
     staleTime: 1000 * 60 * 60,
   });
+
+export const useUsersByRole = (idRol: string) =>
+  useQuery({
+    queryKey: ["users", "roles", idRol],
+    queryFn: () => userService.getUsersByRole(idRol),
+    staleTime: 1000 * 60 * 60,
+  });

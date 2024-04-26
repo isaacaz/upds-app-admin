@@ -9,6 +9,7 @@ export const getError = (error: any) => {
   if (!error?.code) return { code: "unknown", msg: defaultMessage };
 
   const code = error.code;
+  console.log("🚀 ~ getError ~ code:", code);
 
   const msg = firebaseError[code] ?? defaultMessage;
 

@@ -12,7 +12,7 @@ export default function SignInPage() {
           </div>
 
           <img
-            src="/upds-app/img/logo-dark.png"
+            src="/SANDBOX/upds-app/img/logo-dark.png"
             className="relative m-auto"
             width={301}
             height={60}

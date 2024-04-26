@@ -85,7 +85,7 @@ const Notifications = () => {
       <div className="mt-2">
         <Can I="CREAR" a="NOTIFICACION">
           <Button
-            label="Nuevo2"
+            label="Nuevo"
             icon={<FaPlus className="mr-2" />}
             rounded
             outlined

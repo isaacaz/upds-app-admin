@@ -10,6 +10,7 @@ import { links } from "./links";
 import ThemeSwitch from "@/components/custom/theme/theme-switch";
 import { Loader } from "../../components/loader";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import Copyrigth from "../../components/copyrigth";
 
 export default function LayoutAdmin() {
   const menu = links.map((link) => <NavLink {...link} key={link.to} />);
@@ -20,7 +21,10 @@ export default function LayoutAdmin() {
         <div className="flex h-full max-h-screen flex-col gap-2">
           <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
             <Link to="/" className="flex items-center gap-2 font-semibold">
-              <img src="/upds-app/img/default-upds.png" className="h-6 w-6" />
+              <img
+                src="/SANDBOX/upds-app/img/default-upds.png"
+                className="h-6 w-6"
+              />
               <span className="">UPDS APP</span>
             </Link>
             {/*  <Button variant="outline" size="icon" className="ml-auto h-8 w-8">
@@ -109,7 +113,9 @@ export default function LayoutAdmin() {
               </div>
             </Suspense>
 
-            <p className="absolute bottom-0">HOLA</p>
+            <p className="sticky top-0">
+              <Copyrigth className="text-xs px-8 pt-4" />
+            </p>
           </main>
         </ScrollArea>
       </div>

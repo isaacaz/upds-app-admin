@@ -57,7 +57,7 @@ const EventsOfWeek = () => {
   if (calendarEventsQuery.isLoading) return <div>Cargando...</div>;
   if (calendarEventsQuery.isError)
     return <div>Error: {calendarEventsQuery.error.message}</div>;
-  if (!calendarEventsQuery.data) return <div>No hay datos</div>;
+  if (!calendarEventsQuery.data) return <div>No hay eventos</div>;
 
   return (
     <ScrollArea className="">
@@ -112,7 +112,7 @@ const EventList: React.FC<EventListProps> = ({ start, end }) => {
   if (calendarEventsQuery.isError)
     return <div>Error: {calendarEventsQuery?.error?.message}</div>;
   if (!calendarEventsQuery.isLoading && !calendarEventsQuery.data?.length)
-    return <div>No hay datos</div>;
+    return <div>No hay eventos</div>;
 
   return (
     <ScrollArea className="">

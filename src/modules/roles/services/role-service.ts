@@ -8,6 +8,7 @@ import {
   updateDoc,
   query,
   where,
+  setDoc,
 } from "firebase/firestore";
 import { Role } from "../data/schema";
 import { FirebaseDB } from "@/firebase";
@@ -94,10 +95,26 @@ const update = async (data: Partial<Role>) => {
   }
 };
 
+const insertWithId = async (data: Role) => {
+  if (!data.id) return;
+
+  try {
+    const dataRef = doc(FirebaseDB, FIREBASE_KEY, data.id);
+
+    const { id, ...dataWithoutId } = data;
+
+    await setDoc(dataRef, dataWithoutId);
+  } catch (e: any) {
+    console.log("🚀 ~ create ~ e:", e);
+    throw e;
+  }
+};
+
 export default {
   getAll,
   getById,
   create,
   remove,
   update,
+  insertWithId,
 };

@@ -2,6 +2,10 @@ import { Button } from "@/components/ui/button";
 
 import permissionsModuleService from "@/modules/permission-modules/services/permissions-module-service";
 import { modulesMock } from "../../../../test-data/modules-mock";
+import permissionsService from "../../../modules/permissions/services/permissions-service";
+import { permissionsMock } from "../../../../test-data/permissions-mock";
+import { rolesMock } from "../../../../test-data/roles-mock";
+import roleService from "@/modules/roles/services/role-service";
 
 const TestingPage = () => {
   /*   const ability = useAbility(); */
@@ -22,16 +26,16 @@ const TestingPage = () => {
     <div>
       {/*       <pre>{JSON.stringify(ability, null, 1)}</pre>
        */}
+      {/*       CANTIDAD {permissionsMock.length}
       <Button
         onClick={() => {
-          modulesMock.forEach((module) => {
-            /* TODO: FILL PERMISSION AND ROLES */
-            permissionsModuleService.insertWithId(module);
+          permissionsMock.forEach((module) => {
+            permissionsService.insertWithId(module);
           });
         }}
       >
         INSERRTAR DOC TEST
-      </Button>
+      </Button> */}
     </div>
   );
 };

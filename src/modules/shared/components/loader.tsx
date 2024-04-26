@@ -19,12 +19,12 @@ export const Loader: React.FC<LoaderProps> = (props) => {
         <div className="animate-spin rounded-full  size-44 border-t-2 border-b-2 border-primary"></div>
         <div className="absolute top-0 left-0 right-0 bottom-0 grid place-items-center">
           <img
-            src={`/upds-app/img/logo-light.png`}
+            src={`/SANDBOX/upds-app/img/logo-light.png`}
             className="size-20 animate-pulse dark:hidden"
             alt="Logo Upds"
           />
           <img
-            src={`/upds-app/img/logo-dark.png`}
+            src={`/SANDBOX/upds-app/img/logo-dark.png`}
             className="size-20 animate-pulse hidden dark:block"
             alt="Logo Upds"
           />

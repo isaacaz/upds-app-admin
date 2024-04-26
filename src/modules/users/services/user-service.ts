@@ -4,7 +4,9 @@ import {
   doc,
   getDoc,
   getDocs,
+  query,
   updateDoc,
+  where,
 } from "firebase/firestore";
 import { User, UserWithoutId } from "../data/schema";
 import { FirebaseDB } from "@/firebase";
@@ -61,6 +63,26 @@ const getById = async (id: string) => {
   } as User;
 };
 
+const getUsersByRole = async (idRol: string) => {
+  console.log("🚀 ~ getUsersByRole ~ idRol:", idRol);
+  const dataRef = collection(FirebaseDB, FIREBASE_KEY);
+  const querySnapshot = query(dataRef, where("idRol", "==", idRol));
+
+  const snapshot = await getDocs(querySnapshot);
+
+  const data = snapshot.docs.map((doc) => {
+    const data = doc.data() as User;
+
+    return {
+      ...data,
+      id: doc.id,
+    } as User;
+  });
+  console.log("🚀 ~ data ~ data:", data);
+
+  return data;
+};
+
 const create = async (data: UserWithoutId) => {
   try {
     const document = await addDoc(collection(FirebaseDB, FIREBASE_KEY), data);
@@ -88,4 +110,5 @@ export default {
   getById,
   create,
   update,
+  getUsersByRole,
 };

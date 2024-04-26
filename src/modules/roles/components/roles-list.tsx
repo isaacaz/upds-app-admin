@@ -32,6 +32,41 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useUsersByRole } from "@/modules/users/hooks/use-users";
+
+const RoleUserDescription = ({ idRol }: { idRol: string }) => {
+  const userRolesQuery = useUsersByRole(idRol);
+
+  const userRoles = userRolesQuery.data ?? [];
+  const slicedRoles = userRoles.slice(0, 3);
+
+  return (
+    <>
+      <CardDescription>{userRolesQuery.data?.length} usuarios</CardDescription>
+
+      <div className="flex gap-1">
+        {slicedRoles.map((user) => (
+          <Tooltip key={user.id}>
+            <TooltipTrigger>
+              <Avatar className="w-8 h-8 border-background  border-2 ">
+                <AvatarFallback className="text-xs">
+                  <User2Icon size={20} />
+                </AvatarFallback>
+              </Avatar>
+            </TooltipTrigger>
+            <TooltipContent className="text-xs">{user.name}</TooltipContent>
+          </Tooltip>
+        ))}
+
+        {userRoles.length > 3 && (
+          <Avatar className="w-8 h-8 -ml-4 border-background border-2">
+            <AvatarFallback className="text-xs">+3</AvatarFallback>
+          </Avatar>
+        )}
+      </div>
+    </>
+  );
+};
 
 const RolesList = () => {
   const [openDialog, setOpenDialog] = useState(false);
@@ -82,36 +117,12 @@ const RolesList = () => {
       <ul className="flex flex-wrap gap-2 ">
         {roles.map((role) => (
           <Card key={role.id} className="w-full flex-[1_1_350px] min-h-[12rem]">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardDescription>6 usuarios</CardDescription>
-
-              <div className="flex gap-1">
-                <Avatar className="w-8 h-8 border-background  border-2 ">
-                  <AvatarFallback className="text-xs">
-                    <User2Icon size={20} />
-                  </AvatarFallback>
-                </Avatar>
-
-                <Avatar className="w-8 h-8 -ml-4 border-background  border-2">
-                  <AvatarFallback className="text-xs">
-                    <User2Icon size={20} />
-                  </AvatarFallback>
-                </Avatar>
-
-                <Avatar className="w-8 h-8 -ml-4 border-background  border-2">
-                  <AvatarFallback className="text-xs">
-                    <User2Icon size={20} />
-                  </AvatarFallback>
-                </Avatar>
-
-                <Avatar className="w-8 h-8 -ml-4 border-background border-2">
-                  <AvatarFallback className="text-xs">+3</AvatarFallback>
-                </Avatar>
-              </div>
+            <CardHeader className="flex flex-row items-center justify-between h-16">
+              <RoleUserDescription idRol={role.id ?? ""} />
             </CardHeader>
             <CardContent>
               <div className="grid w-full items-center gap-4">
-                <p>
+                <p className="flex-1 h-full">
                   {role.name}
                   <Tooltip>
                     <TooltipTrigger>
@@ -164,7 +175,7 @@ const RolesList = () => {
               <div className="flex flex-row justify-between items-center  w-full ">
                 <div>
                   <img
-                    src="https://demos.pixinvent.com/vuexy-nuxtjs-admin-template/demo-1/_nuxt/girl-using-mobile.CKXBkoEQ.png"
+                    src="/SANDBOX/upds-app/img/user-guard.png"
                     alt=""
                     className="absolute bottom-0 left-9 h-40"
                   />

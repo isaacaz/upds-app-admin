@@ -40,20 +40,20 @@ const App = () => {
               pt: {
                 datatable: {
                   header: {
-                    className: "bg-background dark:border-none",
+                    className: "bg-background dark:border-none text-foreground",
                   },
                   root: {
-                    className: "!text-white bg-green",
+                    className: "!text-white bg-green text-foreground",
                   },
                   table: {
                     className: "bg-background text-foreground", // IMPORNTATE
                   },
                   thead: {
-                    className: "bg-background",
+                    className: "bg-background text-foreground",
                   },
                   row: {
                     root: {
-                      className: "bg-inherit rowwwww",
+                      className: "bg-inherit text-foreground",
                     },
                   },
                   column: {
@@ -99,20 +99,42 @@ const App = () => {
                 },
                 inputtextarea: {
                   root: {
-                    className: "bg-background",
+                    className: "bg-background text-foreground",
                   },
                 },
                 inputtext: {
                   root: {
-                    className: "bg-background",
+                    className: "bg-background text-foreground",
                   },
                 },
                 dropdown: {
                   root: {
-                    className: "bg-background",
+                    className: "bg-background  text-foreground",
                   },
                   item: {
-                    className: "bg-background",
+                    className: "bg-background text-foreground",
+                  },
+                  input: {
+                    className: " text-foreground",
+                  },
+                },
+                multiselect: {
+                  root: {
+                    className: "bg-background  text-foreground",
+                  },
+                  header: {
+                    className: "bg-background  text-foreground",
+                  },
+                  item: {
+                    className: "bg-background text-foreground",
+                  },
+                },
+                dialog: {
+                  header: {
+                    className: "bg-background text-foreground",
+                  },
+                  content: {
+                    className: "bg-background text-foreground",
                   },
                 },
               },
@@ -122,7 +144,7 @@ const App = () => {
 
             <RouterProvider
               router={createBrowserRouter(router(status === "authenticated"), {
-                basename: "/upds-app",
+                basename: import.meta.env.BASE_URL,
               })}
             />
 

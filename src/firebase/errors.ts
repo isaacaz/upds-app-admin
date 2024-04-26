@@ -128,6 +128,7 @@ export const authError: { [key: string]: string } = {
     "El dominio de la URL de continuación no está autorizado. Añádelo a la lista blanca en Firebase console.",
   "auth/user-not-found":
     "No se encontró ningún usuario con la información proporcionada.",
+  "auth/wrong-password": "Usuario o contraseña incorrectos",
   "": "Hubo un error. Contacta con soporte",
 };
 

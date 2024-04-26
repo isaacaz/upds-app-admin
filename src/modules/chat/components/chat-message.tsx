@@ -40,7 +40,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, selectedUser }) => {
         {!message.isSent && (
           <Avatar className="flex justify-center items-center">
             <AvatarImage
-              src={"/upds-app/img/default-upds.png"}
+              src={"/SANDBOX/upds-app/img/default-upds.png"}
               alt={"UPDS"}
               width={6}
               height={6}

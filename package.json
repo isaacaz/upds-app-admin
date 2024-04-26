@@ -6,7 +6,9 @@
   "scripts": {
     "start": "vite --open",
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build:production": "tsc && vite build",
+    "build:preview": "tsc && vite build --base=/PREVIEW/upds-app --mode preview",
+    "build:sandbox": "tsc && vite build --base=/SANDBOX/upds-app --mode test",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"
   },
@@ -37,6 +39,7 @@
     "@radix-ui/react-switch": "^1.0.3",
     "@radix-ui/react-tabs": "^1.0.4",
     "@radix-ui/react-tooltip": "^1.0.7",
+    "@reactuses/core": "^5.0.11",
     "@tanstack/query-sync-storage-persister": "^5.29.0",
     "@tanstack/react-query": "^5.12.2",
     "@tanstack/react-query-devtools": "^5.13.3",
@@ -60,6 +63,8 @@
     "react-hook-form": "^7.48.2",
     "react-hot-toast": "^2.4.1",
     "react-icons": "^4.12.0",
+    "react-infinite-scroll-component": "^6.1.0",
+    "react-intersection-observer": "^9.8.2",
     "react-magic-motion": "^1.1.2",
     "react-quill": "^2.0.0",
     "react-resizable-panels": "^2.0.16",

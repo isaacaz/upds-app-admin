@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     host: true,
   },
-  base: "/upds-app",
+  base: "/SANDBOX/upds-app",
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

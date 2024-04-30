@@ -16,6 +16,7 @@
   },
   "main": "lib/index.js",
   "dependencies": {
+    "@formkit/tempo": "^0.1.1",
     "@types/nodemailer": "^6.4.14",
     "firebase-admin": "^11.8.0",
     "firebase-functions": "^4.3.1",

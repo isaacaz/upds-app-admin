@@ -72,7 +72,7 @@ export function FormLoginAuth({ className, ...props }: FormLoginAuth) {
                   <div className="flex items-center justify-between">
                     <FormLabel>Contraseña</FormLabel>
                     <Link
-                      to="/forgot-password"
+                      to="/olvidaste-contrasena"
                       className="text-sm font-medium text-muted-foreground hover:opacity-75"
                     >
                       Olvidaste tu contraseña?

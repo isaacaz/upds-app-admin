@@ -1,5 +1,10 @@
 import { getDoc, doc } from "firebase/firestore";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import {
+  signInWithEmailAndPassword,
+  updatePassword,
+  sendPasswordResetEmail,
+  confirmPasswordReset,
+} from "firebase/auth";
 import permissionsService from "@/modules/permissions/services/permissions-service";
 import {
   LoginForm,
@@ -64,7 +69,7 @@ const getProfileByIdUser = async (id: string) => {
   return {
     ...user,
     profile: {
-      idRol: "123",
+      idRol: rol.id,
       rol: {
         ...rol,
       },
@@ -72,7 +77,37 @@ const getProfileByIdUser = async (id: string) => {
     can,
   } as UserAuth;
 };
-export const signOut = async () => {
+
+const resetPassword = async (email: string) => {
+  await sendPasswordResetEmail(FirebaseAuth, email);
+
+  return "Se ha enviado un correo para restablecer tu contraseña correctamente!";
+};
+
+const changePassword = async (newPassword: string) => {
+  const user = FirebaseAuth.currentUser;
+
+  if (user) {
+    await updatePassword(user, newPassword);
+  } else {
+    throw new Error("No user currently signed in.");
+  }
+};
+
+const changePasswordReset = async (newPassword: string) => {
+  const params = new URLSearchParams(window.location.search);
+  const oobCode = params.get("oobCode");
+
+  if (!oobCode) {
+    throw new Error("No oobCode provided.");
+  }
+
+  await confirmPasswordReset(FirebaseAuth, oobCode, newPassword);
+
+  return "Se ha cambiado la contraseña correctamente!";
+};
+
+const signOut = async () => {
   return await FirebaseAuth.signOut();
 };
 
@@ -80,4 +115,7 @@ export default {
   signIn,
   getProfileByIdUser,
   signOut,
+  resetPassword,
+  changePassword,
+  changePasswordReset,
 };

@@ -23,13 +23,7 @@ const getAll = async () => {
       snapshot.docs.map(async (doc) => {
         const data = doc.data() as User;
 
-        console.log("🚀 ~ getAll ~ data:", data);
-
-        const rol = await roleService.getById(data.idRol);
-        console.log("🚀 ~ getAll ~ rol:", {
-          data,
-          rol,
-        });
+        const rol = await roleService.getById(data?.idRol);
 
         return {
           ...data,

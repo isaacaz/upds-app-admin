@@ -33,6 +33,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useUsersByRole } from "@/modules/users/hooks/use-users";
+import { BASE_URL } from "@/lib/constants";
 
 const RoleUserDescription = ({ idRol }: { idRol: string }) => {
   const userRolesQuery = useUsersByRole(idRol);
@@ -175,7 +176,7 @@ const RolesList = () => {
               <div className="flex flex-row justify-between items-center  w-full ">
                 <div>
                   <img
-                    src="/SANDBOX/upds-app/img/user-guard.png"
+                    src={`${BASE_URL}/img/user-guard.png`}
                     alt=""
                     className="absolute bottom-0 left-9 h-40"
                   />

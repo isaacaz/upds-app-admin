@@ -49,6 +49,12 @@ const FAQPage = lazy(() => import("../pages/faq"));
 const FAQFormPage = lazy(() => import("../pages/faq/form"));
 const NotificationsPage = lazy(() => import("../pages/notifications"));
 const LoginPage = lazy(() => import("@/modules/auth/pages/login"));
+const ForgotPasswordPage = lazy(
+  () => import("@/modules/auth/pages/forgot-password")
+);
+const ResetPasswordPage = lazy(
+  () => import("@/modules/auth/pages/reset-password")
+);
 
 const rutasProtegidas: RouteObject[] = [
   {
@@ -169,6 +175,14 @@ const rutasAuth = [
   {
     path: "/",
     element: <LoginPage />,
+  },
+  {
+    path: "/olvidaste-contrasena",
+    element: <ForgotPasswordPage />,
+  },
+  {
+    path: "/restablecer-contrasena",
+    element: <ResetPasswordPage />,
   },
   {
     path: "testing",

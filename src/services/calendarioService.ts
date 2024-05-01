@@ -1,20 +1,33 @@
-import { collection, getDocs, addDoc, updateDoc, doc, deleteDoc, getDoc } from "firebase/firestore";
+import {
+  collection,
+  getDocs,
+  addDoc,
+  updateDoc,
+  doc,
+  deleteDoc,
+  getDoc,
+} from "firebase/firestore";
 import { FirebaseDB } from "../firebase/config";
 
-const getAllEventos = async (gestion) => {
-    console.log(gestion)
-    const dataRef = collection(FirebaseDB, "CALENDARIO", gestion.gestion + "-" + gestion.tipo, "actividades");
-    const querySnapshot = await getDocs(dataRef);
-    const eventos = querySnapshot.docs.map((doc) => {
-        return {
-            ...doc.data(),
-            id: doc.id,
-        }
-    });
+const getAllEventos = async (gestion: any) => {
+  console.log(gestion);
+  const dataRef = collection(
+    FirebaseDB,
+    "CALENDARIO",
+    gestion.gestion + "-" + gestion.tipo,
+    "actividades"
+  );
+  const querySnapshot = await getDocs(dataRef);
+  const eventos = querySnapshot.docs.map((doc) => {
+    return {
+      ...doc.data(),
+      id: doc.id,
+    };
+  });
 
-    console.log(eventos)
+  console.log(eventos);
 
-    return eventos;
+  return eventos;
 };
 
 /* const getAllEventos = async (gestion, pageSize, startAfterDoc) => {
@@ -43,47 +56,62 @@ const getAllEventos = async (gestion) => {
     };
 }; */
 
-const getEvento = async (gestion, id) => {
-    const docRef = doc(FirebaseDB, "CALENDARIO", gestion, "actividades", id + "");
-    const docSnap = await getDoc(docRef);
-    const evento = { ...docSnap.data(), id: docSnap.id }
-    return evento;
-}
+const getEvento = async (gestion: any, id: any) => {
+  const docRef = doc(FirebaseDB, "CALENDARIO", gestion, "actividades", id + "");
+  const docSnap = await getDoc(docRef);
+  const evento = { ...docSnap.data(), id: docSnap.id };
+  return evento;
+};
 
-const insertEvento = async (docum, evento) => {
-    console.log({ docum, evento })
-    try {
-        await addDoc(collection(FirebaseDB, "CALENDARIO", docum, "actividades"), evento);
-    } catch (error) {
-        console.error("Error al insertar evento", error);
-        throw new Error("No se pudo insertar el evento");
-    }
-}
+const insertEvento = async (docum: any, evento: any) => {
+  console.log({ docum, evento });
+  try {
+    await addDoc(
+      collection(FirebaseDB, "CALENDARIO", docum, "actividades"),
+      evento
+    );
+  } catch (error: any) {
+    console.error("Error al insertar evento", error);
+    throw new Error("No se pudo insertar el evento");
+  }
+};
 
-const deleteEvento = async (gestion, id) => {
-    try {
-        const docRef = doc(FirebaseDB, "CALENDARIO", gestion, "actividades", id + "");
-        await deleteDoc(docRef);
-    } catch (error) {
-        console.error("Error al eliminar evento:", error);
-        throw new Error("No se pudo eliminar el evento");
-    }
-}
+const deleteEvento = async (gestion: any, id: any) => {
+  try {
+    const docRef = doc(
+      FirebaseDB,
+      "CALENDARIO",
+      gestion,
+      "actividades",
+      id + ""
+    );
+    await deleteDoc(docRef);
+  } catch (error: any) {
+    console.error("Error al eliminar evento:", error);
+    throw new Error("No se pudo eliminar el evento");
+  }
+};
 
-const updateEvento = async (gestion, evento) => {
-    try {
-        const docRef = doc(FirebaseDB, "CALENDARIO", gestion, "actividades", evento.idEvento + "");
-        await updateDoc(docRef, evento);
-    } catch (error) {
-        console.error("Error al actualizar evento", error);
-        throw new Error("No se pudo actualizar el evento");
-    }
-}
+const updateEvento = async (gestion: any, evento: any) => {
+  try {
+    const docRef = doc(
+      FirebaseDB,
+      "CALENDARIO",
+      gestion,
+      "actividades",
+      evento.idEvento + ""
+    );
+    await updateDoc(docRef, evento);
+  } catch (error: any) {
+    console.error("Error al actualizar evento", error);
+    throw new Error("No se pudo actualizar el evento");
+  }
+};
 
 export default {
-    getAllEventos,
-    getEvento,
-    insertEvento,
-    updateEvento,
-    deleteEvento
-}
+  getAllEventos,
+  getEvento,
+  insertEvento,
+  updateEvento,
+  deleteEvento,
+};

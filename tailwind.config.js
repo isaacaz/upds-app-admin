@@ -26,6 +26,17 @@ module.exports = {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          '50': '#f0f6fe',
+          '100': '#ddeafc',
+          '200': '#c2dbfb',
+          '300': '#98c5f8',
+          '400': '#67a6f3',
+          '500': '#4384ee',
+          '600': '#2e66e2',
+          '700': '#2552d0',
+          '800': '#2443a9',
+          '900': '#223b82',
+          '950': '#1a2651',
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",

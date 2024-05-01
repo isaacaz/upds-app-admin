@@ -3,20 +3,33 @@ import { Link } from "react-router-dom";
 import { useActiveLink } from "../../hooks/use-active-link";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { LinkItem, links } from "./links";
+import { Can } from "@/modules/ability/can";
 
-type NavLinkProps = {
-  to: string;
-  icon: any;
-  title: React.ReactNode;
-  label: React.ReactNode;
-};
+type NavLinkProps = LinkItem;
 
 const NavLink: React.FC<NavLinkProps> = (props) => {
+  const { can, development = false } = props;
+
+  if (development && !import.meta.env.DEV) return null;
+
+  if (can)
+    return (
+      <Can I={can.action} a={can.module}>
+        <NavLinkItem {...props} />
+      </Can>
+    );
+
+  return <NavLinkItem {...props} />;
+};
+
+const NavLinkItem: React.FC<NavLinkProps> = (props) => {
   const { to, icon: Icon, title, label } = props;
 
   const { checkActiveLink } = useActiveLink();
 
   const isActiveLink = checkActiveLink(to);
+
   return (
     <Link
       to={to}

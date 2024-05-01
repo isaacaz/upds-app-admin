@@ -25,10 +25,6 @@ export const ChatActivity = () => {
   };
 
   const years = useMemo(() => generateYears(), []);
-  console.log("🚀 ~ ChatActivity ~ selectedYear:", {
-    selectedYear,
-    xd: new Date(+selectedYear, 0, 1),
-  });
 
   return (
     <>

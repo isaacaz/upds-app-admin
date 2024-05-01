@@ -2,6 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ChatUserType, MessageType } from "../data/schema";
 import { cn } from "@/lib/utils";
 import { Image } from "primereact/image";
+import { BASE_URL } from "@/lib/constants";
 
 type ChatMessageProps = {
   message: MessageType;
@@ -40,7 +41,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, selectedUser }) => {
         {!message.isSent && (
           <Avatar className="flex justify-center items-center">
             <AvatarImage
-              src={"/upds-app/img/default-upds.png"}
+              src={`${BASE_URL}/img/default-upds.png`}
               alt={"UPDS"}
               width={6}
               height={6}

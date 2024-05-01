@@ -171,7 +171,7 @@ const getTotalAnnouncements = async () => {
     const snapshot = await getCountFromServer(q);
 
     return snapshot.data().count;
-  } catch (error) {
+  } catch (error: any) {
     console.log("🚀 ~ getTotalFaqs ~ error:", error);
     throw new Error(error);
   }

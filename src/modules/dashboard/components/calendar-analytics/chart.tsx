@@ -21,6 +21,7 @@ export const CalendarAnalyticsChart: React.FC<Props> = ({ date }) => {
   const calendarAnalyticsQuery = useCalendarAnalytics(date);
 
   const data = calendarAnalyticsQuery.data;
+  console.log("🚀 ~ data:", data);
 
   return (
     <ResponsiveContainer width="100%" height={350}>

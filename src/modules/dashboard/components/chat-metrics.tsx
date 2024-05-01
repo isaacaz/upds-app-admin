@@ -53,7 +53,7 @@ const PendingChats = () => {
 const ResponseTimeAvg = () => {
   const chatsQuery = useChatsResponseTimeAvg();
 
-  const formatTiempoPromedio = (tiempoPromedio) => {
+  const formatTiempoPromedio = (tiempoPromedio: number) => {
     if (tiempoPromedio < 1000) {
       return tiempoPromedio + " milisegundos";
     } else if (tiempoPromedio < 60000) {

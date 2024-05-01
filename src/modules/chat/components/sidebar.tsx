@@ -9,23 +9,17 @@ import {
   TooltipProvider,
 } from "@/components/ui/tooltip";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-/*  */
-
 import { Link, useParams } from "react-router-dom";
-import {
-  format,
-  isToday,
-  differenceInDays,
-  formatDistanceToNow,
-} from "date-fns";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useChat } from "@/hooks/useChat";
-import { ChatUserType } from "../data/schema";
 import { useChatStore } from "../store/use-chat-store";
 import { Badge } from "@/components/ui/badge";
 import { IoAlertSharp } from "react-icons/io5";
-import es from "date-fns/locale/es";
 import { formatDifferenceDate } from "@/modules/shared/utils/formatDifferenceDate";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { useInView } from "react-intersection-observer";
+import InfiniteScroll from "react-infinite-scroll-component";
+
 interface SidebarProps {
   isCollapsed: boolean;
   onClick?: () => void;
@@ -42,7 +36,19 @@ export function Sidebar({ isCollapsed, isMobile }: SidebarProps) {
     limit,
   });
 
-  const moreChats = () => [setLimit((prev) => prev + 3)];
+  const { ref, inView } = useInView({
+    threshold: 0.5,
+  });
+
+  useEffect(() => {
+    console.log("🚀 ~ useEffect ~ inView:", {
+      inView,
+      limit,
+    });
+    if (inView) {
+      setLimit((prev) => prev + 3);
+    }
+  }, [inView, limit]);
 
   return (
     <div
@@ -80,86 +86,94 @@ export function Sidebar({ isCollapsed, isMobile }: SidebarProps) {
         </div>
       )}
 
-      <nav className="grid gap-1 group-[[data-collapsed=true]]:justify-center group-[[data-collapsed=true]]:px-2">
-        {data.map((chat, index) =>
-          isCollapsed ? (
-            <TooltipProvider key={index}>
-              <Tooltip key={index} delayDuration={0}>
-                <TooltipTrigger asChild>
-                  <Link
-                    to={`/chat/${chat.id}`}
-                    className={cn(
-                      buttonVariants({ variant: "ghost", size: "icon" }),
-                      "h-11 w-11 md:h-16 md:w-16",
+      <ScrollArea>
+        <nav className="grid gap-1 group-[[data-collapsed=true]]:justify-center group-[[data-collapsed=true]]:px-2 pr-2">
+          {data.map((chat, index) => {
+            const lastElement = index === limit - 1;
 
-                      "dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-white relative",
-                      !chat.isRead && "bg-muted/60 dark:bg-muted/60"
-                    )}
-                    onClick={() => changeSelectedUser(chat)}
-                  >
-                    <Avatar className="flex justify-center items-center">
-                      <AvatarFallback>{chat.uname[0]}</AvatarFallback>
-                    </Avatar>
+            if (isCollapsed)
+              return (
+                <TooltipProvider key={index}>
+                  <Tooltip key={index} delayDuration={0}>
+                    <TooltipTrigger asChild>
+                      <Link
+                        ref={lastElement ? ref : null}
+                        to={`/chat/${chat.id}`}
+                        className={cn(
+                          buttonVariants({ variant: "ghost", size: "icon" }),
+                          "h-11 w-11 md:h-16 md:w-16",
 
-                    {!chat.isRead && (
-                      <div className="absolute top-0 right-0 text-xs">
-                        <Badge className=" w-5 h-5 rounded-full flex justify-center items-center  text-xs p-0">
-                          <IoAlertSharp />
-                        </Badge>
-                      </div>
-                    )}
+                          "dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-white relative",
+                          !chat.isRead && "bg-muted/60 dark:bg-muted/60"
+                        )}
+                        onClick={() => changeSelectedUser(chat)}
+                      >
+                        <Avatar className="flex justify-center items-center">
+                          <AvatarFallback>{chat.uname[0]}</AvatarFallback>
+                        </Avatar>
 
-                    <span className="sr-only">{chat.uname}</span>
-                  </Link>
-                </TooltipTrigger>
+                        {!chat.isRead && (
+                          <div className="absolute top-0 right-0 text-xs">
+                            <Badge className=" w-5 h-5 rounded-full flex justify-center items-center  text-xs p-0">
+                              <IoAlertSharp />
+                            </Badge>
+                          </div>
+                        )}
 
-                <TooltipContent
-                  side="right"
-                  className="flex items-center gap-4"
+                        <span className="sr-only">{chat.uname}</span>
+                      </Link>
+                    </TooltipTrigger>
+
+                    <TooltipContent
+                      side="right"
+                      className="flex items-center gap-4"
+                    >
+                      {chat.uname}
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              );
+            else
+              return (
+                <Link
+                  ref={lastElement ? ref : null}
+                  key={index}
+                  to={`/chat/${chat.id}`}
+                  className={cn(
+                    buttonVariants({ variant: "ghost", size: "xl" }),
+                    " dark:text-white dark:hover:bg-muted dark:hover:text-white shrink px-2",
+                    "justify-start gap-2",
+                    !chat.isRead && "bg-muted/60 dark:bg-muted/60"
+                  )}
+                  onClick={() => changeSelectedUser(chat)}
                 >
-                  {chat.uname}
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-          ) : (
-            <Link
-              key={index}
-              to={`/chat/${chat.id}`}
-              className={cn(
-                buttonVariants({ variant: "ghost", size: "xl" }),
+                  <Avatar className="flex justify-center items-center">
+                    <AvatarFallback>{chat.uname[0]}</AvatarFallback>
+                  </Avatar>
 
-                " dark:text-white dark:hover:bg-muted dark:hover:text-white shrink px-2",
-                "justify-start gap-2",
-                !chat.isRead && "bg-muted/60 dark:bg-muted/60"
-              )}
-              onClick={() => changeSelectedUser(chat)}
-            >
-              <Avatar className="flex justify-center items-center">
-                <AvatarFallback>{chat.uname[0]}</AvatarFallback>
-              </Avatar>
+                  <div className="flex flex-col max-w-[30%]">
+                    <span className="truncate max-w-[100%]">{chat.uname}</span>
+                    <span className="text-zinc-300 text-xs ">
+                      Nuevo mensaje
+                    </span>
+                  </div>
 
-              <div className="flex flex-col max-w-[80%]">
-                <span className="truncate ">{chat.uname}</span>
-                <span className="text-zinc-300 text-xs truncate ">
-                  Nuevo mensaje
-                </span>
-              </div>
+                  <div className=" flex flex-col items-center gap-1 ml-auto ">
+                    {!chat.isRead && (
+                      <Badge className=" w-4 h-4 rounded-full flex justify-center items-center  text-xs p-0">
+                        <IoAlertSharp />
+                      </Badge>
+                    )}
 
-              <div className="ml-auto flex flex-col items-center gap-1">
-                {!chat.isRead && (
-                  <Badge className=" w-4 h-4 rounded-full flex justify-center items-center  text-xs p-0">
-                    <IoAlertSharp />
-                  </Badge>
-                )}
-
-                <p className="text-xs ">
-                  {formatDifferenceDate(chat.latestMessage)}
-                </p>
-              </div>
-            </Link>
-          )
-        )}
-      </nav>
+                    <p className="text-xs ">
+                      {formatDifferenceDate(chat.latestMessage)}
+                    </p>
+                  </div>
+                </Link>
+              );
+          })}
+        </nav>
+      </ScrollArea>
     </div>
   );
 }

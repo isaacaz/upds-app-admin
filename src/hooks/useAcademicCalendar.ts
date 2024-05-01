@@ -54,16 +54,16 @@ export const useAcademicCalendar = ({
     mutationFn: async (data: IAcademicCalendar) => {
       try {
         return await toast.promise(academicCalendarService.insertData(data), {
-          loading: "Creando reserva....",
+          loading: "Creando evento....",
           error: (e: any) =>
             //  firebaseError[e.message] ||
-            e.message || "Hubo un error al crear la reserva",
-          success: "Reserva creada con éxito",
+            e.message || "Hubo un error al crear la evento",
+          success: "Evento creada con éxito",
         });
       } catch (e: any) {
         throw new Error(
           //firebaseError[e.message] ||
-          e.message || "Hubo un error al crear la reserva"
+          e.message || "Hubo un error al crear la evento"
         );
       }
     },

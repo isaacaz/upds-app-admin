@@ -1,26 +1,33 @@
 import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
 import { EventCalendar } from "../types/event-calendar";
-import { addDay, diffDays, dayStart } from "@formkit/tempo";
+import { addDay, diffDays, dayStart, dayEnd, sameDay } from "@formkit/tempo";
 import { MessagingPayload } from "../types/firebase";
 // Notificate events with cloud messageing
 const EVENTS_FIREBASE_PATH = "ACADEMIC_CALENDAR";
 
-export const notificateEventsEverySecond = functions.firestore //.onRun(async () => { // .timeZone("America/La_Paz") // .schedule("every 1 seconds") //.pubsub
-  .document("TEST/{id}")
-  .onCreate(async () => {
+const NOTIFICATION_TOKEN = "upds-app";
+
+export const notificateEvents = functions.pubsub
+  .schedule("every day 08:00")
+  .timeZone("America/La_Paz")
+  .onRun(async () => {
+    //  .document("TEST/{id}")
+    //.onCreate(async () => {
     const db = admin.firestore();
 
     const nowDay = new Date();
     nowDay.setHours(nowDay.getHours() - 4); // -4 hours to avoid timezone problems
-    console.log("🚀 ~ .onCreate ~ noewDay:", nowDay);
+
+    const day = dayStart(nowDay);
+    console.log("🚀 ~ .onCreate ~ noewDay:", nowDay, "DAY", day);
 
     const eventsRef = db
       .collection(EVENTS_FIREBASE_PATH)
       .where("state", "==", true)
-      .where("start", ">", nowDay)
+      .where("start", ">=", day)
       // start  of week
-      .where("start", "<=", addDay(nowDay, 4));
+      .where("start", "<=", dayEnd(addDay(day, 2)));
 
     const snapshot = await eventsRef.get();
 
@@ -41,7 +48,7 @@ export const notificateEventsEverySecond = functions.firestore //.onRun(async ()
     );
 
     if (paymentLimitDateEvent) {
-      const daysDifference = diffDays(paymentLimitDateEvent.start, nowDay);
+      const daysDifference = diffDays(paymentLimitDateEvent.start, day);
       console.log(
         "🚀 ~ .onCreate ~ DIAS FALTANTES PARA FECHA LIMITE DE PAGO:",
         daysDifference
@@ -50,20 +57,12 @@ export const notificateEventsEverySecond = functions.firestore //.onRun(async ()
       let title = "";
       let body = "";
 
-      if (daysDifference >= 3) {
-        title = "Recordatorio de Pago";
-        body =
-          "Recuerda realizar el pago antes de la fecha límite. Evita filas y paga con anticipación. 😎";
-      } else if (daysDifference === 2) {
-        title = "¡Últimos 2 días para Pagar!";
-        body =
-          "No te olvides de realizar el pago pronto. Evita multas o recargos. 🤠";
-      } else if (daysDifference === 1) {
+      if (daysDifference === 1) {
         title = "¡Mañana es la Fecha Límite!";
         body =
-          "Asegúrate de realizar el pago antes de que termine el día. Evita largas filas, multas o recargos. 🤓";
+          "Recuerda realizar el pago antes de la fecha límite. Evita largas filas, multas o recargos. 😎";
       } else if (daysDifference <= 0) {
-        title = "¡Hoy es la Fecha Límite!";
+        title = "¡Hoy es la Fecha Límite de Pago!";
         body =
           "No olvides realizar el pago hoy mismo. Paga con cualquier método de pago disponible ya mismo 😱.";
       }
@@ -73,46 +72,142 @@ export const notificateEventsEverySecond = functions.firestore //.onRun(async ()
           title,
           body,
         },
+        data: {
+          to: "/services",
+          //! REMOVER
+          //      externalLink: "https://www.upds.edu.bo/",
+        },
       };
 
       events = events.filter((e) => e.id !== paymentLimitDateEvent.id);
 
-      admin.messaging().sendToTopic("upds-app", payload);
+      db.collection("NOTIFICATIONS").add({
+        title,
+        body,
+        date: new Date(),
+        to: "/services",
+      });
+
+      admin.messaging().sendToTopic(NOTIFICATION_TOKEN, payload);
     }
 
-    /*   const now = new Date(); */
-    /* const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const tomorrow = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate() + 1
-    ); */
-    /* 
-    const todayEvents = events.filter((event) => {
-      return event.start >= today && event.start < tomorrow;
-    }); */
+    const moduleStart = events.find((e) => e.title === "Inicio de Módulo");
 
-    /*     const tokens: string[] = [];
-    const usersRef = collection("users");
-    const usersSnapshot = await usersRef.get();
-    usersSnapshot.forEach((doc) => {
-      const data = doc.data();
-      if (data.token) {
-        tokens.push(data.token);
+    if (moduleStart) {
+      const daysDifference = diffDays(moduleStart.start, day);
+      let sendNotification = false;
+      console.log(
+        "🚀 ~ .onCreate ~ DIAS FALTANTES PARA INICIO DE MODULO",
+        daysDifference
+      );
+
+      let title = "";
+      let body = "";
+
+      if (daysDifference === 1) {
+        title = "¡Mañana inicia el Módulo!";
+        body =
+          "Si aún no programaste todas tu materia, ¡hazlo ahora mismo y no dejes lo mas importante para el último momento! 📚";
+        sendNotification = true;
+      } else if (daysDifference <= 0) {
+        title = "¡Hoy inicia el Módulo!";
+        body =
+          "¿Aún no has programado todas tus materias? No pierdas tiempo y hazlo ahora mismo para empezar con un inicio exitoso. 📝";
+        sendNotification = true;
       }
-    }); */
 
-    /*  const payload: admin.messaging.MessagingPayload = {
-      notification: {
-        title: "Eventos de hoje",
-        body: Você tem ${todayEvents.length} eventos hoje!,
-      },
-    }; */
+      events = events.filter((e) => e.id !== moduleStart.id);
 
-    /*     const options: admin.messaging.MessagingOptions = {
-      priority: "high",
-      timeToLive: 60 * 60 * 24,
-    }; */
+      if (sendNotification) {
+        const payload: MessagingPayload = {
+          notification: {
+            title,
+            body,
+          },
+        };
 
-    /*     await admin.messaging().sendToTopic("upds-app", payload); */
+        db.collection("NOTIFICATIONS").add({
+          title,
+          body,
+          date: new Date(),
+        });
+
+        admin.messaging().sendToTopic(NOTIFICATION_TOKEN, payload);
+      }
+    }
+
+    const moduleEnd = events.find((e) => e.title === "Conclusión del Módulo");
+
+    if (moduleEnd) {
+      const daysDifference = diffDays(moduleEnd.start, day);
+      let sendNotification = false;
+      console.log(
+        "🚀 ~ .onCreate ~ DIAS FALTANTES PARA FIN DE MODULO",
+        daysDifference
+      );
+
+      let title = "";
+      let body = "";
+
+      if (daysDifference <= 0) {
+        title = "¡Feliz fin de Módulo!";
+        body =
+          "Felicidades por completar este importante paso en tu camino educativo. Sigue adelante con valentía y confianza en ti mismo. 💙🤍";
+
+        sendNotification = true;
+      }
+
+      events = events.filter((e) => e.id !== moduleEnd.id);
+
+      if (sendNotification) {
+        const payload: MessagingPayload = {
+          notification: {
+            title,
+            body,
+          },
+        };
+
+        db.collection("NOTIFICATIONS").add({
+          title,
+          body,
+          date: new Date(),
+        });
+
+        admin.messaging().sendToTopic(NOTIFICATION_TOKEN, payload);
+      }
+    }
+
+    events = events.filter((e) => sameDay(e.start, day));
+
+    if (events.length > 0) {
+      const title = "¡Recordatorio de nuestro Calendario!";
+      let body =
+        "Tienes los siguientes eventos/actividades planificados para el dia de hoy:\n";
+
+      // Construir la lista de eventos pendientes
+      events.forEach((event) => {
+        body += `📅 ${event.title}\n`;
+      });
+
+      const to = "/academic-calendar";
+
+      const payload: MessagingPayload = {
+        notification: {
+          title,
+          body,
+        },
+        data: {
+          to,
+        },
+      };
+
+      db.collection("NOTIFICATIONS").add({
+        title,
+        body,
+        date: new Date(),
+        to,
+      });
+
+      admin.messaging().sendToTopic(NOTIFICATION_TOKEN, payload);
+    }
   });

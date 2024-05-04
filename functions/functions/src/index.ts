@@ -10,7 +10,7 @@ import { User } from "./types/user"; */
 // https://firebase.google.com/docs/functions/typescript
 import * as admin from "firebase-admin";
 import { createUser } from "./modules/create-user";
-import { notificateEventsEverySecond } from "./modules/notification-events";
+import { notificateEvents } from "./modules/notification-events";
 
 // export const helloWorld = onRequest((request, response) => {
 //   logger.info("Hello logs!", {structuredData: true});
@@ -18,6 +18,6 @@ import { notificateEventsEverySecond } from "./modules/notification-events";
 // });
 admin.initializeApp();
 
-export const notificationEventsFn = notificateEventsEverySecond;
+export const notificationEventsEveryDayFn = notificateEvents;
 
 export const createUserFn = createUser;

@@ -1333,7 +1333,7 @@
 
   .p-float-label>label {
     left: 0.75rem;
-    color: #71717A;
+    color: hsl(var(--foreground));
     transition-duration: 0.2s;
   }
 

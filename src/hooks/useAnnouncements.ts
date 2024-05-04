@@ -184,9 +184,8 @@ export const useAnnouncements = (props: HookProps) => {
       };
 
       return toast.promise(creacion(), {
-        loading: "Actualizando reserva....",
-        error: (e: any) =>
-          e.message || "Hubo un error al actualizar la reserva",
+        loading: "Actualizando evento....",
+        error: (e: any) => e.message || "Hubo un error al actualizar la evento",
         success: "Anuncio actualizada con éxito",
       });
     },

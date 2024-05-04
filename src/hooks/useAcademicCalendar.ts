@@ -80,9 +80,8 @@ export const useAcademicCalendar = ({
   const academicCalendarUpdateMutation = useMutation({
     mutationFn: (data: Partial<IAcademicCalendar>) => {
       return toast.promise(academicCalendarService.updateData(data), {
-        loading: "Actualizando reserva....",
-        error: (e: any) =>
-          e.message || "Hubo un error al actualizar la reserva",
+        loading: "Actualizando evento....",
+        error: (e: any) => e.message || "Hubo un error al actualizar la evento",
         success: "Evento actualizada con éxito",
       });
     },
@@ -100,9 +99,9 @@ export const useAcademicCalendar = ({
   const academicCalendarDeleteMutation = useMutation({
     mutationFn: (id: string) => {
       return toast.promise(academicCalendarService.deleteData(id), {
-        loading: "Eliminando reserva....",
-        error: "Hubo un error al eliminar la reserva",
-        success: "Reserva eliminada con éxito",
+        loading: "Eliminando evento....",
+        error: "Hubo un error al eliminar la evento",
+        success: "Evento eliminada con éxito",
       });
     },
     onSuccess: () => {

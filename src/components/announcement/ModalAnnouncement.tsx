@@ -97,6 +97,8 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
     reset,
     control,
     watch,
+    getValues,
+    setValue,
     formState: { errors },
   } = useForm<IAnnouncement>({
     mode: "onChange",
@@ -195,6 +197,13 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
       reset(announcementQuery.data);
     }
   }, [announcementQuery.data]);
+
+  useEffect(() => {
+    const date = getValues("date");
+    if (date) {
+      setValue("dateLimit", addDays(date, 4));
+    }
+  }, [watch("superpriority"), watch("date")]);
 
   const renderForm = () => {
     if (announcementQuery.isLoading)
@@ -512,12 +521,13 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
             {watch("priority") && (
               <div>
                 <div className="flex gap-2 items-center">
-                  <label htmlFor="prioridad">Super Prioridad</label>
+                  <label htmlFor="prioridad">
+                    Mostrar en Ventana Emergente
+                  </label>
                   <Button
                     type="button"
                     icon={<BiHelpCircle size={20} />}
-                    tooltip={`Cuando se selecciona la opción "Super Prioridad," este
-                  comunicado se destacará en la aplicación móvil al aparecer en
+                    tooltip={`Este comunicado se destacará en la aplicación móvil al aparecer en
                   una ventana emergente al ingresar a la aplicación. Ten en cuenta
                   que solo se mostrarán como máximo tres noticias con "Super
                   Prioridad" en la ventana emergente.`}
@@ -546,6 +556,56 @@ const ModalAnnouncement = ({ id, hideDialog }: Props) => {
                     )}
                   />
                 </div>
+              </div>
+            )}
+          </div>
+
+          <div className="flex justify-between">
+            <div className=""></div>
+
+            {watch("superpriority") && (
+              <div className="flex ">
+                <Controller
+                  name="dateLimit"
+                  control={control}
+                  rules={{ required: "La fecha de inicio es requerida" }}
+                  render={({ field, fieldState: { error } }) => (
+                    <>
+                      <div>
+                        <label>
+                          Fecha Limite{" "}
+                          <Button
+                            type="button"
+                            icon={<BiHelpCircle size={20} />}
+                            tooltip={`Este comunicado se mostrara una ventana emergente al ingresar a la aplicación
+                    hasta la fecha indicada.`}
+                            tooltipOptions={{
+                              position: "top",
+                            }}
+                            rounded
+                            text
+                            className="p-0 h-fit w-fit"
+                          />
+                        </label>
+
+                        <Calendar
+                          {...field}
+                          onChange={(e) => e.value && field.onChange(e.value)}
+                          showTime
+                          hourFormat="24"
+                          dateFormat="dd/mm/yy"
+                          minDate={watch("date")}
+                          hideOnDateTimeSelect
+                          className={classNames({ "p-invalid": error })}
+                        />
+                      </div>
+
+                      {error && (
+                        <small className="text-red-500">{error.message}</small>
+                      )}
+                    </>
+                  )}
+                />
               </div>
             )}
           </div>

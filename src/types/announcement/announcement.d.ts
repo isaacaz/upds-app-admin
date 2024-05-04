@@ -1,21 +1,20 @@
-import { IArea } from "../common-area/common-area";
 import { TUploadFile } from "../storage/storage";
-import { IUserAccount } from "../user";
 
 export interface IAnnouncement {
-    id?: string;
-    title: string;
-    description: string;
-    category: string;
-    date: Date;
-    like: number;
-    priority: boolean;
-    superpriority: boolean;
-    moreInfoUrl: string;
-    image: TUploadFile
-    images: TUploadFile[];
-    filename: string;
-    state: boolean;
+  id?: string;
+  title: string;
+  description: string;
+  category: string;
+  date: Date;
+  dateLimit: Date;
+  like: number;
+  priority: boolean;
+  superpriority: boolean;
+  moreInfoUrl: string;
+  image: TUploadFile;
+  images: TUploadFile[];
+  filename: string;
+  state: boolean;
 }
 
 /* 

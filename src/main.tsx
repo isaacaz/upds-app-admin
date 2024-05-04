@@ -1,8 +1,8 @@
-import "./global.css";
-import "./styles/main.css";
 import "react-quill/dist/quill.core.css";
 import "react-quill/dist/quill.bubble.css";
 import "react-quill/dist/quill.snow.css";
+import "./global.css";
+import "./styles/main.css";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.tsx";

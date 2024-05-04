@@ -6,6 +6,8 @@ import permissionsService from "../../../modules/permissions/services/permission
 import { permissionsMock } from "../../../../test-data/permissions-mock";
 import { rolesMock } from "../../../../test-data/roles-mock";
 import roleService from "@/modules/roles/services/role-service";
+import { addDoc, collection } from "firebase/firestore";
+import { FirebaseDB } from "@/firebase";
 
 const TestingPage = () => {
   /*   const ability = useAbility(); */
@@ -24,6 +26,15 @@ const TestingPage = () => {
 
   return (
     <div>
+      <Button
+        onClick={async () => {
+          await addDoc(collection(FirebaseDB, "TEST"), {
+            xd: Math.random(),
+          });
+        }}
+      >
+        ENVIAR NOTIFICAIONES
+      </Button>
       {/*       <pre>{JSON.stringify(ability, null, 1)}</pre>
        */}
       {/*       CANTIDAD {permissionsMock.length}

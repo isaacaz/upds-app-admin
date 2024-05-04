@@ -5,7 +5,7 @@ type SendNotificationProps = {
   to?: string;
 };
 
-const DEFAULT_TOPIC_NOTIFICATIONS = "upds-app";
+const DEFAULT_TOPIC_NOTIFICATIONS = "upds-test";
 
 const sendNotification = async ({
   title,

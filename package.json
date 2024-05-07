@@ -7,13 +7,16 @@
     "start": "vite --open",
     "dev": "vite",
     "dev:sandbox": "vite --base=/SANDBOX/upds-app --mode test",
-    "build:production": "tsc && vite build",
+    "dev:prerelease": "vite --base=/PRERELEASE/upds-app --mode preview",
+    "dev:production": "vite --base=/upds-app --mode production",
+    "build:production": "tsc && vite build --base=/upds-app --mode production",
     "build:prerelease": "tsc && vite build --base=/PRERELEASE/upds-app --mode preview",
     "build:sandbox": "tsc && vite build --base=/SANDBOX/upds-app --mode test",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "preview:sandbox": "vite preview --base=/SANDBOX/upds-app --outDir=./dist/test --mode test",
-    "preview:prerelease": "vite preview --base=/PRERELEASE/upds-app --mode preview"
+    "preview:prerelease": "vite preview --base=/PRERELEASE/upds-app --mode preview",
+    "preview:production": "vite preview --base=/upds-app --mode production"
   },
   "dependencies": {
     "@casl/ability": "^6.7.1",

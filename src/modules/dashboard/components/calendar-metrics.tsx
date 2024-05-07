@@ -21,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useState } from "react";
+import { HTMLProps, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -168,7 +168,11 @@ const EventList: React.FC<EventListProps> = ({ start, end }) => {
 
 type RangeEvent = "Day" | "Month" | "Week";
 
-const EventsOfRange = () => {
+type EventsOfRangeProps = HTMLProps<HTMLDivElement>;
+
+const EventsOfRange: React.FC<EventsOfRangeProps> = (props) => {
+  const { className, ...rest } = props;
+
   const [selectedRange, setSelectedRange] = useState<RangeEvent>("Week");
 
   const ranges = {
@@ -187,7 +191,7 @@ const EventsOfRange = () => {
   };
 
   return (
-    <Card className="lg:col-span-3 w-full">
+    <Card className={cn(["w-full", className])}>
       <CardHeader className="flex flex-row justify-between items-center">
         <CardTitle>Proximos Eventos</CardTitle>
 

@@ -11,6 +11,8 @@ import {
   startAt,
   endAt,
   limit,
+  where,
+  getCountFromServer,
 } from "firebase/firestore";
 
 import { FirebaseDB } from "../firebase";
@@ -21,11 +23,11 @@ type GetAllDataQueryParams = {
   limitResults?: number;
 };
 
-const DB_NOTIFICATIONS_KEY = "NOTIFICATIONS";
+const FIREBASE_KEY = "NOTIFICATIONS";
 
 const getAllData = async ({ q, limitResults }: GetAllDataQueryParams) => {
   try {
-    const dataRef = collection(FirebaseDB, DB_NOTIFICATIONS_KEY);
+    const dataRef = collection(FirebaseDB, FIREBASE_KEY);
     const queryFilters: any[] = [];
 
     if (q) {
@@ -67,7 +69,7 @@ const getAllDataFilter = async ({
   limitResults,
 }: GetAllDataFilterParams) => {
   try {
-    const dataRef = collection(FirebaseDB, DB_NOTIFICATIONS_KEY);
+    const dataRef = collection(FirebaseDB, FIREBASE_KEY);
     const queryFilters: any[] = [];
 
     queryFilters.push(orderBy("title", "asc"));
@@ -101,7 +103,7 @@ const getAllDataFilter = async ({
 
 const getData = async (id: string) => {
   try {
-    const docRef = doc(FirebaseDB, DB_NOTIFICATIONS_KEY, id + "");
+    const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
     const docSnap = await getDoc(docRef);
 
     const data = docSnap.data() as any;
@@ -118,10 +120,7 @@ const getData = async (id: string) => {
 
 const insertData = async (data: any) => {
   try {
-    const doc = await addDoc(
-      collection(FirebaseDB, DB_NOTIFICATIONS_KEY),
-      data
-    );
+    const doc = await addDoc(collection(FirebaseDB, FIREBASE_KEY), data);
     return doc.id;
   } catch (e) {
     console.error(e);
@@ -131,7 +130,7 @@ const insertData = async (data: any) => {
 
 const deleteData = async (id: string) => {
   try {
-    const docRef = doc(FirebaseDB, DB_NOTIFICATIONS_KEY, id + "");
+    const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
     await deleteDoc(docRef);
   } catch (error: any) {
     console.error("Error deleting:", error);
@@ -143,11 +142,73 @@ const updateData = async (data: Partial<any>) => {
   try {
     const id = data.id;
     delete data.id;
-    const docRef = doc(FirebaseDB, DB_NOTIFICATIONS_KEY, id + "");
+    const docRef = doc(FirebaseDB, FIREBASE_KEY, id + "");
     await updateDoc(docRef, data as any);
   } catch (error: any) {
     console.error("Error updating", error);
     throw new Error("Could not update");
+  }
+};
+
+const getTotalNotifications = async () => {
+  try {
+    const chatRef = collection(FirebaseDB, FIREBASE_KEY);
+    const q = query(chatRef);
+
+    const snapshot = await getCountFromServer(q);
+
+    return snapshot.data().count;
+  } catch (error: any) {
+    console.log("🚀 ~ getTotalNotifications ~ error:", error);
+    throw new Error(error);
+  }
+};
+
+export type GetAllParams = {
+  order?: { field: string; direction: "asc" | "desc" };
+  q?: string;
+  limitResults?: number;
+};
+
+const getAll = async (
+  params: GetAllParams = {
+    limitResults: 10,
+  }
+) => {
+  const { order, limitResults } = params;
+
+  try {
+    const dataRef = collection(FirebaseDB, FIREBASE_KEY);
+    const queryFilters: any[] = [];
+
+    /*  if (q) {
+      queryFilters.push(orderBy("title"), startAt(q), endAt(q + "\uf8ff"));
+    } */
+
+    if (limitResults) {
+      queryFilters.push(limit(limitResults));
+    }
+
+    if (order) {
+      queryFilters.push(orderBy(order.field, order.direction));
+    }
+
+    const finalQuery = query(dataRef, ...queryFilters);
+
+    const querySnapshot = await getDocs(finalQuery);
+
+    const data: INotification[] = querySnapshot.docs.map((doc) => {
+      const data = doc.data();
+
+      return {
+        ...data,
+        date: data.date ? new Date(data.date.toDate()) : null,
+        id: doc.id,
+      } as INotification;
+    });
+    return data;
+  } catch (e) {
+    console.error(e);
   }
 };
 
@@ -158,4 +219,6 @@ export default {
   insertData,
   updateData,
   deleteData,
+  getTotalNotifications,
+  getAll,
 };

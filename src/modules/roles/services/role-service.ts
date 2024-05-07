@@ -52,12 +52,11 @@ const getById = async (id: string): Promise<Role | null> => {
 
   if (!docSnap.exists()) return null;
 
-  console.log("🚀 ~ getById ~ id:", id);
   const data = {
     ...docSnap.data(),
     id: docSnap.id,
   } as Role;
-  console.log("🚀 ~ getById ~ id:", data);
+
   return data;
 };
 

@@ -10,8 +10,9 @@ type NavLinkProps = LinkItem;
 
 const NavLink: React.FC<NavLinkProps> = (props) => {
   const { can, development = false } = props;
+  //console.log("🚀 ~ development:", development, import.meta.env.VITE_PROD);
 
-  if (development && !import.meta.env.VITE_DEV) return null;
+  if (development && JSON.parse(import.meta.env.VITE_PROD)) return null;
 
   if (can)
     return (

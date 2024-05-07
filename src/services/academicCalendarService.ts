@@ -112,7 +112,7 @@ const getAllDataQuery = async ({
     );
 
     const data = await Promise.all(dataPromises);
-    console.log(data);
+
     return data;
   } catch (e: any) {
     console.log(e);
@@ -288,11 +288,6 @@ const getAnalitycsByYearFromCache = async (year: number) => {
   const obj = JSON.parse(
     localStorage.getItem(CACHE_STORAGE) ?? "{}"
   ) as CacheData<AnalitycsCalendar[]>;
-  console.log({
-    cacheStore: new Date(obj.cacheTime),
-    actual: new Date(),
-    condition: new Date(obj.cacheTime) > new Date(),
-  });
 
   if (new Date(obj.cacheTime) > new Date()) {
     return obj.data;

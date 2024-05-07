@@ -4,11 +4,15 @@ import { CalendarAnalytics } from "../components/calendar-analytics";
 import { EventsOfRange, TotalEvents } from "../components/calendar-metrics";
 import { PendingChats } from "../components/chat-metrics";
 import { TotalFaqs } from "../components/faq-metrics";
-import { TotaAnnouncements } from "../components/announcements-metrics";
+import {
+  AnnouncementsInBanner,
+  TotaAnnouncements,
+} from "../components/announcements-metrics";
 import { ChatActivity } from "../components/chat-activity";
 import { Wrench } from "lucide-react";
 import { Can } from "../../ability/can";
 import { useAuth } from "@/modules/auth/hooks/use-auth";
+import { LatestNotifications } from "../components/notification-metrics";
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -41,10 +45,16 @@ export default function DashboardPage() {
               <div className="grid gap-4  lg:grid-cols-7">
                 <CalendarAnalytics />
 
-                <EventsOfRange />
+                <EventsOfRange className="lg:col-span-3 " />
               </div>
 
-              {<ChatActivity />}
+              <div className="grid gap-4 lg:grid-cols-2">
+                <LatestNotifications />
+
+                <AnnouncementsInBanner />
+              </div>
+
+              <ChatActivity />
             </TabsContent>
 
             <TabsContent value="notifications" className="space-y-4 h-full ">

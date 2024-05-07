@@ -6,7 +6,7 @@ export interface IAnnouncement {
   description: string;
   category: string;
   date: Date;
-  dateLimit: Date;
+  dateLimit?: Date;
   like: number;
   priority: boolean;
   superpriority: boolean;

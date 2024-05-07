@@ -12,10 +12,12 @@ import {
   endAt,
   limit,
   getCountFromServer,
+  where,
 } from "firebase/firestore";
 import { IAnnouncement } from "../types/announcement/announcement";
 import { FirebaseDB } from "../firebase";
 import { LazyTableState } from "../pages/announcements";
+import { INotification } from "@/types/notification/notification";
 
 type GetAllDataQueryParams = {
   q?: string;
@@ -177,6 +179,45 @@ const getTotalAnnouncements = async () => {
   }
 };
 
+export type PriorityAnnouncementsParams = {
+  type: "superpriority" | "priority";
+};
+
+const getPriorityTypeAnnouncements = async ({
+  type = "priority",
+}: PriorityAnnouncementsParams) => {
+  try {
+    const chatRef = collection(FirebaseDB, FIREBASE_KEY);
+    const q = query(chatRef, orderBy("date", "desc"), where(type, "==", true));
+
+    const snapshot = await getDocs(q);
+
+    const data: IAnnouncement[] = snapshot.docs.map((doc) => {
+      const data = doc.data();
+
+      return {
+        ...data,
+        date: new Date(data.date.toDate()),
+        dateLimit: new Date(data?.dateLimit?.toDate()) ?? undefined,
+        id: doc.id,
+      } as IAnnouncement;
+    });
+
+    const newData = data.filter((announcement) =>
+      type === "superpriority"
+        ? announcement.dateLimit
+          ? announcement.dateLimit >= new Date()
+          : false
+        : true
+    );
+
+    return newData;
+  } catch (error: any) {
+    console.log("🚀 ~ getSuperPriorityAnnouncements ~ error:", error);
+    throw new Error(error);
+  }
+};
+
 export default {
   getAllData,
   getAllDataFilter,
@@ -185,4 +226,5 @@ export default {
   updateData,
   deleteData,
   getTotalAnnouncements,
+  getPriorityTypeAnnouncements,
 };

@@ -10,6 +10,7 @@ import { User } from "./types/user"; */
 // https://firebase.google.com/docs/functions/typescript
 import * as admin from "firebase-admin";
 import { createUser } from "./modules/create-user";
+import { generateNotification } from "./modules/new-notification";
 import { notificateEvents } from "./modules/notification-events";
 
 // export const helloWorld = onRequest((request, response) => {
@@ -21,3 +22,5 @@ admin.initializeApp();
 export const notificationEventsEveryDayFn = notificateEvents;
 
 export const createUserFn = createUser;
+
+export const generateNotificationFn = generateNotification;

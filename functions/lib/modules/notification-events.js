@@ -8,7 +8,7 @@ const admin = require("firebase-admin");
 const tempo_1 = require("@formkit/tempo");
 // Notification constants
 const EVENTS_FIREBASE_PATH = "ACADEMIC_CALENDAR";
-const NOTIFICATION_TOKEN = "upds-app";
+// const NOTIFICATION_TOKEN = "upds-app";
 // Use onSchedule instead of functions.pubsub.schedule
 exports.notificateEvents = (0, scheduler_1.onSchedule)({
     schedule: "every day 08:00",
@@ -52,29 +52,29 @@ exports.notificateEvents = (0, scheduler_1.onSchedule)({
             }
             // Only proceed if we have a title and body (i.e., if daysDifference is 1 or 0)
             if (title && body) {
-                const payload = {
-                    topic: NOTIFICATION_TOKEN,
-                    notification: {
-                        title,
-                        body,
-                    },
-                    data: {
-                        to: "/services",
-                        //! REMOVER
-                        //      externalLink: "https://www.upds.edu.bo/",
-                    },
-                    // Add Android and iOS specific configurations for FCM V1 API
-                    android: {
-                        priority: "high",
-                    },
-                    apns: {
-                        payload: {
-                            aps: {
-                                contentAvailable: true,
-                            },
-                        },
-                    },
-                };
+                // const payload = {
+                //   topic: NOTIFICATION_TOKEN,
+                //   notification: {
+                //     title,
+                //     body,
+                //   },
+                //   data: {
+                //     to: "/services",
+                //     //! REMOVER
+                //     //      externalLink: "https://www.upds.edu.bo/",
+                //   },
+                //   // Add Android and iOS specific configurations for FCM V1 API
+                //   android: {
+                //     priority: "high" as const,
+                //   },
+                //   apns: {
+                //     payload: {
+                //       aps: {
+                //         contentAvailable: true,
+                //       },
+                //     },
+                //   },
+                // };
                 events = events.filter((e) => e.id !== paymentLimitDateEvent.id);
                 await db.collection("NOTIFICATIONS").add({
                     title,
@@ -82,8 +82,8 @@ exports.notificateEvents = (0, scheduler_1.onSchedule)({
                     date: new Date(),
                     to: "/services",
                 });
-                await admin.messaging().send(payload);
-                console.log("Payment limit notification sent successfully");
+                // await admin.messaging().send(payload);
+                console.log("Payment limit notification created successfully");
             }
         }
         // Check for module start events
@@ -108,31 +108,31 @@ exports.notificateEvents = (0, scheduler_1.onSchedule)({
             }
             events = events.filter((e) => e.id !== moduleStart.id);
             if (sendNotification) {
-                const payload = {
-                    topic: NOTIFICATION_TOKEN,
-                    notification: {
-                        title,
-                        body,
-                    },
-                    // Add platform-specific configurations
-                    android: {
-                        priority: "high",
-                    },
-                    apns: {
-                        payload: {
-                            aps: {
-                                contentAvailable: true,
-                            },
-                        },
-                    },
-                };
+                // const payload = {
+                //   topic: NOTIFICATION_TOKEN,
+                //   notification: {
+                //     title,
+                //     body,
+                //   },
+                //   // Add platform-specific configurations
+                //   android: {
+                //     priority: "high" as const,
+                //   },
+                //   apns: {
+                //     payload: {
+                //       aps: {
+                //         contentAvailable: true,
+                //       },
+                //     },
+                //   },
+                // };
                 await db.collection("NOTIFICATIONS").add({
                     title,
                     body,
                     date: new Date(),
                 });
-                await admin.messaging().send(payload);
-                console.log("Module start notification sent successfully");
+                // await admin.messaging().send(payload);
+                console.log("Module start notification created successfully");
             }
         }
         // Check for module end events
@@ -151,31 +151,31 @@ exports.notificateEvents = (0, scheduler_1.onSchedule)({
             }
             events = events.filter((e) => e.id !== moduleEnd.id);
             if (sendNotification) {
-                const payload = {
-                    topic: NOTIFICATION_TOKEN,
-                    notification: {
-                        title,
-                        body,
-                    },
-                    // Add platform-specific configurations
-                    android: {
-                        priority: "high",
-                    },
-                    apns: {
-                        payload: {
-                            aps: {
-                                contentAvailable: true,
-                            },
-                        },
-                    },
-                };
+                // const payload = {
+                //   topic: NOTIFICATION_TOKEN,
+                //   notification: {
+                //     title,
+                //     body,
+                //   },
+                //   // Add platform-specific configurations
+                //   android: {
+                //     priority: "high" as const,
+                //   },
+                //   apns: {
+                //     payload: {
+                //       aps: {
+                //         contentAvailable: true,
+                //       },
+                //     },
+                //   },
+                // };
                 await db.collection("NOTIFICATIONS").add({
                     title,
                     body,
                     date: new Date(),
                 });
-                await admin.messaging().send(payload);
-                console.log("Module end notification sent successfully");
+                // await admin.messaging().send(payload);
+                console.log("Module end notification created successfully");
             }
         }
         // Check for events happening today
@@ -188,35 +188,35 @@ exports.notificateEvents = (0, scheduler_1.onSchedule)({
                 body += `📅 ${event.title}\n`;
             });
             const to = "/academic-calendar";
-            const payload = {
-                topic: NOTIFICATION_TOKEN,
-                notification: {
-                    title,
-                    body,
-                },
-                data: {
-                    to,
-                },
-                // Add platform-specific configurations
-                android: {
-                    priority: "high",
-                },
-                apns: {
-                    payload: {
-                        aps: {
-                            contentAvailable: true,
-                        },
-                    },
-                },
-            };
+            // const payload = {
+            //   topic: NOTIFICATION_TOKEN,
+            //   notification: {
+            //     title,
+            //     body,
+            //   },
+            //   data: {
+            //     to,
+            //   },
+            //   // Add platform-specific configurations
+            //   android: {
+            //     priority: "high" as const,
+            //   },
+            //   apns: {
+            //     payload: {
+            //       aps: {
+            //         contentAvailable: true,
+            //       },
+            //     },
+            //   },
+            // };
             await db.collection("NOTIFICATIONS").add({
                 title,
                 body,
                 date: new Date(),
                 to,
             });
-            await admin.messaging().send(payload);
-            console.log("Today's events notification sent successfully");
+            // await admin.messaging().send(payload);
+            console.log("Today's events notification created successfully");
         }
         // return { success: true };
     }

@@ -39,7 +39,7 @@ export const generateNotification = onDocumentCreated(
                 ([key]) =>
                   key !== "title" &&
                   key !== "body" &&
-                  key !== "userId" &&
+                  key !== "to" &&
                   key !== "date"
               )
               .map(([key, value]) => [key, String(value)])

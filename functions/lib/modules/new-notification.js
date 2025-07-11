@@ -27,7 +27,7 @@ exports.generateNotification = (0, firestore_1.onDocumentCreated)("NOTIFICATIONS
             data: Object.assign({ notifId: notifId }, Object.fromEntries(Object.entries(notif)
                 .filter(([key]) => key !== "title" &&
                 key !== "body" &&
-                key !== "userId" &&
+                key !== "to" &&
                 key !== "date")
                 .map(([key, value]) => [key, String(value)]))),
             // Add Android and iOS specific configurations
